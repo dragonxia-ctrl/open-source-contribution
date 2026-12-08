@@ -20,25 +20,19 @@
 
 已排除：`#64972`、`#53030`、`#65440`（用户确认已有 PR/修改）；`#57853`（open PR #57854）；`#61169`（open PR #61512）。
 
-## 已推送分支
+## 已推送分支与 PR
 
-Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补丁对应一个分支：
+Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补丁对应一个分支，并已创建 draft PR：
 
-| Issue | 分支 | 提交 |
-| ---: | --- | --- |
-| #72735 | `fix/72735-cohere-embed-billing` | `5f0fe02` |
-| #70055 | `fix/70055-hisparse-late-ack` | `d0e380b` |
-| #72686 | `feat/72686-request-body-decompression` | `1800d52` |
-| #49973 | `feat/49973-ubuntu-2604-image` | `4db9987` |
-| #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` |
+| Issue | 分支 | 提交 | PR |
+| ---: | --- | --- | --- |
+| #72735 | `fix/72735-cohere-embed-billing` | `5f0fe02` | [#72800](https://github.com/vllm-project/vllm/pull/72800) |
+| #70055 | `fix/70055-hisparse-late-ack` | `d0e380b` | [#72801](https://github.com/vllm-project/vllm/pull/72801) |
+| #72686 | `feat/72686-request-body-decompression` | `1800d52` | [#72802](https://github.com/vllm-project/vllm/pull/72802) |
+| #49973 | `feat/49973-ubuntu-2604-image` | `4db9987` | [#72803](https://github.com/vllm-project/vllm/pull/72803) |
+| #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` | [#72804](https://github.com/vllm-project/vllm/pull/72804) |
 
-向 upstream 创建 PR 的 compare 链接：
-
-- #72735: https://github.com/vllm-project/vllm/compare/main...dragonxia-ctrl:vllm:fix/72735-cohere-embed-billing?expand=1
-- #70055: https://github.com/vllm-project/vllm/compare/main...dragonxia-ctrl:vllm:fix/70055-hisparse-late-ack?expand=1
-- #72686: https://github.com/vllm-project/vllm/compare/main...dragonxia-ctrl:vllm:feat/72686-request-body-decompression?expand=1
-- #49973: https://github.com/vllm-project/vllm/compare/main...dragonxia-ctrl:vllm:feat/49973-ubuntu-2604-image?expand=1
-- #66301: https://github.com/vllm-project/vllm/compare/main...dragonxia-ctrl:vllm:docs/66301-slurm-ray-deployment?expand=1
+PR 目前均为 **draft**。按各 PR 描述中的命令运行测试、确认 CI 通过后，再点 “Ready for review”。
 
 ## 应用补丁
 
