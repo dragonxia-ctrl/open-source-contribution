@@ -5,7 +5,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `vllm_open_issues_report.md` | vLLM open issue 筛选报告（含完整 286 条列表与 Top 5） |
-| `patch_<issue>.patch` | 相对 `vllm-project/vllm` main `d81a40fe` 的 unified diff |
+| `patch_<issue>.patch` | 相对 `vllm-project/vllm` main `dc0702a` 的 unified diff |
 | `pr_description_<issue>.md` | 对应 issue 的 PR 描述（vLLM 模板格式） |
 
 ## Top 5
@@ -32,14 +32,14 @@ Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补�
 | #49973 | `feat/49973-ubuntu-2604-image` | `4db9987` | [#72803](https://github.com/vllm-project/vllm/pull/72803) |
 | #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` | [#72804](https://github.com/vllm-project/vllm/pull/72804) |
 
-PR 目前均为 **draft**。按各 PR 描述中的命令运行测试、确认 CI 通过后，再点 “Ready for review”。
+PR 目前均为 **draft**。测试已在 CPU-only 环境运行，真实输出写入各 PR 描述；人工复核 diff、在本机复现测试并确认 CI 通过后，再点 “Ready for review”。
 
 ## 应用补丁
 
 ```bash
 git clone https://github.com/vllm-project/vllm.git
 cd vllm
-git checkout d81a40fe7403d8d8a04dc5d1d08df4c6c5e1eb24
+git checkout dc0702a0459636bc09e243e5212f67c8cc707939
 
 git apply /path/to/patch_72735.patch
 # 或者先检查：
@@ -53,7 +53,7 @@ git apply --check /path/to/patch_72735.patch
 vLLM 贡献政策要求 **人类提交者理解并逐行审查改动**，亲自运行测试，并能为其辩护。纯 agent PR 会被拒绝。
 
 1. 重新搜索 open issue / PR，确认没有重复（GitHub 状态会变化）。
-2. 按 `pr_description_<issue>.md` 中的命令运行测试，把真实的 pytest 输出粘贴到 PR 的 Result 部分。
+2. 重新运行 `pr_description_<issue>.md` 中的测试命令，确认 Result 部分记录的真实输出可在你本机复现。
 3. 使用 DCO sign-off 提交：
 
    ```bash
@@ -63,4 +63,8 @@ vLLM 贡献政策要求 **人类提交者理解并逐行审查改动**，亲自�
 4. 运行 `pre-commit run`。
 5. 对于 #72686，新增了 `zstandard`/`brotli` 依赖，建议先在 issue 中询问 maintainer 是否接受，再提交 PR。
 
-> 说明：本次补丁在缺少 PyTorch/GPU 的环境中生成，只做了 Python 语法检查和 `git apply --check`，未执行 pytest。请以你本机/CI 的真实结果为准。
+> 说明：补丁已在 CPU-only 环境（Python 3.11.7、PyTorch 2.14.0+cpu、`VLLM_TARGET_DEVICE=cpu`）完成验证：
+> #72735 `77 passed`（新增 3 项全部通过）；#70055 `15 passed, 2 xfailed`（新增 1 项通过）；
+> #72686 `9 passed`。#49973 仅做静态校验（`generate_versions_json.py` 无 diff、bake 配置可解析，
+> 当前环境无 Docker）；#66301 仅做 Markdown 渲染校验（当前环境未安装 mkdocs）。
+> GPU/多卡相关行为仍以 CI 为准。
