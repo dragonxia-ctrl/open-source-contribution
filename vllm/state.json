@@ -1,0 +1,177 @@
+{
+  "snapshot": {
+    "timestamp_utc": "2026-12-08T12:17:13Z",
+    "timezone": "CST",
+    "working_directory": "/workspace/open-source-contribution/vllm",
+    "session_transcript": "/home/joshua/.claude/projects/-workspace-open-source-contribution-vllm/b0c5a69d-7044-4fdb-8bc4-4c410a6b01aa.jsonl",
+    "git_identity": {
+      "name": "dragonxia-ctrl",
+      "email": "dragon.xia@hotmail.com"
+    },
+    "credentials_note": "GitHub token is stored in ~/.git-credentials. Never print, commit, or paste it into logs."
+  },
+  "index_repo": {
+    "path": "/workspace/open-source-contribution",
+    "remote": "https://github.com/dragonxia-ctrl/open-source-contribution.git",
+    "branch": "main",
+    "baseline_commit": "381e3ccbc510054b1f6deeca1fa0a1690e159b09",
+    "baseline_note": "State files are committed after this baseline; restore_state.sh only requires the baseline to be an ancestor of HEAD."
+  },
+  "fork_repo": {
+    "path": "/tmp/vllm_fork",
+    "remote": "https://github.com/dragonxia-ctrl/vllm.git",
+    "upstream": "https://github.com/vllm-project/vllm.git",
+    "base_sha": "dc0702a0459636bc09e243e5212f67c8cc707939",
+    "shallow": true
+  },
+  "test_env": {
+    "path": "/tmp/vllm_test_venv",
+    "python": "3.11.7",
+    "torch": "2.14.0+cpu",
+    "pytest": "9.2.0",
+    "vllm_install": "editable",
+    "vllm_version": "0.0.0+empty",
+    "install_env": {
+      "VLLM_TARGET_DEVICE": "empty"
+    },
+    "runtime_env": {
+      "VLLM_TARGET_DEVICE": "cpu"
+    },
+    "extra_packages": {
+      "tblib": "3.2.2",
+      "zstandard": "0.26.0",
+      "brotli": "1.2.1",
+      "dockerfile-parse": "2.0.1",
+      "python-hcl2": "8.2.0",
+      "Markdown": "3.11.4"
+    }
+  },
+  "branches": [
+    {
+      "issue": 72735,
+      "title": "Cohere /v2/embed mixed-batch billed units",
+      "branch": "fix/72735-cohere-embed-billing",
+      "sha": "5f0fe02442eab08c5ca9af45a17150b6a9d0359e",
+      "pr": 72800,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/72800",
+      "draft": true
+    },
+    {
+      "issue": 70055,
+      "title": "HiSparse late ACK after abort",
+      "branch": "fix/70055-hisparse-late-ack",
+      "sha": "136ebe3999b228990a72fd7709900f6684c3fac7",
+      "pr": 72801,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/72801",
+      "draft": true
+    },
+    {
+      "issue": 72686,
+      "title": "zstd/Brotli request body decompression",
+      "branch": "feat/72686-request-body-decompression",
+      "sha": "1800d52ca7138c6e39c6e8288721f46198f6a41e",
+      "pr": 72802,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/72802",
+      "draft": true
+    },
+    {
+      "issue": 49973,
+      "title": "Ubuntu 26.04 runtime image",
+      "branch": "feat/49973-ubuntu-2604-image",
+      "sha": "4db9987c593ab1d4fb3e65f0aba1bbe2cb340c99",
+      "pr": 72803,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/72803",
+      "draft": true
+    },
+    {
+      "issue": 66301,
+      "title": "SLURM + Ray deployment guide",
+      "branch": "docs/66301-slurm-ray-deployment",
+      "sha": "e3062ab4d8b9416f9e168334632b6a2dad5ab49c",
+      "pr": 72804,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/72804",
+      "draft": true
+    }
+  ],
+  "validation": [
+    {
+      "issue": 72735,
+      "command": "pytest tests/entrypoints/pooling/embed/test_io_processor.py -q",
+      "result": "77 passed in 33.37s",
+      "new_tests_command": "pytest tests/entrypoints/pooling/embed/test_io_processor.py -k CohereBilledUnits -v",
+      "new_tests_result": "3 passed, 74 deselected in 1.95s"
+    },
+    {
+      "issue": 70055,
+      "command": "pytest tests/v1/kv_connector/unit/test_hisparse_connector.py -q",
+      "result": "15 passed, 2 xfailed in 7.47s",
+      "new_tests_command": "pytest tests/v1/kv_connector/unit/test_hisparse_connector.py -k late_import_ack -v",
+      "new_tests_result": "1 passed, 16 deselected in 1.05s"
+    },
+    {
+      "issue": 72686,
+      "command": "pytest tests/entrypoints/serve/middleware/test_request_decompression.py -q",
+      "result": "9 passed in 4.16s"
+    },
+    {
+      "issue": 49973,
+      "type": "static",
+      "checks": [
+        "python tools/generate_versions_json.py exits 0 with no diff",
+        "docker/docker-bake.hcl parses and contains test-ubuntu2604 and openai-ubuntu2604"
+      ],
+      "not_run": "Docker image build (Docker unavailable)"
+    },
+    {
+      "issue": 66301,
+      "type": "static",
+      "checks": [
+        "docs/deployment/slurm.md renders with Python-Markdown",
+        "5 fenced code blocks",
+        "no internal relative links"
+      ],
+      "not_run": "mkdocs build --strict (mkdocs not installed; docs requirements target Python 3.12)"
+    }
+  ],
+  "ci_snapshot": {
+    "all_prs": {
+      "DCO": "success",
+      "Meta Internal-Only Changes Check": "success",
+      "Summary": "success",
+      "CodeRabbit": "skipped",
+      "human_comments": 0,
+      "review_comments": 0
+    },
+    "bot_comments": {
+      "72803": "mergify[bot] documentation preview: https://vllm--72803.org.readthedocs.build/en/72803/",
+      "72804": "mergify[bot] documentation preview: https://vllm--72804.org.readthedocs.build/en/72804/"
+    }
+  },
+  "issue_scan": {
+    "unique_issues_scanned": 1553,
+    "comment_records_fetched": 1347,
+    "passed_body_comment_filter": 402,
+    "had_open_linked_pr": 116,
+    "final_qualifying": 286,
+    "user_excluded": [64972, 53030, 65440],
+    "timeline_excluded": [
+      {
+        "issue": 57853,
+        "open_pr": 57854
+      },
+      {
+        "issue": 61169,
+        "open_pr": 61512
+      }
+    ]
+  },
+  "next_steps": [
+    "Human-review every changed line of all five diffs and re-run the tests locally.",
+    "Run docker buildx bake -f docker/docker-bake.hcl test-ubuntu2604 and openai-ubuntu2604 for #49973.",
+    "Run pip install -r requirements/docs.txt and mkdocs build --strict with Python 3.12 for #66301.",
+    "Check each PR for new comments, CI failures, or merge conflicts.",
+    "Only after validation passes, mark the draft PRs ready for review one at a time.",
+    "Ask maintainers in issue #72686 whether the zstandard/brotli dependency and always-on middleware are acceptable.",
+    "Do not automatically mark PRs ready; vLLM requires human accountability."
+  ]
+}

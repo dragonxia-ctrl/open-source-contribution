@@ -1,0 +1,115 @@
+diff --git a/docker/Dockerfile b/docker/Dockerfile
+index 6caf23f..fd37f5a 100644
+--- a/docker/Dockerfile
++++ b/docker/Dockerfile
+@@ -938,16 +938,21 @@ RUN --mount=type=cache,target=/opt/pip/cache \
+ # TODO (huydhn): There is no prebuilt gdrcopy package on 12.9 at the moment
+ ARG GDRCOPY_CUDA_VERSION=12.8
+ ARG GDRCOPY_OS_VERSION=Ubuntu24_04
++ARG INSTALL_GDRCOPY=true
+ ARG TARGETPLATFORM
+ COPY tools/install_gdrcopy.sh /tmp/install_gdrcopy.sh
+ RUN set -eux; \
+-    case "${TARGETPLATFORM}" in \
+-      linux/arm64) UUARCH="aarch64" ;; \
+-      linux/amd64) UUARCH="x64" ;; \
+-      *) echo "Unsupported TARGETPLATFORM: ${TARGETPLATFORM}" >&2; exit 1 ;; \
+-    esac; \
+-    /tmp/install_gdrcopy.sh "${GDRCOPY_OS_VERSION}" "${GDRCOPY_CUDA_VERSION}" "${UUARCH}" && \
+-    rm /tmp/install_gdrcopy.sh
++    if [ "${INSTALL_GDRCOPY}" != "true" ]; then \
++      echo "Skipping gdrcopy (INSTALL_GDRCOPY=${INSTALL_GDRCOPY})"; \
++    else \
++      case "${TARGETPLATFORM}" in \
++        linux/arm64) UUARCH="aarch64" ;; \
++        linux/amd64) UUARCH="x64" ;; \
++        *) echo "Unsupported TARGETPLATFORM: ${TARGETPLATFORM}" >&2; exit 1 ;; \
++      esac; \
++      /tmp/install_gdrcopy.sh "${GDRCOPY_OS_VERSION}" "${GDRCOPY_CUDA_VERSION}" "${UUARCH}" && \
++      rm /tmp/install_gdrcopy.sh; \
++    fi
+ 
+ # Install vllm-openai dependencies (saves ~2.6s per build)
+ # These are stable packages that don't depend on vLLM itself
+diff --git a/docker/docker-bake.hcl b/docker/docker-bake.hcl
+index 94ca839..9664bcc 100644
+--- a/docker/docker-bake.hcl
++++ b/docker/docker-bake.hcl
+@@ -50,7 +50,7 @@ group "default" {
+ }
+ 
+ group "all" {
+-  targets = ["openai", "openai-ubuntu2404"]
++  targets = ["openai", "openai-ubuntu2404", "openai-ubuntu2604"]
+ }
+ 
+ # Base targets
+@@ -128,3 +128,32 @@ target "openai-ubuntu2404" {
+   }
+   output = ["type=docker"]
+ }
++
++# Ubuntu 26.04 targets
++#
++# gdrcopy has no Ubuntu 26.04 package yet, so these targets build without it.
++# The base image and Python environment are otherwise identical.
++
++target "test-ubuntu2604" {
++  inherits = ["_common", "_labels"]
++  target   = "test"
++  tags     = ["vllm:test-ubuntu26.04"]
++  args = {
++    UBUNTU_VERSION          = "26.04"
++    GDRCOPY_OS_VERSION      = "Ubuntu24_04"
++    INSTALL_GDRCOPY         = "false"
++  }
++  output = ["type=docker"]
++}
++
++target "openai-ubuntu2604" {
++  inherits = ["_common", "_labels"]
++  target   = "vllm-openai"
++  tags     = ["vllm:openai-ubuntu26.04"]
++  args = {
++    UBUNTU_VERSION          = "26.04"
++    GDRCOPY_OS_VERSION      = "Ubuntu24_04"
++    INSTALL_GDRCOPY         = "false"
++  }
++  output = ["type=docker"]
++}
+diff --git a/docker/versions.json b/docker/versions.json
+index d612d32..79f97c6 100644
+--- a/docker/versions.json
++++ b/docker/versions.json
+@@ -82,6 +82,9 @@
+     "GDRCOPY_OS_VERSION": {
+       "default": "Ubuntu24_04"
+     },
++    "INSTALL_GDRCOPY": {
++      "default": "true"
++    },
+     "TIMM_VERSION": {
+       "default": ">=1.0.17"
+     },
+diff --git a/docs/getting_started/installation/gpu.cuda.inc.md b/docs/getting_started/installation/gpu.cuda.inc.md
+index a446f40..383f43d 100644
+--- a/docs/getting_started/installation/gpu.cuda.inc.md
++++ b/docs/getting_started/installation/gpu.cuda.inc.md
+@@ -290,6 +290,17 @@ release tags are no longer published. Use `latest` or `v<version>` instead of
+ use `latest-x86_64` / `latest-aarch64` or `v<version>-x86_64` /
+ `v<version>-aarch64`.
+ 
++To build an image on Ubuntu 26.04 instead, use the `openai-ubuntu2604` bake
++target:
++
++```bash
++cd docker && docker buildx bake openai-ubuntu2604
++```
++
++Ubuntu 26.04 images are currently built without gdrcopy because NVIDIA does
++not publish a 26.04 package yet. GPUDirect RDMA through gdrcopy is therefore
++unavailable in that image; everything else is unchanged.
++
+ ```bash
+ docker run --runtime nvidia --gpus all \
+     -v ~/.cache/huggingface:/root/.cache/huggingface \

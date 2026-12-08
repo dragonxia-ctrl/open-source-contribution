@@ -1,0 +1,132 @@
+diff --git a/tests/entrypoints/pooling/embed/test_io_processor.py b/tests/entrypoints/pooling/embed/test_io_processor.py
+index 4668d29..f36798e 100644
+--- a/tests/entrypoints/pooling/embed/test_io_processor.py
++++ b/tests/entrypoints/pooling/embed/test_io_processor.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Unit tests for EmbedIOProcessor."""
+ 
++import json
+ from typing import cast, get_args
+ 
+ import pytest
+@@ -11,6 +12,7 @@ from pydantic import TypeAdapter, ValidationError
+ 
+ from vllm import PoolingParams
+ from vllm.entrypoints.pooling.embed.io_processor import EmbedIOProcessor
++from vllm.entrypoints.pooling.embed.serving import ServingEmbedding
+ from vllm.entrypoints.pooling.embed.protocol import (
+     CohereEmbedRequest,
+     EmbeddingBatchChatInputRequest,
+@@ -691,3 +693,78 @@ class TestChatMediaIOOptions:
+         assert request.build_prompt_extras()["media_io_kwargs"] == {
+             "image": {"image_mode": None}
+         }
++
++
++class TestCohereBilledUnits:
++    """Billed units classify each Cohere input item independently."""
++
++    @staticmethod
++    def _billed_units(inputs, prompt_token_ids):
++        request = CohereEmbedRequest.model_validate(
++            {
++                "model": "test",
++                "inputs": inputs,
++                "embedding_types": ["float"],
++            }
++        )
++        outputs = [
++            PoolingRequestOutput(
++                request_id=f"item-{i}",
++                outputs=PoolingOutput(data=torch.tensor([0.25, -0.25])),
++                prompt_token_ids=[100] * num_tokens,
++                num_cached_tokens=0,
++                finished=True,
++            )
++            for i, num_tokens in enumerate(prompt_token_ids)
++        ]
++        ctx = PoolingServeContext(
++            request=request,
++            model_name="test",
++            request_id="mixed",
++            pooling_params=PoolingParams(),
++            lora_request=None,
++            priorities=None,
++            prompt_extras=None,
++            final_res_batch=outputs,
++        )
++        serving = ServingEmbedding.__new__(ServingEmbedding)
++        response = serving._build_cohere_response_from_ctx(ctx)
++        return json.loads(response.body)["meta"]["billed_units"]
++
++    def test_mixed_text_and_image_items(self):
++        text = {"content": [{"type": "text", "text": "A blue square."}]}
++        image = {
++            "content": [
++                {
++                    "type": "image_url",
++                    "image_url": {"url": "data:image/png;base64,AA=="},
++                }
++            ]
++        }
++
++        assert self._billed_units([text, image], [3, 5]) == {
++            "input_tokens": 3,
++            "image_tokens": 5,
++        }
++
++    def test_text_only_items(self):
++        inputs = [
++            {"content": [{"type": "text", "text": "hello"}]},
++            {"content": [{"type": "text", "text": "world"}]},
++        ]
++
++        assert self._billed_units(inputs, [2, 4]) == {
++            "input_tokens": 6,
++            "image_tokens": 0,
++        }
++
++    def test_image_only_items(self):
++        inputs = [
++            {"content": [{"type": "image_url", "image_url": {"url": "a"}}]},
++            {"content": [{"type": "image_url", "image_url": {"url": "b"}}]},
++        ]
++
++        assert self._billed_units(inputs, [5, 7]) == {
++            "input_tokens": 0,
++            "image_tokens": 12,
++        }
+diff --git a/vllm/entrypoints/pooling/embed/serving.py b/vllm/entrypoints/pooling/embed/serving.py
+index 5f55021..15be0e4 100644
+--- a/vllm/entrypoints/pooling/embed/serving.py
++++ b/vllm/entrypoints/pooling/embed/serving.py
+@@ -176,12 +176,23 @@ class ServingEmbedding(PoolingServing):
+ 
+         total_tokens = get_pooling_usage(ctx.final_res_batch).prompt_tokens
+ 
+-        has_image_input = request.images is not None or any(
+-            content.type == "image_url"
+-            for input_item in request.inputs or []
+-            for content in input_item.content
++        # Classify each item independently: a mixed request bills its text
++        # items as input tokens and only its image items as image tokens.
++        if request.inputs is not None:
++            item_has_image = [
++                any(content.type == "image_url" for content in input_item.content)
++                for input_item in request.inputs
++            ]
++        elif request.images is not None:
++            item_has_image = [True] * len(request.images)
++        else:
++            item_has_image = [False] * len(request.texts or [])
++
++        image_tokens = sum(
++            len(output.prompt_token_ids or [])
++            for output, has_image in zip(ctx.final_res_batch, item_has_image)
++            if has_image
+         )
+-        image_tokens = total_tokens if has_image_input else 0
+         texts_echo = request.texts
+ 
+         input_tokens = total_tokens - image_tokens
