@@ -7,6 +7,10 @@
 | `vllm_open_issues_report.md` | vLLM open issue 筛选报告（含完整 286 条列表与 Top 5） |
 | `patch_<issue>.patch` | 相对 `vllm-project/vllm` main `dc0702a` 的 unified diff |
 | `pr_description_<issue>.md` | 对应 issue 的 PR 描述（vLLM 模板格式） |
+| `STATE.md` | 2026-12-08 状态快照、验证结果与下一步 |
+| `state.json` | 机器可读状态快照 |
+| `restore_state.sh` | 检查/重建 fork、venv 和 PR 状态 |
+| `CLAUDE.md` | 下次 Claude 会话的启动说明 |
 
 ## Top 5
 
@@ -33,6 +37,23 @@ Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补�
 | #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` | [#72804](https://github.com/vllm-project/vllm/pull/72804) |
 
 PR 目前均为 **draft**。测试已在 CPU-only 环境运行，真实输出写入各 PR 描述；人工复核 diff、在本机复现测试并确认 CI 通过后，再点 “Ready for review”。
+
+## 恢复工作状态
+
+`STATE.md` 记录了 2026-12-08 的完整状态。重启后 `/tmp` 下的 fork 和 venv 可能被清空：
+
+```bash
+cd /workspace/open-source-contribution/vllm
+
+# 只检查，不做修改
+bash restore_state.sh --check
+
+# 重建 /tmp/vllm_fork 和 /tmp/vllm_test_venv（需要网络）
+bash restore_state.sh --rebuild
+
+# 额外查询五个 PR 的最新状态
+bash restore_state.sh --check --online
+```
 
 ## 应用补丁
 
