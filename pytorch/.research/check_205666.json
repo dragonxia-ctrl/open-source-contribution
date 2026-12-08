@@ -1,0 +1,148 @@
+{
+  "url": "https://api.github.com/repos/pytorch/pytorch/issues/205666",
+  "repository_url": "https://api.github.com/repos/pytorch/pytorch",
+  "labels_url": "https://api.github.com/repos/pytorch/pytorch/issues/205666/labels{/name}",
+  "comments_url": "https://api.github.com/repos/pytorch/pytorch/issues/205666/comments",
+  "events_url": "https://api.github.com/repos/pytorch/pytorch/issues/205666/events",
+  "html_url": "https://github.com/pytorch/pytorch/issues/205666",
+  "id": 6489786592,
+  "node_id": "I_kwDOA-j9z88AAAABgtJI4A",
+  "number": 205666,
+  "title": "[compile] a `__torch_function__` that returns `func(*args) + 1.0` instead of `func(*args)` fails FakeTensor conversion at AOTAutograd",
+  "user": {
+    "login": "cuiliaomei-beep",
+    "id": 280250531,
+    "node_id": "U_kgDOELRIow",
+    "avatar_url": "https://avatars.githubusercontent.com/u/280250531?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/cuiliaomei-beep",
+    "html_url": "https://github.com/cuiliaomei-beep",
+    "followers_url": "https://api.github.com/users/cuiliaomei-beep/followers",
+    "following_url": "https://api.github.com/users/cuiliaomei-beep/following{/other_user}",
+    "gists_url": "https://api.github.com/users/cuiliaomei-beep/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/cuiliaomei-beep/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/cuiliaomei-beep/subscriptions",
+    "organizations_url": "https://api.github.com/users/cuiliaomei-beep/orgs",
+    "repos_url": "https://api.github.com/users/cuiliaomei-beep/repos",
+    "events_url": "https://api.github.com/users/cuiliaomei-beep/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/cuiliaomei-beep/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 1301347167,
+      "node_id": "MDU6TGFiZWwxMzAxMzQ3MTY3",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/triaged",
+      "name": "triaged",
+      "color": "006b75",
+      "default": false,
+      "description": "This issue has been looked at a team member, and triaged and prioritized into an appropriate module",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1756257244,
+      "node_id": "MDU6TGFiZWwxNzU2MjU3MjQ0",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/actionable",
+      "name": "actionable",
+      "color": "FF8400",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4291178647,
+      "node_id": "LA_kwDOA-j9z87_xjCX",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/oncall:%20pt2",
+      "name": "oncall: pt2",
+      "color": "6385A2",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4631341851,
+      "node_id": "LA_kwDOA-j9z88AAAABFAyrGw",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20dynamo",
+      "name": "module: dynamo",
+      "color": "e99695",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 6265881698,
+      "node_id": "LA_kwDOA-j9z88AAAABdXnEYg",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20pt2-dispatcher",
+      "name": "module: pt2-dispatcher",
+      "color": "d4c5f9",
+      "default": false,
+      "description": "PT2  dispatcher-related issues (e.g., aotdispatch, functionalization, faketensor, custom-op,",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 12250770376,
+      "node_id": "LA_kwDOA-j9z88AAAAC2jPryA",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/dynamo-triaged",
+      "name": "dynamo-triaged",
+      "color": "479499",
+      "default": false,
+      "description": "This issue has been looked at by a Dynamo team member.",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-11-19T12:40:12Z",
+  "updated_at": "2026-11-24T08:18:15Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### 🐛 Describe the bug\n\n**Summary.** A tensor subclass whose `__torch_function__` returns `func(*args)` plus one more op (`+ 1.0`) gives the correct value in eager but fails under `torch.compile` with `AssertionError: Please convert all Tensors to FakeTensors first`, while a subclass that returns `func(*args)` itself works on every backend (2.16.0.dev20261116+cpu, CPU). A user who wraps an operator that post-processes its result gets an error that blames their input tensors instead of the implementation they wrote. Because the returned tensor is one the implementation computed rather than the traced operator's own result, it is carried into the graph as a real tensor and `aot_eager` rejects it — and whether that extra op runs inside or outside `DisableTorchFunctionSubclass` makes no difference.\n\n### 🐛 Describe the bug\n\nAll three classes below return a plain `torch.Tensor` from `__torch_function__` (`isinstance(result, cls)` is `False` in all cases), and all three produce the right number in eager. Only the two that return a computed value fail to compile:\n\n| subclass | what `__torch_function__` returns | plain eager | `backend=\"eager\"` | `aot_eager` | `inductor` |\n|---|---|---|---|---|---|\n| `Passthru` | `func(*args)` | ok `1.7507684116` | ok | **ok** | **ok** |\n| `Plus1Outside` | `func(*args) + 1.0`, **after** the disabled block | ok `3.7507684116` | ok | **fails** | **fails** |\n| `Plus1Inside` | `func(*args) + 1.0`, **inside** the disabled block | ok `3.7507684116` | ok | **fails** | **fails** |\n\nSo \"returns a plain tensor\" is not the trigger — `Passthru` does that too. Nor is the **position** of the extra\narithmetic: `Plus1Inside` performs the `+ 1.0` while subclass dispatch is still disabled and fails exactly like\n`Plus1Outside`, which performs it after the block. What the two failing classes share is that their return value is\n**a tensor the implementation computed**, not the result of the traced operator itself.\n\nThe assertion is the direct evidence that a real tensor reached the graph:\n\n```text\nAssertionError: Please convert all Tensors to FakeTensors first or instantiate FakeTensorMode\nwith 'allow_non_fake_inputs'. Found in aten.add.Tensor(tensor([...], size=(2,), dtype=torch.float64), 1.0)\n```\n\n`tensor([...])` there, not `FakeTensor(...)`.\n\n`backend=\"eager\"` passing while `aot_eager` fails is where the failure is **first observed**; that locates the\nstage at which it surfaces (AOTAutograd's fake-tensor handling) without ruling out that Dynamo's tracing already\naffected the graph, so Dynamo is not excluded here.\n\n**`torch.export` construction succeeds.** The same `nn.Module` exported with `torch.export.export(M(), (x,))`\nreturns a 4-node graph, so export does not reach the same assertion. That says the program is built, not that\nthe exported semantics match eager: the graph contains only `aten.sin` and `aten.sum`, with no `+ 1`, so running\nit is not evidence about the subclass's post-processing either way.\n\n\n\n**The same implementation written as `__torch_dispatch__` compiles fine.** Moving the identical\n`func(*args, **kwargs)` + `+ 1.0` body into `__torch_dispatch__` (guarded by\n`torch._C._DisableTorchDispatch()`) gives `3.7507684116` from `backend=\"eager\"`, `aot_eager` and\n`inductor` alike, with `Passthru` unchanged. So this is specific to how Dynamo handles a value returned\nfrom `__torch_function__`, not to the ATen-level dispatch path underneath it.\n\nThe eager values are checkable by hand: `sin(1) + sin(2) = 0.8414709848078965 + 0.9092974268256817 = 1.7507684116335782`, and the `Plus1Outside` row adds `2.0`.\n\n```python\n\"\"\"Does returning a computed value (rather than the op itself) put a real tensor in the graph?\"\"\"\nimport os\nimport sys\nimport tempfile\n\nos.environ[\"TORCHINDUCTOR_CACHE_DIR\"] = tempfile.mkdtemp(prefix=\"ti_115_\")\n\nimport torch\nimport torch._dynamo\n\nprint(f\"torch {torch.__version__} | {torch.version.git_version[:10]} | {sys.platform}\")\nD = torch.float64\n\n\nclass Passthru(torch.Tensor):\n    @classmethod\n    def __torch_function__(cls, func, types, args=(), kwargs=None):\n        with torch._C.DisableTorchFunctionSubclass():\n            return func(*args, **(kwargs or {}))\n\n\nclass Plus1Outside(torch.Tensor):\n    \"\"\"The extra op runs AFTER the disabled block, with subclass dispatch re-enabled.\"\"\"\n\n    @classmethod\n    def __torch_function__(cls, func, types, args=(), kwargs=None):\n        with torch._C.DisableTorchFunctionSubclass():\n            out = func(*args, **(kwargs or {}))\n        return out + 1.0 if torch.is_tensor(out) else out\n\n\nclass Plus1Inside(torch.Tensor):\n    \"\"\"The extra op runs INSIDE the disabled block -- same result, same failure.\"\"\"\n\n    @classmethod\n    def __torch_function__(cls, func, types, args=(), kwargs=None):\n        with torch._C.DisableTorchFunctionSubclass():\n            out = func(*args, **(kwargs or {}))\n            return out + 1.0 if torch.is_tensor(out) else out\n\n\ndef body(x):\n    return x.sin().sum()\n\n\ndef run(cls, backend=None):\n    x = torch.tensor([1.0, 2.0], dtype=D).as_subclass(cls)\n    single = torch.sin(x)\n    torch._dynamo.reset()\n    try:\n        out = (body(x) if backend is None\n               else torch.compile(body, backend=backend)(x))\n        return f\"ok {float(out):.10f}\"\n    except Exception as exc:                              # noqa: BLE001\n        first = str(exc).splitlines()[0]\n        kind = (\"AssertionError(FakeTensor)\" if \"Please convert all Tensors\" in str(exc)\n                else type(exc).__name__)\n        return f\"{kind}: {first[:46]}\"\n\n\nfor name, cls in ((\"Passthru\", Passthru), (\"Plus1Outside\", Plus1Outside),\n                   (\"Plus1Inside\", Plus1Inside)):\n    x = torch.tensor([1.0, 2.0], dtype=D).as_subclass(cls)\n    single = torch.sin(x)\n    print(f\"\\n  {name}: torch.sin(x) -> type={type(single).__name__}, \"\n          f\"isinstance(result, cls)={isinstance(single, cls)}\")\n    for backend in (None, \"eager\", \"aot_eager\", \"inductor\"):\n        tag = \"plain eager\" if backend is None else f'backend=\"{backend}\"'\n        print(f\"    {tag:<18} -> {run(cls, backend)}\")\n```\n\n```text\ntorch 2.16.0.dev20261116+cpu | 92e66172ab | linux\n\n  Passthru: torch.sin(x) -> type=Tensor, isinstance(result, cls)=False\n    plain eager        -> ok 1.7507684116\n    backend=\"eager\"    -> ok 1.7507684116\n    backend=\"aot_eager\" -> ok 1.7507684116\n    backend=\"inductor\" -> ok 1.7507684116\n\n  Plus1Outside: torch.sin(x) -> type=Tensor, isinstance(result, cls)=False\n    plain eager        -> ok 3.7507684116\n    backend=\"eager\"    -> ok 3.7507684116\n    backend=\"aot_eager\" -> AssertionError(FakeTensor): backend='aot_eager' raised:\n    backend=\"inductor\" -> AssertionError(FakeTensor): backend='inductor' raised:\n\n  Plus1Inside: torch.sin(x) -> type=Tensor, isinstance(result, cls)=False\n    plain eager        -> ok 3.7507684116\n    backend=\"eager\"    -> ok 3.7507684116\n    backend=\"aot_eager\" -> AssertionError(FakeTensor): backend='aot_eager' raised:\n    backend=\"inductor\" -> AssertionError(FakeTensor): backend='inductor' raised:\n```\n\n\n### Error logs\n\n```text\ntorch 2.16.0.dev20261116+cpu | 92e66172ab | linux\n--- BackendCompilerFailed, 412 chars ---\nbackend='aot_eager' raised:\nAssertionError: Please convert all Tensors to FakeTensors first or instantiate FakeTensorMode with 'allow_non_fake_inputs'. Found in aten.add.Tensor(tensor([...], size=(2,), dtype=torch.float64), 1.0)\nSet TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n```\n\n\n### Versions\n\nPyTorch version: 2.16.0.dev20261116+cpu\nIs debug build: False\nGit commit: 92e66172abb6bbfaf1f1a1ef9cf624276d5c8412\nOS: Ubuntu 24.04.5 LTS (x86_64)\nPython version: 3.12.3\n```\n\n\ncc @chauhang @penguinwu @voznesenskym @EikanWang @jgong5 @Guobing-Chen @XiaobingSuper @zhuhaozhe @blzheng @wenzhe-nrv @jiayisunx @kadeng @amjames @jataylo @azahed98 @bdhirsh @bobrenjc93 @aorenste",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/205666/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/pytorch/pytorch/issues/205666/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

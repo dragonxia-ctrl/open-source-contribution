@@ -1,0 +1,99 @@
+From 1f318484bbb01ce73979313b5cff82cf424b6bb7 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Sun, 6 Dec 2026 09:18:24 +0800
+Subject: [PATCH] [dynamo] Do not dispatch __torch_function__ while converting
+ to fake
+
+FakeTensorConverter.from_real_tensor calls the meta converter, which reads
+tensor metadata such as `_base`. For a tensor subclass those reads dispatch
+through the subclass's `__torch_function__`. If the implementation
+post-processes results (for example `return func(*args) + 1.0`), that runs
+real tensor ops while a FakeTensorMode is active, and AOTAutograd fails
+with "Please convert all Tensors to FakeTensors first" even though the
+graph only contains the traced ops.
+
+Run the conversion under DisableTorchFunctionSubclass so internal metadata
+queries do not trigger user overrides. Add a regression test that compiles
+a subclass whose __torch_function__ returns a computed tensor.
+
+Fixes #205666
+---
+ test/dynamo/test_subclasses.py   | 29 +++++++++++++++++++++++++++++
+ torch/_subclasses/fake_tensor.py | 21 +++++++++++++--------
+ 2 files changed, 42 insertions(+), 8 deletions(-)
+
+diff --git a/test/dynamo/test_subclasses.py b/test/dynamo/test_subclasses.py
+index bc21315..d4827c4 100644
+--- a/test/dynamo/test_subclasses.py
++++ b/test/dynamo/test_subclasses.py
+@@ -622,6 +622,35 @@ class SubclassTests(_SubclassCompileCheckMixin, torch._dynamo.test_case.TestCase
+             f(njt1)
+             f(njt2)
+ 
++    def test_torch_function_computed_return_with_aot_autograd(self):
++        # gh-205666: converting a subclass input to a fake tensor must not
++        # dispatch its __torch_function__; the extra op would run under
++        # FakeTensorMode and leave a real tensor in the graph.
++        class Plus1Outside(torch.Tensor):
++            @classmethod
++            def __torch_function__(cls, func, types, args=(), kwargs=None):
++                with torch._C.DisableTorchFunctionSubclass():
++                    out = func(*args, **(kwargs or {}))
++                return out + 1.0 if torch.is_tensor(out) else out
++
++        class Plus1Inside(torch.Tensor):
++            @classmethod
++            def __torch_function__(cls, func, types, args=(), kwargs=None):
++                with torch._C.DisableTorchFunctionSubclass():
++                    out = func(*args, **(kwargs or {}))
++                    return out + 1.0 if torch.is_tensor(out) else out
++
++        def fn(x):
++            return x.sin().sum()
++
++        for cls in (Plus1Outside, Plus1Inside):
++            with self.subTest(cls=cls.__name__):
++                x = torch.tensor([1.0, 2.0], dtype=torch.float64).as_subclass(cls)
++                torch._dynamo.reset()
++                expected = fn(x)
++                actual = torch.compile(fn, backend="aot_eager", fullgraph=True)(x)
++                self.assertEqual(actual, expected)
++
+     def test_base_torch_function_tracing(self):
+         def fn(x):
+             return torch.add(x, 1)
+diff --git a/torch/_subclasses/fake_tensor.py b/torch/_subclasses/fake_tensor.py
+index 7218256..ff5708e 100644
+--- a/torch/_subclasses/fake_tensor.py
++++ b/torch/_subclasses/fake_tensor.py
+@@ -1458,14 +1458,19 @@ class FakeTensorConverter:
+                     constant=constant,
+                 )
+ 
+-        out = self.meta_converter(
+-            t,
+-            shape_env=shape_env,
+-            callback=mk_fake_tensor,
+-            source=source,
+-            symbolic_context=symbolic_context,
+-            trace=trace,
+-        )
++        # Converting a tensor to meta must not run a subclass's
++        # __torch_function__: the converter reads attributes like `_base`, and
++        # an implementation that post-processes results would otherwise run
++        # real ops while a FakeTensorMode is active (gh-205666).
++        with torch._C.DisableTorchFunctionSubclass():
++            out = self.meta_converter(
++                t,
++                shape_env=shape_env,
++                callback=mk_fake_tensor,
++                source=source,
++                symbolic_context=symbolic_context,
++                trace=trace,
++            )
+         if out is NotImplemented:
+             raise UnsupportedFakeTensorException("meta converter nyi")
+         if t.is_mkldnn:
+-- 
+2.53.0.windows.2
+

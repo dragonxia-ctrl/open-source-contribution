@@ -1,0 +1,97 @@
+From 70ac58df5a9ea2a24f3a0b826a3d8d74e65ad870 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Mon, 16 Nov 2026 04:01:18 +0000
+Subject: [PATCH] Preserve fixed point in get_ema_avg_fn using lerp
+
+get_ema_avg_fn computed decay * ema + (1 - decay) * current, which rounds
+both products and the sum and so drifts even when ema == current
+(~6e-5 after 2000 fp32 steps at decay=0.9999). Use torch.lerp for
+floating point and complex tensors, as get_ema_multi_avg_fn already does.
+Integer inputs keep the previous formula, and mixed floating dtypes are
+promoted as before.
+
+Fixes #201975
+---
+ test/optim/test_swa_utils.py | 40 ++++++++++++++++++++++++++++++++++++
+ torch/optim/swa_utils.py     |  7 +++++++
+ 2 files changed, 47 insertions(+)
+
+diff --git a/test/optim/test_swa_utils.py b/test/optim/test_swa_utils.py
+index 3e20c28..c93ac70 100644
+--- a/test/optim/test_swa_utils.py
++++ b/test/optim/test_swa_utils.py
+@@ -6,6 +6,7 @@ import pickle
+ import torch
+ from torch.optim.swa_utils import (
+     AveragedModel,
++    get_ema_avg_fn,
+     get_ema_multi_avg_fn,
+     get_swa_multi_avg_fn,
+     update_bn,
+@@ -143,6 +144,45 @@ class TestSWAUtilsGeneric(TestCase):
+             for b_avg, b_swa in zip(dnn.buffers(), averaged_dnn.module.buffers()):
+                 self.assertEqual(b_avg, b_swa)
+ 
++    def test_ema_avg_fn_preserves_fixed_point(self):
++        # When the EMA already equals the current parameter, the update must
++        # leave it unchanged and agree with get_ema_multi_avg_fn.
++        decay = 0.9999
++        for dtype in (torch.float32, torch.float64):
++            current = torch.tensor([0.7, -1.3, 2.5e-3], dtype=dtype)
++            ema_single = current.clone()
++            ema_multi = current.clone()
++            single_fn = get_ema_avg_fn(decay)
++            multi_fn = get_ema_multi_avg_fn(decay)
++            for step in range(2000):
++                ema_single = single_fn(ema_single, current, step)
++                multi_fn([ema_multi], [current], step)
++            self.assertEqual(ema_single, current, atol=0, rtol=0)
++            self.assertEqual(ema_multi, current, atol=0, rtol=0)
++
++    def test_ema_avg_fn_matches_formula(self):
++        decay = 0.9
++        ema = torch.randn(10, dtype=torch.float64)
++        current = torch.randn(10, dtype=torch.float64)
++        result = get_ema_avg_fn(decay)(ema, current, 0)
++        self.assertEqual(result, decay * ema + (1 - decay) * current)
++
++    def test_ema_avg_fn_mixed_dtype(self):
++        # An fp32 EMA of a bf16 parameter must still promote to fp32.
++        ema = torch.randn(10, dtype=torch.float32)
++        current = torch.randn(10, dtype=torch.bfloat16)
++        result = get_ema_avg_fn(0.9)(ema, current, 0)
++        self.assertEqual(result.dtype, torch.float32)
++        self.assertEqual(result, 0.9 * ema + 0.1 * current.float())
++
++    def test_ema_avg_fn_integer_dtype(self):
++        # Integer inputs keep the previous behavior (no lerp support).
++        ema = torch.tensor([10, 20, 30])
++        current = torch.tensor([20, 40, 60])
++        expected = 0.5 * ema + 0.5 * current
++        result = get_ema_avg_fn(0.5)(ema, current, 0)
++        self.assertEqual(result, expected)
++
+     def test_bn_update_eval_momentum(self):
+         objects = 100
+         input_channels = 3
+diff --git a/torch/optim/swa_utils.py b/torch/optim/swa_utils.py
+index 42017cc..6841fde 100644
+--- a/torch/optim/swa_utils.py
++++ b/torch/optim/swa_utils.py
+@@ -145,6 +145,13 @@ def get_ema_avg_fn(decay=0.999):
+ 
+     @torch.no_grad()
+     def ema_update(ema_param: Tensor, current_param: Tensor, num_averaged):
++        # Use lerp for floating point and complex tensors, matching
++        # get_ema_multi_avg_fn. ``decay * ema + (1 - decay) * current`` rounds
++        # both products and the sum, so it drifts even when ``ema == current``,
++        # whereas lerp keeps that fixed point exact.
++        dtype = torch.promote_types(ema_param.dtype, current_param.dtype)
++        if dtype.is_floating_point or dtype.is_complex:
++            return torch.lerp(ema_param.to(dtype), current_param.to(dtype), 1 - decay)
+         return decay * ema_param + (1 - decay) * current_param
+ 
+     return ema_update
+-- 
+2.43.0
+

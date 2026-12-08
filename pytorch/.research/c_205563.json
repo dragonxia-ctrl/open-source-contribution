@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7048426512",
+    "html_url": "https://github.com/pytorch/pytorch/issues/205563#issuecomment-7048426512",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/205563",
+    "id": 7048426512,
+    "node_id": "IC_kwDOA-j9z88AAAABpB50EA",
+    "user": {
+      "login": "ankitgala007",
+      "id": 204639277,
+      "node_id": "U_kgDODDKMLQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/204639277?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ankitgala007",
+      "html_url": "https://github.com/ankitgala007",
+      "followers_url": "https://api.github.com/users/ankitgala007/followers",
+      "following_url": "https://api.github.com/users/ankitgala007/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ankitgala007/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ankitgala007/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ankitgala007/subscriptions",
+      "organizations_url": "https://api.github.com/users/ankitgala007/orgs",
+      "repos_url": "https://api.github.com/users/ankitgala007/repos",
+      "events_url": "https://api.github.com/users/ankitgala007/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ankitgala007/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-20T19:16:13Z",
+    "updated_at": "2026-11-20T19:16:13Z",
+    "body": "I ran some benchmarks on MPS and noticed that a chain of N `select_scatter` writes gets compiled into a single kernel with nested selects, making the work per output element O(N).\n\nThe performance impact is pretty significant compared to an equivalent `cat`: **5x slower at N=8, 33x at N=64, and 300x at N=256.**\n\nI see that #205638 addresses the CPU path. Would extending `slice_scatter_chunking` to handle `select_scatter` and partial coverage make sense as a GPU/MPS follow-up?\n\n@IvanKobzarev @laithsakka\n",
+    "author_association": "CONTRIBUTOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7048426512/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

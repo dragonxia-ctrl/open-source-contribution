@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/6025329382",
+    "html_url": "https://github.com/pytorch/pytorch/issues/199920#issuecomment-6025329382",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/199920",
+    "id": 6025329382,
+    "node_id": "IC_kwDOA-j9z88AAAABZyM65g",
+    "user": {
+      "login": "he-yufeng",
+      "id": 40085740,
+      "node_id": "MDQ6VXNlcjQwMDg1NzQw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40085740?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/he-yufeng",
+      "html_url": "https://github.com/he-yufeng",
+      "followers_url": "https://api.github.com/users/he-yufeng/followers",
+      "following_url": "https://api.github.com/users/he-yufeng/following{/other_user}",
+      "gists_url": "https://api.github.com/users/he-yufeng/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/he-yufeng/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/he-yufeng/subscriptions",
+      "organizations_url": "https://api.github.com/users/he-yufeng/orgs",
+      "repos_url": "https://api.github.com/users/he-yufeng/repos",
+      "events_url": "https://api.github.com/users/he-yufeng/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/he-yufeng/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-10-06T20:58:38Z",
+    "updated_at": "2026-10-06T20:58:38Z",
+    "body": "I have a fix for this ready on my fork: https://github.com/he-yufeng/pytorch/tree/fix/fused-obs-fq-meta-resize (GitHub is currently refusing to let me open the PR, `CreatePullRequest` permission error; will open it once that clears).\n\nRoot cause confirmed exactly as analyzed here. Three layers had to move together:\n\n1. `meta__fused_moving_avg_obs_fq_helper` now mirrors the kernels and resizes the four state buffers when `per_row_fake_quant` is set and `running_min` is still empty (same condition as `fused_obs_fake_quant.cpp` and `FusedObsFakeQuant.cu`).\n2. With an honest meta, AOT's in-graph mutation application hits a shape change for the first time: `apply_in_graph_mutations` now emits a `resize_()` ahead of the `copy_()`, and the functional-graph checks accept a `resize_()` targeting a placeholder (and a `copy_()` into one).\n3. The runtime mutation epilogue (`keep_inference_input_mutations=False`) got the same treatment, codegen and reference implementation both.\n\nVerified against a stock 2.14.1 CPU wheel with the patch applied: fake shapes now match the real kernel ([8] x4 instead of [0],[0],[1],[1]), `torch.compile(fq, backend=\"aot_eager\", fullgraph=True)` on a fresh `FusedMovingAvgObsFakeQuantize` compiles and matches eager numerics including all buffer values, the epilogue path works too, and the existing input-mutation + functionalization tests around it still pass. New regression tests are in the branch (`TestAOTAutograd.test_input_mutation_resize_` covering both mutation paths, and a meta-side per-channel resize test in test_meta.py).\n\nOne known follow-up I deliberately left out: inductor guards compiled-code inputs on their post-mutation shapes, so a fresh-buffer module under `backend=\"inductor\"` still fails its entry guard on the first call. That needs inductor-side guard handling for in-graph input resize (the `inductor.resize_storage_bytes_` precedent), which felt like its own change.\n\n(This comment was prepared with AI assistance; the fix and the verification described were run as stated.)\n",
+    "author_association": "CONTRIBUTOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/6025329382/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

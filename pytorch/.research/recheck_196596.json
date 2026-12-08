@@ -1,0 +1,181 @@
+{
+  "url": "https://api.github.com/repos/pytorch/pytorch/issues/196596",
+  "repository_url": "https://api.github.com/repos/pytorch/pytorch",
+  "labels_url": "https://api.github.com/repos/pytorch/pytorch/issues/196596/labels{/name}",
+  "comments_url": "https://api.github.com/repos/pytorch/pytorch/issues/196596/comments",
+  "events_url": "https://api.github.com/repos/pytorch/pytorch/issues/196596/events",
+  "html_url": "https://github.com/pytorch/pytorch/issues/196596",
+  "id": 5413803046,
+  "node_id": "I_kwDOA-j9z88AAAABQrAUJg",
+  "number": 196596,
+  "title": "[inductor] addmm decomposition propagates NaN when beta=0 or alpha=0",
+  "user": {
+    "login": "christianaurichzm",
+    "id": 36874062,
+    "node_id": "MDQ6VXNlcjM2ODc0MDYy",
+    "avatar_url": "https://avatars.githubusercontent.com/u/36874062?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/christianaurichzm",
+    "html_url": "https://github.com/christianaurichzm",
+    "followers_url": "https://api.github.com/users/christianaurichzm/followers",
+    "following_url": "https://api.github.com/users/christianaurichzm/following{/other_user}",
+    "gists_url": "https://api.github.com/users/christianaurichzm/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/christianaurichzm/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/christianaurichzm/subscriptions",
+    "organizations_url": "https://api.github.com/users/christianaurichzm/orgs",
+    "repos_url": "https://api.github.com/users/christianaurichzm/repos",
+    "events_url": "https://api.github.com/users/christianaurichzm/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/christianaurichzm/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 1301347167,
+      "node_id": "MDU6TGFiZWwxMzAxMzQ3MTY3",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/triaged",
+      "name": "triaged",
+      "color": "006b75",
+      "default": false,
+      "description": "This issue has been looked at a team member, and triaged and prioritized into an appropriate module",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1311662461,
+      "node_id": "MDU6TGFiZWwxMzExNjYyNDYx",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20NaNs%20and%20Infs",
+      "name": "module: NaNs and Infs",
+      "color": "f7e101",
+      "default": false,
+      "description": "Problems related to NaN and Inf handling in floating point",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1756257244,
+      "node_id": "MDU6TGFiZWwxNzU2MjU3MjQ0",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/actionable",
+      "name": "actionable",
+      "color": "FF8400",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 2063790344,
+      "node_id": "MDU6TGFiZWwyMDYzNzkwMzQ0",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20correctness%20(silent)",
+      "name": "module: correctness (silent)",
+      "color": "f7e101",
+      "default": false,
+      "description": "issue that returns an incorrect result silently",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4291178647,
+      "node_id": "LA_kwDOA-j9z87_xjCX",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/oncall:%20pt2",
+      "name": "oncall: pt2",
+      "color": "6385A2",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4624772504,
+      "node_id": "LA_kwDOA-j9z88AAAABE6htmA",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20decompositions",
+      "name": "module: decompositions",
+      "color": "f7e101",
+      "default": false,
+      "description": "Topics related to decomposition (excluding PrimTorch)",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 4631339377,
+      "node_id": "LA_kwDOA-j9z88AAAABFAyhcQ",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20inductor",
+      "name": "module: inductor",
+      "color": "f9d0c4",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 10078293082,
+      "node_id": "LA_kwDOA-j9z88AAAACWLaMWg",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/bot-triaged",
+      "name": "bot-triaged",
+      "color": "0b8793",
+      "default": false,
+      "description": "This is a label only to be used by the auto triage bot",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 12018590897,
+      "node_id": "LA_kwDOA-j9z88AAAACzF0ksQ",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/release%20triage",
+      "name": "release triage",
+      "color": "425d7b",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-09-10T14:58:20Z",
+  "updated_at": "2026-09-14T03:32:02Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### 🐛 Describe the bug\n\n`torch.addmm` specifies that when `beta=0`, `input` is ignored, including any `nan` or `inf` values in it.\n\nThe Inductor `addmm` decomposition in `torch/_inductor/decomposition.py` doesn't preserve that behavior. On the CPU paths it computes:\n\n```python\nalpha * out + beta * self\n```\n\nso a NaN in `self` is still propagated through `0 * NaN`.\n\nThe same thing happens for `alpha=0`: NaNs from `mat1 @ mat2` are propagated even though eager `torch.addmm` ignores that term.\n\nThe decomposition already returns `NotImplemented` for `beta == 0` on CUDA.\n\nRepro on CPU:\n\n```python\nimport torch\n\ntorch.manual_seed(0)\n\ndef f_beta0(x, a, b):\n    return torch.addmm(x, a, b, beta=0)\n\ndef f_alpha0(x, a, b):\n    return torch.addmm(x, a, b, alpha=0)\n\nnan = float(\"nan\")\n\nx = torch.full((4,), nan)\na = torch.randn(1, 4)\nb = torch.randn(4, 4)\nprint(\"beta=0 eager:   \", f_beta0(x, a, b))\nprint(\"beta=0 compiled:\", torch.compile(f_beta0, fullgraph=True)(x, a, b))\n\nx = torch.randn(4)\na = torch.full((1, 4), nan)\nprint(\"alpha=0 eager:   \", f_alpha0(x, a, b))\nprint(\"alpha=0 compiled:\", torch.compile(f_alpha0, fullgraph=True)(x, a, b))\n```\n\nOutput:\n\n```text\nbeta=0 eager:    tensor([[ 1.6415,  3.2755, -0.4730, -3.2158]])\nbeta=0 compiled: tensor([[nan, nan, nan, nan]])\nalpha=0 eager:    tensor([[-0.8567,  1.1006, -1.0712,  0.1227]])\nalpha=0 compiled: tensor([[nan, nan, nan, nan]])\n```\n\nI also tried the same inputs with different backends and `fullgraph=True`. `eager` and `aot_eager` give the expected result, while `aot_eager_decomp_partition` and `inductor` return NaNs in both cases. That seems to narrow this down to the decomposition rather than the Inductor backend itself.\n\nI checked branch selection with fake XPU/CUDA tensors for the non-CPU `k == 1` path as well. XPU currently uses the decomposition for both `alpha=0` and `beta=0`. CUDA uses it for `alpha=0`, but already falls back for `beta=0`. I only checked branch selection here; I didn't run the numerical cases on GPU locally.\n\nA small fix is to return `NotImplemented` whenever either scalar is zero:\n\n```python\nif beta == 0 or alpha == 0:\n    return NotImplemented\n```\n\nThis generalizes the existing CUDA `beta == 0` fallback. With that change, the reproducer and the decomposition tests pass locally.\n\nRelated: #190936 also changes this `addmm` decomposition for `out_dtype` handling and currently removes the CUDA `beta == 0` fallback. Its CI has failures in `test_addmm_beta_zero_mismatched_bias_cuda`.\n\nThis is separate from #196577, which is about the post-grad `decompose_mm_pass`.\n\n\n### Versions\n\n```\nPyTorch version: 2.15.0.dev20260902+cpu\nIs debug build: False\nCUDA used to build PyTorch: None\nOS: Linux Mint 22.3 (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nPython version: 3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0] (64-bit runtime)\nPython platform: Linux-6.14.0-37-generic-x86_64-with-glibc2.39\nIs CUDA available: False\nIs XPU available: False\nCPU: AMD Ryzen 7 7735HS with Radeon Graphics\n\nVersions of relevant libraries:\n[pip3] numpy==2.5.2\n[pip3] torch==2.15.0.dev20260902+cpu\n```\n\ncc @chauhang @penguinwu @voznesenskym @EikanWang @jgong5 @Guobing-Chen @XiaobingSuper @zhuhaozhe @blzheng @wenzhe-nrv @jiayisunx @ipiszy @kadeng @muchulee8 @amjames @aakhundov @coconutruben @jataylo",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/196596/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/pytorch/pytorch/issues/196596/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

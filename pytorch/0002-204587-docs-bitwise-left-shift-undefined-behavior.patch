@@ -1,0 +1,31 @@
+From 26f568ec42e96f578ca1b6068aae6277a4b0201c Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Mon, 16 Nov 2026 04:17:09 +0000
+Subject: [PATCH] [docs] Document undefined behavior for out-of-range shifts in
+ bitwise_left_shift
+
+torch.bitwise_right_shift already states that the behavior is undefined
+when the right operand is negative or not smaller than the bit width of
+the promoted left operand. torch.bitwise_left_shift has the same
+restriction but did not document it. Add the same sentence.
+
+Fixes #204587
+---
+ torch/_torch_docs.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/torch/_torch_docs.py b/torch/_torch_docs.py
+index d320066..e7472cc 100644
+--- a/torch/_torch_docs.py
++++ b/torch/_torch_docs.py
+@@ -1843,6 +1843,8 @@ Computes the left arithmetic shift of :attr:`input` by :attr:`other` bits.
+ The input tensor must be of integral type. This operator supports
+ :ref:`broadcasting to a common shape <broadcasting-semantics>` and
+ :ref:`type promotion <type-promotion-doc>`.
++In any case, if the value of the right operand is negative or is greater
++or equal to the number of bits in the promoted left operand, the behavior is undefined.
+ 
+ The operation applied is:
+ 
+-- 
+2.43.0

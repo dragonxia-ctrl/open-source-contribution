@@ -1,0 +1,562 @@
+[
+  {
+    "name": "attn_ft.py",
+    "path": "test/functorch/attn_ft.py",
+    "sha": "f36042fed98e6564dba6efcfc3e7c2167dfec0b6",
+    "size": 8113,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/attn_ft.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/attn_ft.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/f36042fed98e6564dba6efcfc3e7c2167dfec0b6",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/attn_ft.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/attn_ft.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/f36042fed98e6564dba6efcfc3e7c2167dfec0b6",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/attn_ft.py"
+    }
+  },
+  {
+    "name": "attn_positional.py",
+    "path": "test/functorch/attn_positional.py",
+    "sha": "4523447111e18d1eab8639a5d766c9c74afe97ff",
+    "size": 5005,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/attn_positional.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/attn_positional.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4523447111e18d1eab8639a5d766c9c74afe97ff",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/attn_positional.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/attn_positional.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4523447111e18d1eab8639a5d766c9c74afe97ff",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/attn_positional.py"
+    }
+  },
+  {
+    "name": "common_utils.py",
+    "path": "test/functorch/common_utils.py",
+    "sha": "9deb81463335cc844ae034f73151ed14cb7293ee",
+    "size": 21959,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/common_utils.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/common_utils.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/9deb81463335cc844ae034f73151ed14cb7293ee",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/common_utils.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/common_utils.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/9deb81463335cc844ae034f73151ed14cb7293ee",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/common_utils.py"
+    }
+  },
+  {
+    "name": "dim",
+    "path": "test/functorch/dim",
+    "sha": "79359697d49b216b464c60f130b23e028bdc8255",
+    "size": 0,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/dim?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/tree/main/test/functorch/dim",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/trees/79359697d49b216b464c60f130b23e028bdc8255",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/dim?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/trees/79359697d49b216b464c60f130b23e028bdc8255",
+      "html": "https://github.com/pytorch/pytorch/tree/main/test/functorch/dim"
+    }
+  },
+  {
+    "name": "discover_coverage.py",
+    "path": "test/functorch/discover_coverage.py",
+    "sha": "6dd371b6ec8d1e7abecc346a8a3d192daa1fea65",
+    "size": 32094,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/discover_coverage.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/discover_coverage.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6dd371b6ec8d1e7abecc346a8a3d192daa1fea65",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/discover_coverage.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/discover_coverage.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6dd371b6ec8d1e7abecc346a8a3d192daa1fea65",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/discover_coverage.py"
+    }
+  },
+  {
+    "name": "functorch_additional_op_db.py",
+    "path": "test/functorch/functorch_additional_op_db.py",
+    "sha": "ff2c9cdd49ef23860231d7e627b46f81b120a7f2",
+    "size": 28516,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/functorch_additional_op_db.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/functorch_additional_op_db.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/ff2c9cdd49ef23860231d7e627b46f81b120a7f2",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/functorch_additional_op_db.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/functorch_additional_op_db.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/ff2c9cdd49ef23860231d7e627b46f81b120a7f2",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/functorch_additional_op_db.py"
+    }
+  },
+  {
+    "name": "test_ac.py",
+    "path": "test/functorch/test_ac.py",
+    "sha": "add2f1626c284da99c0c678ab3b998b3d0d45fe4",
+    "size": 15316,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/add2f1626c284da99c0c678ab3b998b3d0d45fe4",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_ac.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/add2f1626c284da99c0c678ab3b998b3d0d45fe4",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac.py"
+    }
+  },
+  {
+    "name": "test_ac_knapsack.py",
+    "path": "test/functorch/test_ac_knapsack.py",
+    "sha": "4e97c421944f96a501ca361b9b116aeb9018881f",
+    "size": 21432,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac_knapsack.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac_knapsack.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4e97c421944f96a501ca361b9b116aeb9018881f",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_ac_knapsack.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac_knapsack.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4e97c421944f96a501ca361b9b116aeb9018881f",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac_knapsack.py"
+    }
+  },
+  {
+    "name": "test_ac_logging.py",
+    "path": "test/functorch/test_ac_logging.py",
+    "sha": "efd91198296f24fbf237b5407c8c4bde28326aa0",
+    "size": 8185,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac_logging.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac_logging.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/efd91198296f24fbf237b5407c8c4bde28326aa0",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_ac_logging.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ac_logging.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/efd91198296f24fbf237b5407c8c4bde28326aa0",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ac_logging.py"
+    }
+  },
+  {
+    "name": "test_aot_joint_with_descriptors.py",
+    "path": "test/functorch/test_aot_joint_with_descriptors.py",
+    "sha": "40b2631a3e40a786b73c18860ed06e2f95750772",
+    "size": 64182,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_aot_joint_with_descriptors.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_aot_joint_with_descriptors.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/40b2631a3e40a786b73c18860ed06e2f95750772",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_aot_joint_with_descriptors.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_aot_joint_with_descriptors.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/40b2631a3e40a786b73c18860ed06e2f95750772",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_aot_joint_with_descriptors.py"
+    }
+  },
+  {
+    "name": "test_aotdispatch.py",
+    "path": "test/functorch/test_aotdispatch.py",
+    "sha": "4ab7efd851ba4050d4121865e2659aa8d01ee181",
+    "size": 567573,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_aotdispatch.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_aotdispatch.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4ab7efd851ba4050d4121865e2659aa8d01ee181",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_aotdispatch.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_aotdispatch.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/4ab7efd851ba4050d4121865e2659aa8d01ee181",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_aotdispatch.py"
+    }
+  },
+  {
+    "name": "test_codegen_backward_epilogue.py",
+    "path": "test/functorch/test_codegen_backward_epilogue.py",
+    "sha": "398df585d667e14062f0c51392abb7dab42a8bad",
+    "size": 5668,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_backward_epilogue.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_backward_epilogue.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/398df585d667e14062f0c51392abb7dab42a8bad",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_backward_epilogue.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_backward_epilogue.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/398df585d667e14062f0c51392abb7dab42a8bad",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_backward_epilogue.py"
+    }
+  },
+  {
+    "name": "test_codegen_backward_prologue.py",
+    "path": "test/functorch/test_codegen_backward_prologue.py",
+    "sha": "0a12786c96ba7fdbaf66fc1cc7a21b8945e44fcf",
+    "size": 3798,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_backward_prologue.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_backward_prologue.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/0a12786c96ba7fdbaf66fc1cc7a21b8945e44fcf",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_backward_prologue.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_backward_prologue.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/0a12786c96ba7fdbaf66fc1cc7a21b8945e44fcf",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_backward_prologue.py"
+    }
+  },
+  {
+    "name": "test_codegen_debug_assert.py",
+    "path": "test/functorch/test_codegen_debug_assert.py",
+    "sha": "2509715151432006f5f59f6320f5c2931350043e",
+    "size": 3025,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_debug_assert.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_debug_assert.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2509715151432006f5f59f6320f5c2931350043e",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_debug_assert.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_debug_assert.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2509715151432006f5f59f6320f5c2931350043e",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_debug_assert.py"
+    }
+  },
+  {
+    "name": "test_codegen_dedup.py",
+    "path": "test/functorch/test_codegen_dedup.py",
+    "sha": "862bda50eb82628774027cfd975f7b68f008ee2b",
+    "size": 3929,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_dedup.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_dedup.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/862bda50eb82628774027cfd975f7b68f008ee2b",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_dedup.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_dedup.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/862bda50eb82628774027cfd975f7b68f008ee2b",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_dedup.py"
+    }
+  },
+  {
+    "name": "test_codegen_mutation_epilogue.py",
+    "path": "test/functorch/test_codegen_mutation_epilogue.py",
+    "sha": "6bb1a610bcbe7abf4134ec3a769986ed15807739",
+    "size": 6605,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_mutation_epilogue.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_mutation_epilogue.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6bb1a610bcbe7abf4134ec3a769986ed15807739",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_mutation_epilogue.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_mutation_epilogue.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6bb1a610bcbe7abf4134ec3a769986ed15807739",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_mutation_epilogue.py"
+    }
+  },
+  {
+    "name": "test_codegen_output_alias.py",
+    "path": "test/functorch/test_codegen_output_alias.py",
+    "sha": "94903b25eafa75337c10f4a7fae5916a97939dbe",
+    "size": 18127,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_output_alias.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_output_alias.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/94903b25eafa75337c10f4a7fae5916a97939dbe",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_output_alias.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_output_alias.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/94903b25eafa75337c10f4a7fae5916a97939dbe",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_output_alias.py"
+    }
+  },
+  {
+    "name": "test_codegen_runtime_wrapper.py",
+    "path": "test/functorch/test_codegen_runtime_wrapper.py",
+    "sha": "2b520de2ac8f5306089a2488cd03ddb979bcc63d",
+    "size": 19044,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_runtime_wrapper.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_runtime_wrapper.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2b520de2ac8f5306089a2488cd03ddb979bcc63d",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_codegen_runtime_wrapper.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_codegen_runtime_wrapper.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2b520de2ac8f5306089a2488cd03ddb979bcc63d",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_codegen_runtime_wrapper.py"
+    }
+  },
+  {
+    "name": "test_compile_to_python.py",
+    "path": "test/functorch/test_compile_to_python.py",
+    "sha": "9a13cb037de0ce84ad63f752b11d4969afd693bc",
+    "size": 59018,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_compile_to_python.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_compile_to_python.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/9a13cb037de0ce84ad63f752b11d4969afd693bc",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_compile_to_python.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_compile_to_python.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/9a13cb037de0ce84ad63f752b11d4969afd693bc",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_compile_to_python.py"
+    }
+  },
+  {
+    "name": "test_control_flow.py",
+    "path": "test/functorch/test_control_flow.py",
+    "sha": "2155ea72828be4f5164822f62e4d3586cb06aa27",
+    "size": 581291,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_control_flow.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_control_flow.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2155ea72828be4f5164822f62e4d3586cb06aa27",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_control_flow.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_control_flow.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/2155ea72828be4f5164822f62e4d3586cb06aa27",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_control_flow.py"
+    }
+  },
+  {
+    "name": "test_control_flow_cuda_initialization.py",
+    "path": "test/functorch/test_control_flow_cuda_initialization.py",
+    "sha": "adba892beda0c651b6589a54f61bc8b50090815d",
+    "size": 3467,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_control_flow_cuda_initialization.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_control_flow_cuda_initialization.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/adba892beda0c651b6589a54f61bc8b50090815d",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_control_flow_cuda_initialization.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_control_flow_cuda_initialization.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/adba892beda0c651b6589a54f61bc8b50090815d",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_control_flow_cuda_initialization.py"
+    }
+  },
+  {
+    "name": "test_dims.py",
+    "path": "test/functorch/test_dims.py",
+    "sha": "b3fd6d4c3c9676ada70ae43448954f5cc82b8788",
+    "size": 21607,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_dims.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_dims.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/b3fd6d4c3c9676ada70ae43448954f5cc82b8788",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_dims.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_dims.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/b3fd6d4c3c9676ada70ae43448954f5cc82b8788",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_dims.py"
+    }
+  },
+  {
+    "name": "test_eager_transforms.py",
+    "path": "test/functorch/test_eager_transforms.py",
+    "sha": "e5a4afd9808ba942de9ce49fb8298b1c070d51a8",
+    "size": 202874,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_eager_transforms.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_eager_transforms.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/e5a4afd9808ba942de9ce49fb8298b1c070d51a8",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_eager_transforms.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_eager_transforms.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/e5a4afd9808ba942de9ce49fb8298b1c070d51a8",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_eager_transforms.py"
+    }
+  },
+  {
+    "name": "test_leaf_function.py",
+    "path": "test/functorch/test_leaf_function.py",
+    "sha": "98a9182c196daf31fcb1dfc2adf7a7e28e2983a3",
+    "size": 104073,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_leaf_function.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_leaf_function.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/98a9182c196daf31fcb1dfc2adf7a7e28e2983a3",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_leaf_function.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_leaf_function.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/98a9182c196daf31fcb1dfc2adf7a7e28e2983a3",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_leaf_function.py"
+    }
+  },
+  {
+    "name": "test_logging.py",
+    "path": "test/functorch/test_logging.py",
+    "sha": "7df72d5cf7f62715fb9b39b1a5891ebc8de72f55",
+    "size": 748,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_logging.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_logging.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/7df72d5cf7f62715fb9b39b1a5891ebc8de72f55",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_logging.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_logging.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/7df72d5cf7f62715fb9b39b1a5891ebc8de72f55",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_logging.py"
+    }
+  },
+  {
+    "name": "test_memory_efficient_fusion.py",
+    "path": "test/functorch/test_memory_efficient_fusion.py",
+    "sha": "01263e1cfdd9a7f3f2a3769ed0c87d3dcb9d58d6",
+    "size": 15435,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_memory_efficient_fusion.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_memory_efficient_fusion.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/01263e1cfdd9a7f3f2a3769ed0c87d3dcb9d58d6",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_memory_efficient_fusion.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_memory_efficient_fusion.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/01263e1cfdd9a7f3f2a3769ed0c87d3dcb9d58d6",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_memory_efficient_fusion.py"
+    }
+  },
+  {
+    "name": "test_minifier.py",
+    "path": "test/functorch/test_minifier.py",
+    "sha": "d6edb373f36bdfe9f442cba8233fed4440647d58",
+    "size": 7167,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_minifier.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_minifier.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/d6edb373f36bdfe9f442cba8233fed4440647d58",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_minifier.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_minifier.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/d6edb373f36bdfe9f442cba8233fed4440647d58",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_minifier.py"
+    }
+  },
+  {
+    "name": "test_ops.py",
+    "path": "test/functorch/test_ops.py",
+    "sha": "d49740ff84b7fd339b81d1dea98f8087ee95fd71",
+    "size": 127201,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ops.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ops.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/d49740ff84b7fd339b81d1dea98f8087ee95fd71",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_ops.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_ops.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/d49740ff84b7fd339b81d1dea98f8087ee95fd71",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_ops.py"
+    }
+  },
+  {
+    "name": "test_parsing.py",
+    "path": "test/functorch/test_parsing.py",
+    "sha": "73cdc944163c1690ead497c061d699e2550beee2",
+    "size": 11442,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_parsing.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_parsing.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/73cdc944163c1690ead497c061d699e2550beee2",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_parsing.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_parsing.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/73cdc944163c1690ead497c061d699e2550beee2",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_parsing.py"
+    }
+  },
+  {
+    "name": "test_rearrange.py",
+    "path": "test/functorch/test_rearrange.py",
+    "sha": "69d3c3b5a3201459155dab12d2e151446430c8ca",
+    "size": 8441,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_rearrange.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_rearrange.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/69d3c3b5a3201459155dab12d2e151446430c8ca",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_rearrange.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_rearrange.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/69d3c3b5a3201459155dab12d2e151446430c8ca",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_rearrange.py"
+    }
+  },
+  {
+    "name": "test_source_emit.py",
+    "path": "test/functorch/test_source_emit.py",
+    "sha": "cac688d5797e0b9207f41b2244170688dbb60660",
+    "size": 25986,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_source_emit.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_source_emit.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/cac688d5797e0b9207f41b2244170688dbb60660",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_source_emit.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_source_emit.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/cac688d5797e0b9207f41b2244170688dbb60660",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_source_emit.py"
+    }
+  },
+  {
+    "name": "test_subclass_codegen.py",
+    "path": "test/functorch/test_subclass_codegen.py",
+    "sha": "fb57a6a558c9bed99161985e80221787a18e6d2c",
+    "size": 19967,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_subclass_codegen.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_subclass_codegen.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/fb57a6a558c9bed99161985e80221787a18e6d2c",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_subclass_codegen.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_subclass_codegen.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/fb57a6a558c9bed99161985e80221787a18e6d2c",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_subclass_codegen.py"
+    }
+  },
+  {
+    "name": "test_vmap.py",
+    "path": "test/functorch/test_vmap.py",
+    "sha": "232b7c071efb8438478a7f736381aae101874c32",
+    "size": 256001,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_vmap.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_vmap.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/232b7c071efb8438478a7f736381aae101874c32",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_vmap.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_vmap.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/232b7c071efb8438478a7f736381aae101874c32",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_vmap.py"
+    }
+  },
+  {
+    "name": "test_vmap_registrations.py",
+    "path": "test/functorch/test_vmap_registrations.py",
+    "sha": "a71826f0c23ec91ac278fc202f22a83182e9f771",
+    "size": 9490,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_vmap_registrations.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_vmap_registrations.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/a71826f0c23ec91ac278fc202f22a83182e9f771",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/test_vmap_registrations.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/test_vmap_registrations.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/a71826f0c23ec91ac278fc202f22a83182e9f771",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/test_vmap_registrations.py"
+    }
+  },
+  {
+    "name": "xfail_suggester.py",
+    "path": "test/functorch/xfail_suggester.py",
+    "sha": "99f6e85c8cbb4de3a928cfd4c1f943c3c40f4faf",
+    "size": 3696,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/xfail_suggester.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/functorch/xfail_suggester.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/99f6e85c8cbb4de3a928cfd4c1f943c3c40f4faf",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/functorch/xfail_suggester.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/functorch/xfail_suggester.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/99f6e85c8cbb4de3a928cfd4c1f943c3c40f4faf",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/functorch/xfail_suggester.py"
+    }
+  }
+]

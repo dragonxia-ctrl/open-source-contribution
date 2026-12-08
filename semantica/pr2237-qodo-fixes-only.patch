@@ -1,0 +1,392 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 51b234a4..ec0bb5b9 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -99,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   - The endpoint merged every upload into the in-memory `GraphSession`, so re-importing an updated source never dropped the nodes and edges that had disappeared from it; they kept showing up in search, analytics and the graph view until the server restarted
+   - New `?mode=replace` query parameter rebuilds the session graph from the upload instead. The default stays `mode=add`, so existing callers are unaffected. The response gains `mode`, `nodes_removed`, `edges_removed` and `annotations_removed`, and in replace mode `nodes_added`/`edges_added` count only ids that were not in the graph before, which doubles as the diff since the previous load
+   - A replace validates the SKOS hierarchy against the upload alone before clearing anything, so a rejected upload leaves the session untouched, and an empty upload is refused with 422 rather than wiping the graph. Annotations on removed nodes are dropped with them; annotations on surviving nodes are kept
++  - A replace also rejects uploads that contain records but no *loadable* nodes or edges (for example `{"nodes": [{"text": "orphan"}]}`), and it publishes the removed node and edge ids through mutation tracking so audit records can identify what was deleted. The Explorer graph view refetches on `RELOAD_GRAPH`, and `/api/provenance` no longer serves lineage for a removed node even though the separate provenance store retains it for audit
+   - `ContextGraph.clear()` now also clears the analytics cache, as `load_from_file()` already did, so cached centrality/community results no longer outlive the graph they describe
+ 
+ - **Provenance checksums were not injective: two records that differed only in where a field boundary fell hashed the same** (fixes #2136) by @pkupt
+diff --git a/docs/reference/explorer.md b/docs/reference/explorer.md
+index fff0046d..9cc0da2d 100644
+--- a/docs/reference/explorer.md
++++ b/docs/reference/explorer.md
+@@ -313,7 +313,7 @@ Full interactive docs at `http://localhost:8000/docs`. All endpoints accept and
+     | :-------- | :------ | :----------- |
+     | `/api/export` | `POST` | Export graph as JSON or CSV: body: `{format, node_ids}` |
+     | `/api/export/distance-enriched` | `POST` | Export pairwise distances as CSV or JSONL |
+-    | `/api/import` | `POST` | Import nodes/edges from `.json` or `.csv` file (max 50 MB). `?mode=add` (default) only adds; `?mode=replace` rebuilds the graph from the file and reports `nodes_removed`/`edges_removed` |
++    | `/api/import` | `POST` | Import nodes/edges from `.json` or `.csv` file (max 50 MB). `?mode=add` (default) only adds; `?mode=replace` rebuilds the graph from the file and reports `nodes_removed`/`edges_removed`. A replace is refused with 422 if the upload has no loadable nodes or edges |
+ 
+   </Accordion>
+   <Accordion title="Health & Info">
+@@ -404,7 +404,7 @@ The server only binds to `127.0.0.1` by default. To access Explorer from another
+ The import endpoint (`/api/import`) only parses `.json` and `.csv` files. Other formats return HTTP 422. JSON files must contain a top-level `entities`/`nodes` array or `relationships`/`edges` array.
+ 
+ **Removed entities still show up after re-importing**
+-`/api/import` is additive by default: it never deletes anything that is missing from the new file. Re-import with `?mode=replace` to make the session match the file. A replace with an empty file is refused (HTTP 422) so a wrong upload cannot clear the graph.
++`/api/import` is additive by default: it never deletes anything that is missing from the new file. Re-import with `?mode=replace` to make the session match the file. A replace with an empty file is refused (HTTP 422) so a wrong upload cannot clear the graph; an upload whose records have no usable ids or edge endpoints is refused for the same reason. Connected graph views refetch automatically after a replacement, and removed ids are recorded in mutation tracking for audit.
+ 
+ **`PathFinder not available` error from `/api/graph/path`**
+ Path finding requires the `semantica[kg]` extras. Install with `pip install "semantica[all]"`.
+diff --git a/explorer/src/workspaces/GraphWorkspace/GraphWorkspace.tsx b/explorer/src/workspaces/GraphWorkspace/GraphWorkspace.tsx
+index ea5fc713..8c78af51 100644
+--- a/explorer/src/workspaces/GraphWorkspace/GraphWorkspace.tsx
++++ b/explorer/src/workspaces/GraphWorkspace/GraphWorkspace.tsx
+@@ -1932,6 +1932,22 @@ export function GraphWorkspace({ externalFocusNodeId, externalFocusToken, onDirt
+         }
+         const eventType = message.data?.event_type;
+         const payload = message.data?.payload;
++        if (eventType === "RELOAD_GRAPH") {
++          // A replacement import rebuilt the session graph. The ADD/UPDATE
++          // branches below cannot remove entities that disappeared from the
++          // upload, so refetch and replace the whole graph from the server.
++          logEvent(
++            "import",
++            `Reloading graph after server replacement${
++              typeof payload?.nodes_removed === "number" ? ` (${payload.nodes_removed} removed)` : ""
++            }`,
++            payload,
++          );
++          void refetchGraph().catch((reloadError) => {
++            console.error("[GraphWorkspace] graph reload after replacement failed", reloadError);
++          });
++          return;
++        }
+         if (eventType === "ADD_NODE" && payload?.id) {
+           batchMergeNodes([
+             {
+@@ -1992,7 +2008,7 @@ export function GraphWorkspace({ externalFocusNodeId, externalFocusToken, onDirt
+     return () => {
+       socket.close();
+     };
+-  }, [markdownRefreshGuard]);
++  }, [markdownRefreshGuard, refetchGraph]);
+ 
+   useEffect(() => {
+     setCollapsedNeighborhoodNodeIds([]);
+diff --git a/semantica/explorer/routes/export_import.py b/semantica/explorer/routes/export_import.py
+index 90fccc74..5e74d6bd 100644
+--- a/semantica/explorer/routes/export_import.py
++++ b/semantica/explorer/routes/export_import.py
+@@ -72,14 +72,10 @@ def _apply_import(
+     """Apply parsed nodes/edges to the session in the requested ``mode``."""
+     try:
+         if mode == "replace":
+-            # A replace from an empty payload would wipe the whole session. A
+-            # source that really is empty is indistinguishable from a wrong or
+-            # truncated upload here, so refuse rather than guess.
+-            if not nodes and not edges:
+-                raise HTTPException(
+-                    status_code=422,
+-                    detail="Refusing mode=replace with an empty payload: it would clear the whole graph.",
+-                )
++            # GraphSession rejects payloads with no loadable records before it
++            # clears anything, so an "empty" check here (which only sees list
++            # lengths, not whether ContextGraph can load the records) is not
++            # enough to protect a replace.
+             summary = session.replace_nodes_and_edges(nodes, edges)
+             return ImportResponse(
+                 status="success",
+diff --git a/semantica/explorer/routes/provenance.py b/semantica/explorer/routes/provenance.py
+index a7861135..9b239a4d 100644
+--- a/semantica/explorer/routes/provenance.py
++++ b/semantica/explorer/routes/provenance.py
+@@ -181,6 +181,12 @@ def _build_provenance(session: GraphSession, node_id: Optional[str] = None) -> d
+     if not node_id:
+         return {"nodes": [], "edges": [], "source": "graph_traversal"}
+ 
++    # Historical provenance is kept for audit, but a node that a replacement
++    # import removed must not be resurrected by the live-graph endpoint.
++    was_removed = getattr(session, "was_removed_by_graph_replacement", None)
++    if callable(was_removed) and was_removed(node_id):
++        return {"nodes": [], "edges": [], "source": "graph_traversal"}
++
+     try:
+         manager = getattr(session, "provenance_manager", None)
+         if manager is not None:
+diff --git a/semantica/explorer/session.py b/semantica/explorer/session.py
+index 77b05448..7edafe54 100644
+--- a/semantica/explorer/session.py
++++ b/semantica/explorer/session.py
+@@ -13,7 +13,12 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional
+ 
+ import networkx as nx
+ 
+-from ..context.context_graph import ContextGraph, _resolve_edge_identity
++from ..context.context_graph import (
++    ContextGraph,
++    _coerce_edge_endpoint,
++    _coerce_node_id,
++    _resolve_edge_identity,
++)
+ from .search_index import GraphSearchIndex
+ from ..utils.skos import is_skos_hierarchy_edge, validate_skos_hierarchy
+ 
+@@ -64,6 +69,10 @@ class GraphSession:
+         self._provenance_manager: Any = None
+ 
+         self._graph_revision: int = 0
++        # Node ids dropped by mode=replace imports that are not back in the
++        # graph. Provenance keeps its audit records, but the live-graph
++        # endpoint must not serve lineage for an entity a replacement removed.
++        self._replaced_away_node_ids: set[str] = set()
+         self._cached_embeddings: Optional[Dict[str, List[float]]] = None
+         self._cached_graph_revision: int = -1
+         self.rebuild_search_index()
+@@ -908,6 +917,13 @@ class GraphSession:
+         This is the explicit counterpart: the graph is cleared and rebuilt from
+         the payload, so afterwards it reflects the source and nothing else.
+ 
++        Only records that ``ContextGraph`` can load count as payload: nodes
++        need a usable id and edges need usable endpoints. A payload made only
++        of records it would skip is rejected before the clear, because a
++        non-empty JSON array alone does not prove the upload can rebuild the
++        graph ({"nodes": [{"text": "orphan"}], "edges": []} would otherwise
++        pass an emptiness check and then erase the session).
++
+         The SKOS hierarchy is validated against the *payload alone* before
+         anything is cleared -- the existing edges are about to be dropped, so
+         they must not veto the new graph, and a payload that is rejected
+@@ -917,6 +933,12 @@ class GraphSession:
+         The graph object itself is kept (cleared in place) because the mutation
+         bridge, markdown resources and provenance wiring hold references to it.
+ 
++        Removed node and edge ids are published to the mutation callback after
++        the rebuild, so mutation-tracked audit records can still identify what
++        a replacement deleted. Removed node ids are also remembered while they
++        stay absent, which lets the live-graph provenance endpoint avoid
++        serving lineage left behind in the separate provenance store.
++
+         Returns:
+             Counts: ``nodes_imported``/``edges_imported`` (loaded from the
+             payload), ``nodes_added``/``edges_added`` (ids that were not in the
+@@ -924,15 +946,43 @@ class GraphSession:
+             the graph before and are not any more) and ``annotations_removed``.
+ 
+         Raises:
+-            ValueError: the payload's SKOS hierarchy contains a cycle.
++            ValueError: the payload has no loadable nodes or edges, or its SKOS
++                hierarchy contains a cycle.
+         """
+         with self._lock:
++            loadable_nodes = [
++                node
++                for node in nodes
++                if isinstance(node, dict) and _coerce_node_id(node) is not None
++            ]
++            loadable_edges = [
++                edge
++                for edge in edges
++                if isinstance(edge, dict)
++                and _coerce_edge_endpoint(edge, "source") is not None
++                and _coerce_edge_endpoint(edge, "target") is not None
++            ]
++            if not nodes and not edges:
++                raise ValueError(
++                    "Refusing mode=replace with an empty payload: it would clear the whole graph."
++                )
++            if not loadable_nodes and not loadable_edges:
++                raise ValueError(
++                    "Refusing mode=replace with a payload that contains no loadable "
++                    "nodes or edges: it would clear the whole graph."
++                )
++
+             hierarchy_edges = [edge for edge in edges if is_skos_hierarchy_edge(edge)]
+             if hierarchy_edges:
+                 validate_skos_hierarchy(hierarchy_edges, [])
+ 
+-            old_node_ids = set(self.graph.nodes)
+-            old_edge_ids = set(self.graph._edge_index)
++            # Keep references to the objects, not copies of their payloads:
++            # clear() only drops the indexes, so the removed entities can still
++            # be described to the audit callback once the rebuild succeeded.
++            old_nodes = dict(self.graph.nodes)
++            old_edges = dict(self.graph._edge_index)
++            old_node_ids = set(old_nodes)
++            old_edge_ids = set(old_edges)
+ 
+             has_mutation_callback = callable(getattr(self.graph, "mutation_callback", None))
+             self.graph.clear()
+@@ -941,6 +991,11 @@ class GraphSession:
+ 
+             new_node_ids = set(self.graph.nodes)
+             new_edge_ids = set(self.graph._edge_index)
++            removed_node_ids = old_node_ids - new_node_ids
++            removed_edge_ids = old_edge_ids - new_edge_ids
++
++            self._replaced_away_node_ids.update(removed_node_ids)
++            self._replaced_away_node_ids.difference_update(new_node_ids)
+ 
+             stale_annotations = [
+                 ann_id
+@@ -955,16 +1010,26 @@ class GraphSession:
+                 "edges_imported": edges_imported,
+                 "nodes_added": len(new_node_ids - old_node_ids),
+                 "edges_added": len(new_edge_ids - old_edge_ids),
+-                "nodes_removed": len(old_node_ids - new_node_ids),
+-                "edges_removed": len(old_edge_ids - new_edge_ids),
++                "nodes_removed": len(removed_node_ids),
++                "edges_removed": len(removed_edge_ids),
+                 "annotations_removed": len(stale_annotations),
+             }
+ 
+-            # ``clear()`` emits no events, so removed nodes would otherwise
+-            # linger in the search index. RELOAD_GRAPH makes the mutation
+-            # bridge bump the revision, rebuild the index and tell WebSocket
+-            # clients; without a bridge the session does the first two itself.
++            # ``clear()`` emits no events, so removed entities would otherwise
++            # vanish from mutation-tracked audits unnoticed and linger in the
++            # search index. Publish each removal (with the payload that was
++            # dropped), then RELOAD_GRAPH so the bridge bumps the revision,
++            # rebuilds the index and tells WebSocket clients to refetch.
++            # Without a bridge the session does the revision/index work itself.
+             if has_mutation_callback:
++                for node_id in sorted(removed_node_ids):
++                    self.graph._emit_mutation(
++                        "REMOVE_NODE", node_id, old_nodes[node_id].to_dict()
++                    )
++                for edge_id in sorted(removed_edge_ids):
++                    self.graph._emit_mutation(
++                        "REMOVE_EDGE", edge_id, old_edges[edge_id].to_dict()
++                    )
+                 self.graph._emit_mutation("RELOAD_GRAPH", "", dict(summary))
+             else:
+                 self._bump_graph_revision_locked()
+@@ -972,6 +1037,20 @@ class GraphSession:
+             self.rebuild_search_index()
+         return summary
+ 
++    def was_removed_by_graph_replacement(self, node_id: str) -> bool:
++        """Whether ``node_id`` is absent because a replace import dropped it.
++
++        Provenance records are deliberately retained for audit, so callers that
++        expose live-graph data use this to avoid serving lineage for an entity
++        that the current graph no longer contains. Membership takes precedence,
++        so a node re-added after the replacement reports ``False`` again.
++        """
++        with self._lock:
++            return (
++                node_id in self._replaced_away_node_ids
++                and node_id not in self.graph.nodes
++            )
++
+     def add_node(
+         self,
+         node_id: str,
+diff --git a/tests/explorer/test_import_replace.py b/tests/explorer/test_import_replace.py
+index 42acc252..fc2d266a 100644
+--- a/tests/explorer/test_import_replace.py
++++ b/tests/explorer/test_import_replace.py
+@@ -212,6 +212,108 @@ class TestReplaceIsSafe:
+         assert _node_ids(session) == {"A", "K"}
+ 
+ 
++class TestUnusablePayloads:
++    def test_nonempty_payload_without_loadable_records_does_not_wipe_the_session(
++        self, client, session
++    ):
++        # The node list is non-empty, so checking list lengths alone would let
++        # this through; ContextGraph skips the id-less node only *after* the
++        # clear, which would leave an empty graph and a success response.
++        response = _post(
++            client,
++            '{"nodes": [{"text": "orphan"}], "edges": []}',
++            mode="replace",
++        )
++        assert response.status_code == 422
++        assert "loadable" in response.json()["detail"].lower()
++        assert _node_ids(session) == {"A", "K"}
++        assert len(session.graph.edges) == 1
++
++    def test_unusable_payload_is_rejected_before_the_clear(self, session):
++        with pytest.raises(ValueError, match="no loadable"):
++            session.replace_nodes_and_edges([{"text": "orphan"}], [])
++        assert _node_ids(session) == {"A", "K"}
++
++
++class TestReplacementAuditTrail:
++    def test_removed_entities_are_published_to_mutation_tracking(self, session):
++        records = []
++        session.graph.mutation_callback = (
++            lambda operation, entity_id, payload: records.append(
++                (operation, entity_id, payload)
++            )
++        )
++        old_edge_id = next(iter(session.graph._edge_index))
++
++        session.replace_nodes_and_edges(
++            [
++                {"id": "K", "type": "entity", "properties": {"content": "kept kiwi"}},
++                {
++                    "id": "B",
++                    "type": "entity",
++                    "properties": {"content": "brand new banana"},
++                },
++            ],
++            [{"source_id": "K", "target_id": "B", "type": "related_to"}],
++        )
++
++        removals = {
++            (operation, entity_id)
++            for operation, entity_id, _payload in records
++            if operation in {"REMOVE_NODE", "REMOVE_EDGE"}
++        }
++        assert ("REMOVE_NODE", "A") in removals
++        assert ("REMOVE_EDGE", old_edge_id) in removals
++
++        removed_node_payload = next(
++            payload
++            for operation, entity_id, payload in records
++            if operation == "REMOVE_NODE" and entity_id == "A"
++        )
++        assert removed_node_payload["id"] == "A"
++        assert removed_node_payload["properties"]["content"] == "stale apple"
++
++        # Removals are published after the rebuild, then the reload marker.
++        assert records[-1][0] == "RELOAD_GRAPH"
++
++
++class TestProvenanceAfterReplacement:
++    def test_removed_node_lineage_is_hidden_but_audit_history_is_kept(
++        self, client, session
++    ):
++        manager = session.provenance_manager
++        manager.track_entity(entity_id="A", source="doc_1", entity_type="entity")
++
++        live = client.get("/api/provenance", params={"node_id": "A"}).json()
++        assert live["source"] == "audit"
++
++        assert _post(client, _UPDATED_SOURCE, mode="replace").status_code == 200
++
++        gone = client.get("/api/provenance", params={"node_id": "A"})
++        assert gone.status_code == 200
++        assert gone.json()["nodes"] == []
++        assert gone.json()["edges"] == []
++
++        # The separate provenance store is not rewritten: audit history stays.
++        assert manager.get_lineage("A").get("entity_count", 0) > 0
++
++    def test_audit_only_entities_are_still_served_after_a_replacement(
++        self, client, session
++    ):
++        manager = session.provenance_manager
++        manager.track_entity(
++            entity_id="tracked_outside_graph", source="doc_1", entity_type="entity"
++        )
++
++        assert _post(client, _UPDATED_SOURCE, mode="replace").status_code == 200
++
++        response = client.get(
++            "/api/provenance", params={"node_id": "tracked_outside_graph"}
++        )
++        assert response.status_code == 200
++        assert response.json()["source"] == "audit"
++
++
+ class TestSessionWithoutBridge:
+     """A bare GraphSession has no mutation bridge; it must sync itself."""
+ 

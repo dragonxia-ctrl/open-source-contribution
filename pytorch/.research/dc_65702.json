@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/948871295",
+    "html_url": "https://github.com/pytorch/pytorch/issues/65702#issuecomment-948871295",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/65702",
+    "id": 948871295,
+    "node_id": "IC_kwDOA-j9z844jqB_",
+    "user": {
+      "login": "jbschlosser",
+      "id": 75754324,
+      "node_id": "MDQ6VXNlcjc1NzU0MzI0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/75754324?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jbschlosser",
+      "html_url": "https://github.com/jbschlosser",
+      "followers_url": "https://api.github.com/users/jbschlosser/followers",
+      "following_url": "https://api.github.com/users/jbschlosser/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbschlosser/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbschlosser/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbschlosser/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbschlosser/orgs",
+      "repos_url": "https://api.github.com/users/jbschlosser/repos",
+      "events_url": "https://api.github.com/users/jbschlosser/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbschlosser/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2021-10-21T18:00:12Z",
+    "updated_at": "2021-10-21T18:00:12Z",
+    "body": "Hey @catalys1, thanks for the report! We'd accept a PR updating the docs to indicate that the more general case is also supported.",
+    "author_association": "CONTRIBUTOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/948871295/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

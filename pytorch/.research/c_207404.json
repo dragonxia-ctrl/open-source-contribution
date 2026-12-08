@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7390751634",
+    "html_url": "https://github.com/pytorch/pytorch/issues/207404#issuecomment-7390751634",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/207404",
+    "id": 7390751634,
+    "node_id": "IC_kwDOA-j9z88AAAABuIXrkg",
+    "user": {
+      "login": "naromero77amd",
+      "id": 165712832,
+      "node_id": "U_kgDOCeCTwA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/165712832?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/naromero77amd",
+      "html_url": "https://github.com/naromero77amd",
+      "followers_url": "https://api.github.com/users/naromero77amd/followers",
+      "following_url": "https://api.github.com/users/naromero77amd/following{/other_user}",
+      "gists_url": "https://api.github.com/users/naromero77amd/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/naromero77amd/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/naromero77amd/subscriptions",
+      "organizations_url": "https://api.github.com/users/naromero77amd/orgs",
+      "repos_url": "https://api.github.com/users/naromero77amd/repos",
+      "events_url": "https://api.github.com/users/naromero77amd/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/naromero77amd/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-03T20:07:16Z",
+    "updated_at": "2026-12-03T20:07:16Z",
+    "body": "@menglcai-amd Please go ahead and open up a PR.",
+    "author_association": "COLLABORATOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7390751634/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]
