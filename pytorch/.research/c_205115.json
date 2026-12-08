@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/6924163880",
+    "html_url": "https://github.com/pytorch/pytorch/issues/205115#issuecomment-6924163880",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/205115",
+    "id": 6924163880,
+    "node_id": "IC_kwDOA-j9z88AAAABnLZbKA",
+    "user": {
+      "login": "aorenste",
+      "id": 19294870,
+      "node_id": "MDQ6VXNlcjE5Mjk0ODcw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19294870?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/aorenste",
+      "html_url": "https://github.com/aorenste",
+      "followers_url": "https://api.github.com/users/aorenste/followers",
+      "following_url": "https://api.github.com/users/aorenste/following{/other_user}",
+      "gists_url": "https://api.github.com/users/aorenste/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/aorenste/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/aorenste/subscriptions",
+      "organizations_url": "https://api.github.com/users/aorenste/orgs",
+      "repos_url": "https://api.github.com/users/aorenste/repos",
+      "events_url": "https://api.github.com/users/aorenste/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/aorenste/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-16T17:39:44Z",
+    "updated_at": "2026-11-16T17:39:44Z",
+    "body": "My agent says:\n\n### Agent analysis (AI-generated)\n\n> **False positive:** `FunctionalInverses::unfold_inverse` (`aten/src/ATen/FunctionalInverses.cpp`) treats any `size > step` as internal overlap. That condition is necessary but not sufficient, because windows only overlap if there are at least two of them. In the repro, `unfold(0, 2, 1)` on a dim of length 2 produces a single window. The precise condition is `size > step && base.size(dim) - size >= step`.\n>\n> **Silent wrong results:** when the check passes, the inverse returns `unfold_backward(mutated_view, ...)`. That function zero-fills base elements that no window covers (`step > size`, or a dropped tail), so those elements become 0 instead of keeping their values. Eager vs `torch.compile(backend=\"aot_eager\", fullgraph=True)` for `y = x.clone(); y.unfold(0, size, step).mul_(-1); return y` with `x = arange(1, n+1)`:\n>\n> | shape, size, step | eager | compiled |\n> |---|---|---|\n> | (2,2), 2, 1 | `[[-1,-2],[-3,-4]]` | overlap error (this issue) |\n> | (3,), 2, 2 | `[-1,-2,3]` | `[-1,-2,0]` (wrong) |\n> | (5,), 2, 3 | `[-1,-2,3,-4,-5]` | `[-1,-2,0,-4,-5]` (wrong) |\n> | (4,), 1, 1 | `[-1,-2,-3,-4]` | matches |\n>\n> Relaxing the overlap check alone would route this issue's pattern into the zero-fill path. A fix should (1) raise only when there are 2+ windows and `size > step` (assume overlap if unknown under dynamic shapes), and (2) keep base values for uncovered elements, e.g. `where(unfold_backward(ones_like(view)) != 0, unfold_backward(view), base)`.\n",
+    "author_association": "CONTRIBUTOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/6924163880/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

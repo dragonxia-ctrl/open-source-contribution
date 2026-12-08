@@ -1,0 +1,152 @@
+{
+  "url": "https://api.github.com/repos/pytorch/pytorch/issues/207744",
+  "repository_url": "https://api.github.com/repos/pytorch/pytorch",
+  "labels_url": "https://api.github.com/repos/pytorch/pytorch/issues/207744/labels{/name}",
+  "comments_url": "https://api.github.com/repos/pytorch/pytorch/issues/207744/comments",
+  "events_url": "https://api.github.com/repos/pytorch/pytorch/issues/207744/events",
+  "html_url": "https://github.com/pytorch/pytorch/issues/207744",
+  "id": 6765791746,
+  "node_id": "I_kwDOA-j9z88AAAABk0XKAg",
+  "number": 207744,
+  "title": "CUDA `LossCTC.cu`: `ctc_loss_log_alpha_gpu_kernel` reads `input_lengths[b]`, `target_lengths[b]`, and `tg_batch_offsets[b]` out of bounds before checking `if (b >= batch_size) return;`",
+  "user": {
+    "login": "xfluxor",
+    "id": 360643117,
+    "node_id": "U_kgDOFX76LQ",
+    "avatar_url": "https://avatars.githubusercontent.com/u/360643117?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/xfluxor",
+    "html_url": "https://github.com/xfluxor",
+    "followers_url": "https://api.github.com/users/xfluxor/followers",
+    "following_url": "https://api.github.com/users/xfluxor/following{/other_user}",
+    "gists_url": "https://api.github.com/users/xfluxor/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/xfluxor/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/xfluxor/subscriptions",
+    "organizations_url": "https://api.github.com/users/xfluxor/orgs",
+    "repos_url": "https://api.github.com/users/xfluxor/repos",
+    "events_url": "https://api.github.com/users/xfluxor/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/xfluxor/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 466131885,
+      "node_id": "MDU6TGFiZWw0NjYxMzE4ODU=",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/triage%20review",
+      "name": "triage review",
+      "color": "cc317c",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 679955625,
+      "node_id": "MDU6TGFiZWw2Nzk5NTU2MjU=",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20crash",
+      "name": "module: crash",
+      "color": "f7e101",
+      "default": false,
+      "description": "Problem manifests as a hard crash, as opposed to a RuntimeError",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1076923012,
+      "node_id": "MDU6TGFiZWwxMDc2OTIzMDEy",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20loss",
+      "name": "module: loss",
+      "color": "f7e101",
+      "default": false,
+      "description": "Problem is related to loss function",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1076930055,
+      "node_id": "MDU6TGFiZWwxMDc2OTMwMDU1",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/module:%20cuda",
+      "name": "module: cuda",
+      "color": "f7e101",
+      "default": false,
+      "description": "Related to torch.cuda, and CUDA support in general",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 1756257244,
+      "node_id": "MDU6TGFiZWwxNzU2MjU3MjQ0",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/actionable",
+      "name": "actionable",
+      "color": "FF8400",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 10078293082,
+      "node_id": "LA_kwDOA-j9z88AAAACWLaMWg",
+      "url": "https://api.github.com/repos/pytorch/pytorch/labels/bot-triaged",
+      "name": "bot-triaged",
+      "color": "0b8793",
+      "default": false,
+      "description": "This is a label only to be used by the auto triage bot",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 2,
+  "created_at": "2026-12-03T10:00:10Z",
+  "updated_at": "2026-12-05T13:27:31Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### 🐛 Describe the bug\n\nIn `aten/src/ATen/native/cuda/LossCTC.cu`, `ctc_loss_log_alpha_gpu_kernel` dereferences three per-batch device pointers at index `b` **before** checking `if (b >= batch_size) return;`:\n\nhttps://github.com/pytorch/pytorch/blob/af8f65cee7bec3189aee06203904020e75fd91a7/aten/src/ATen/native/cuda/LossCTC.cu#L88-L96\n\n```cpp\n  int64_t b = threadIdx.y + blockIdx.y * blockDim.y;\n  int64_t input_length = input_lengths[b];\n  int64_t target_length = target_lengths[b];\n  int64_t lp_batch_offset = b*lp_batch_stride;\n  int64_t la_batch_offset = b*la_batch_stride;\n  int64_t tg_batch_offset = tg_batch_offsets[b];\n\n  if (b >= batch_size)\n    return;\n```\n\nBy contrast, `ctc_loss_backward_log_beta_gpu_kernel` in the **same file** performs the bounds check **first** before any array dereference:\n\nhttps://github.com/pytorch/pytorch/blob/af8f65cee7bec3189aee06203904020e75fd91a7/aten/src/ATen/native/cuda/LossCTC.cu#L335-L345\n\n```cpp\n  int64_t b = threadIdx.y + blockIdx.y * blockDim.y;\n\n  if (b >= batch_size)\n    return;\n\n  int64_t input_length = input_lengths[b];\n  int64_t target_length = target_lengths[b];\n```\n\n`ctc_loss_log_alpha_gpu_kernel` is launched with `threads_batch = std::min(max_threads / threads_target, (int) batch_size)` and `grid.y = (batch_size + threads_batch - 1) / threads_batch` (`LossCTC.cu:303–308`). Whenever `batch_size > threads_batch` and `batch_size % threads_batch != 0` (for example `S = 32` -> `threads_target = 128`, `threads_batch = 8`, `batch_size = 17` -> `grid.y = 3`, launching `24` batch slots for `17` batches), every trailing thread with `b >= batch_size` performs three out-of-bounds 8-byte global reads (`input_lengths[b]`, `target_lengths[b]`, `tg_batch_offsets[b]`).\n\nWhile `-O2` often happens to sink these dead loads past `if (b >= batch_size) return;` on NVIDIA PTX, this is undefined behavior in C++/CUDA and immediately triggers out-of-bounds memory faults and `cudaErrorLaunchFailure (719)` in debug (`-G` / `TORCH_USE_CUDA_DSA`) or non-sinking builds.\n\n### Minimal trigger\n\n```python\nimport torch\nimport torch.nn.functional as F\n\n# S=32 -> 2*S+1=65 -> threads_target=128, threads_batch=8 on float32; B=17 -> grid.y=3 (b in [17, 23] OOB)\n# Run on a debug (-G) / non-sinking CUDA build under `compute-sanitizer --tool memcheck`\nB, T, C, S = 17, 40, 5, 32\nlog_probs = torch.randn(T, B, C, device=\"cuda\").log_softmax(2)\ntargets = torch.randint(1, C, (B, S), device=\"cuda\", dtype=torch.long)\ninput_lengths = torch.full((B,), T, device=\"cuda\", dtype=torch.long)\ntarget_lengths = torch.full((B,), S, device=\"cuda\", dtype=torch.long)\nloss = F.ctc_loss(log_probs, targets, input_lengths, target_lengths)\n```\n\n### Observed output (NVIDIA A100 80GB PCIe, `sm_80`, CUDA 12.9.86)\n\nCompiling verbatim `ctc_loss_log_alpha_gpu_kernel` with `nvcc -G -arch=sm_80 -std=c++17` (`batch_size = 17`, `block(16, 16)`, `grid(1, 2)`, allocation size `17 * 8 = 136 bytes`) under `compute-sanitizer --tool memcheck`:\n\n```text\n========= COMPUTE-SANITIZER\n========= Invalid __global__ read of size 8 bytes\n=========     at ctc_loss_log_alpha_gpu_kernel(...)\n=========     by thread (0,2,0) in block (0,1,0)\n=========     Access at 0x794574e02a90 is out of bounds\n=========     and is 9 bytes after the nearest allocation at 0x794574e02a00 of size 136 bytes\n...\ncudaDeviceSynchronize returned 719 (cudaErrorLaunchFailure)\n========= ERROR SUMMARY: 225 errors\n```\n\n(At `-O2`, NVCC sinks the unused reads below the `return` and `memcheck` reports `0 errors`, masking the source UB.)\n\nMoving `if (b >= batch_size) return;` ahead of the three loads yields `cudaSuccess (0)` and `ERROR SUMMARY: 0 errors` under `-G` with `compute-sanitizer --tool memcheck`.\n\n### Suggested fix\n\nMove `if (b >= batch_size) return;` directly after computing `b` (matching `ctc_loss_backward_log_beta_gpu_kernel` at line 337):\n\n```cpp\n  int64_t b = threadIdx.y + blockIdx.y * blockDim.y;\n  if (b >= batch_size)\n    return;\n\n  int64_t input_length = input_lengths[b];\n  int64_t target_length = target_lengths[b];\n  int64_t lp_batch_offset = b*lp_batch_stride;\n  int64_t la_batch_offset = b*la_batch_stride;\n  int64_t tg_batch_offset = tg_batch_offsets[b];\n```\n\n### Versions\n\nPyTorch commit: af8f65cee7bec3189aee06203904020e75fd91a7 (main)\nOS: Ubuntu 24.04.3 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCUDA / nvcc version: release 12.9, V12.9.86\nGPU models and configuration: NVIDIA A100 80GB PCIe (sm_80, driver 575.57.08)\n\ncc @ptrblck @msaroufim @eqy @tinglvv @nWEIdia",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/207744/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/pytorch/pytorch/issues/207744/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

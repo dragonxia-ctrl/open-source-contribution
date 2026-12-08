@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/1198355928",
+    "html_url": "https://github.com/pytorch/pytorch/issues/82081#issuecomment-1198355928",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/82081",
+    "id": 1198355928,
+    "node_id": "IC_kwDOA-j9z85HbXXY",
+    "user": {
+      "login": "jbschlosser",
+      "id": 75754324,
+      "node_id": "MDQ6VXNlcjc1NzU0MzI0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/75754324?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jbschlosser",
+      "html_url": "https://github.com/jbschlosser",
+      "followers_url": "https://api.github.com/users/jbschlosser/followers",
+      "following_url": "https://api.github.com/users/jbschlosser/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbschlosser/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbschlosser/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbschlosser/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbschlosser/orgs",
+      "repos_url": "https://api.github.com/users/jbschlosser/repos",
+      "events_url": "https://api.github.com/users/jbschlosser/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbschlosser/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2022-07-28T16:11:13Z",
+    "updated_at": "2022-07-28T16:11:13Z",
+    "body": "Hey @Alex7Li, thanks for the report! Note that the functional [`F.cross_entropy()` docs](https://pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html) do include a statement referring to expected input as logits. We'd accept a PR clarifying this in the `nn.CrossEntropyLoss` module docs as well if you'd like to contribute!",
+    "author_association": "CONTRIBUTOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/1198355928/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

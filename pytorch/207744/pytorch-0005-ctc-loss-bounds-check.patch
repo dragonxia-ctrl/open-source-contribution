@@ -1,0 +1,47 @@
+From 153ca9bbe6554ff7a803bc58fb055d43fae6cdc2 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Sat, 5 Dec 2026 22:10:12 +0800
+Subject: [PATCH] [CUDA] Check batch bounds before loading CTC loss metadata
+
+ctc_loss_log_alpha_gpu_kernel loads input_lengths[b], target_lengths[b],
+and tg_batch_offsets[b] before checking `b >= batch_size`. When
+batch_size is not a multiple of threads_batch, the trailing threads read
+out of bounds. -O2 usually sinks the unused loads past the early return,
+but the source is undefined behavior and faults in debug/non-sinking
+builds.
+
+Move the early return ahead of the loads, matching
+ctc_loss_backward_log_beta_gpu_kernel.
+
+Fixes #207744
+---
+ aten/src/ATen/native/cuda/LossCTC.cu | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/aten/src/ATen/native/cuda/LossCTC.cu b/aten/src/ATen/native/cuda/LossCTC.cu
+index 6c5d8e1..d056c46 100644
+--- a/aten/src/ATen/native/cuda/LossCTC.cu
++++ b/aten/src/ATen/native/cuda/LossCTC.cu
+@@ -86,15 +86,16 @@ ctc_loss_log_alpha_gpu_kernel(scalar_t* __restrict__ log_alpha_data,
+ 
+   // bookkeeping
+   int64_t b = threadIdx.y + blockIdx.y * blockDim.y;
++
++  if (b >= batch_size)
++    return;
++
+   int64_t input_length = input_lengths[b];
+   int64_t target_length = target_lengths[b];
+   int64_t lp_batch_offset = b*lp_batch_stride;
+   int64_t la_batch_offset = b*la_batch_stride;
+   int64_t tg_batch_offset = tg_batch_offsets[b];
+ 
+-  if (b >= batch_size)
+-    return;
+-
+   if (input_length == 0) {
+     if (threadIdx.x == 0) {
+       scalar_t log_likelihood = target_length == 0 ? 0 : neginf;
+-- 
+2.53.0.windows.2
+

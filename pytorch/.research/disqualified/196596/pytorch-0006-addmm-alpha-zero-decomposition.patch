@@ -1,0 +1,69 @@
+From 64bf24b9c4b9335886c97d0287566a44fb47f12f Mon Sep 17 00:00:00 2001
+From: Joshua Xia <joshua.xia@outlook.com>
+Date: Sat, 5 Dec 2026 22:10:13 +0800
+Subject: [PATCH] [inductor] Fall back for addmm when alpha == 0
+
+torch.addmm ignores the matmul result when alpha == 0, including NaN and
+inf values. The Inductor addmm decomposition rewrites the op to
+`alpha * out + beta * self`, and `0 * nan` is nan, so a NaN in mat1 or
+mat2 leaked into compiled outputs on CPU, XPU, and CUDA (CUDA already
+fell back for beta == 0, but not alpha == 0).
+
+Return NotImplemented when alpha is statically known to be zero, so
+tuned_addmm handles the op. Add a regression test covering alpha == 0
+with NaNs in the matmul inputs, with and without beta == 0.
+
+Fixes #196596
+---
+ test/inductor/test_torchinductor.py | 18 ++++++++++++++++++
+ torch/_inductor/decomposition.py    |  5 +++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/test/inductor/test_torchinductor.py b/test/inductor/test_torchinductor.py
+index 57f25a8..bfc1029 100644
+--- a/test/inductor/test_torchinductor.py
++++ b/test/inductor/test_torchinductor.py
+@@ -5218,6 +5218,24 @@ for dtype in (torch.int32, torch.int64):
+             ),
+         )
+ 
++    def test_addmm_alpha_zero_nan(self):
++        # gh-196596: alpha == 0 ignores the matmul result, including NaNs, so
++        # the decomposition must not compute `0 * nan`.
++        def fn_alpha0(bias, mat1, mat2):
++            return torch.addmm(bias, mat1, mat2, alpha=0)
++
++        def fn_alpha0_beta0(bias, mat1, mat2):
++            return torch.addmm(bias, mat1, mat2, alpha=0, beta=0)
++
++        bias = torch.randn(4, device=self.device)
++        mat1 = torch.full((1, 4), float("nan"), device=self.device)
++        mat2 = torch.randn(4, 4, device=self.device)
++
++        for fn in (fn_alpha0, fn_alpha0_beta0):
++            expected = fn(bias, mat1, mat2)
++            actual = torch.compile(fn, fullgraph=True)(bias, mat1, mat2)
++            self.assertEqual(actual, expected)
++
+     def test_addmv(self):
+         def fn(a, b, c):
+             return torch.addmv(a, b, c)
+diff --git a/torch/_inductor/decomposition.py b/torch/_inductor/decomposition.py
+index b54059d..642e09b 100644
+--- a/torch/_inductor/decomposition.py
++++ b/torch/_inductor/decomposition.py
+@@ -639,6 +639,11 @@ def addmm(
+     # to the tuned_addmm lowering.
+     if out_dtype is not None:
+         return NotImplemented
++    # When alpha == 0, eager ignores the matmul output, including NaNs. The
++    # rewrites below compute `alpha * out`, where 0 * NaN is NaN, so fall back
++    # to the ATen implementation.
++    if statically_known_true(alpha == 0):
++        return NotImplemented
+ 
+     def add_input(out: torch.Tensor) -> torch.Tensor:
+         # Unconditional: `if alpha != 1` would guard on an unbacked alpha.
+-- 
+2.53.0.windows.2
+

@@ -1,0 +1,273 @@
+From d8fcade744f221d705b76e008423dac50f94f17f Mon Sep 17 00:00:00 2001
+From: Joshua Xia <joshua.xia@outlook.com>
+Date: Sat, 5 Dec 2026 22:10:14 +0800
+Subject: [PATCH] [optim] Use the parameter dtype for the step counter
+
+The step counter is created with _get_scalar_dtype(), which follows
+torch.get_default_dtype() rather than the parameter dtype. With float64
+parameters under the default float32 dtype the counter stays float32,
+and torch.compile evaluates the bias-correction constants in float32
+while eager converts the counter to a Python float and evaluates them in
+float64. Adam, AdamW, NAdam, RAdam, Adamax, and Adagrad then differ from
+eager in the seventh significant digit.
+
+Let _get_scalar_dtype() take the parameter dtype and return float64 for
+float64 parameters when the counter lives on CPU. Capturable and fused
+counters keep their existing dtypes, and the default-dtype-float64
+behaviour is unchanged.
+
+Add a regression test that compiles the step of each affected optimizer
+and compares float64 parameters with eager exactly.
+
+Fixes #204992
+---
+ test/dynamo/test_optimizers.py | 31 +++++++++++++++++++++++++++++++
+ torch/optim/adagrad.py         | 16 +++++++++++-----
+ torch/optim/adam.py            | 11 +++++++++--
+ torch/optim/adamax.py          |  7 +++++--
+ torch/optim/nadam.py           | 18 ++++++++++++++----
+ torch/optim/optimizer.py       |  6 +++++-
+ torch/optim/radam.py           |  9 +++++++--
+ 7 files changed, 82 insertions(+), 16 deletions(-)
+
+diff --git a/test/dynamo/test_optimizers.py b/test/dynamo/test_optimizers.py
+index f7acf98..d95ccf2 100644
+--- a/test/dynamo/test_optimizers.py
++++ b/test/dynamo/test_optimizers.py
+@@ -131,6 +131,37 @@ class End2EndTests(torch._dynamo.test_case.TestCase):
+                 self.assertFalse(torch.equal(p, before))
+                 torch._dynamo.reset()
+ 
++    def test_float64_params_compiled_step_matches_eager(self):
++        # gh-204992: with float64 parameters the compiled step must evaluate
++        # the bias-correction constants in float64, like eager does.
++        grad_values = [0.5, -1.0, 0.125]
++
++        def run(opt_cls, compiled):
++            param = Parameter(torch.tensor([1.0], dtype=torch.float64))
++            opt = opt_cls([param], lr=0.1)
++            step = (
++                torch.compile(lambda: opt.step(), backend="aot_eager")
++                if compiled
++                else opt.step
++            )
++            for grad in grad_values:
++                param.grad = torch.tensor([grad], dtype=torch.float64)
++                step()
++            return param.detach()
++
++        for opt_cls in (
++            torch.optim.Adam,
++            torch.optim.AdamW,
++            torch.optim.NAdam,
++            torch.optim.RAdam,
++            torch.optim.Adamax,
++            torch.optim.Adagrad,
++        ):
++            with self.subTest(opt=opt_cls.__name__):
++                expected = run(opt_cls, compiled=False)
++                actual = run(opt_cls, compiled=True)
++                self.assertEqual(actual, expected, rtol=0, atol=0)
++
+     def test_capturable_optim_on_privateuse1(self):
+         backend_name = torch._C._get_privateuse1_backend_name()
+         if (
+diff --git a/torch/optim/adagrad.py b/torch/optim/adagrad.py
+index 78a78d6..df7c0f4 100644
+--- a/torch/optim/adagrad.py
++++ b/torch/optim/adagrad.py
+@@ -87,7 +87,7 @@ class Adagrad(Optimizer):
+                         device=p.device,
+                     )
+                     if group["fused"]
+-                    else torch.tensor(0.0, dtype=_get_scalar_dtype())
++                    else torch.tensor(0.0, dtype=_get_scalar_dtype(param_dtype=p.dtype))
+                 )
+                 init_value = (
+                     complex(initial_accumulator_value, initial_accumulator_value)
+@@ -120,7 +120,10 @@ class Adagrad(Optimizer):
+                             device=p.device,
+                         )
+                         if group["fused"]
+-                        else torch.tensor(step_val, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            step_val,
++                            dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                        )
+                     )
+ 
+         state_values = list(self.state.values())
+@@ -128,9 +131,10 @@ class Adagrad(Optimizer):
+             state_values[0]["step"]
+         )
+         if not step_is_tensor:
+-            for s in state_values:
++            for p, s in self.state.items():
+                 s["step"] = torch.tensor(
+-                    float(s["step"]), dtype=_get_scalar_dtype(is_fused=fused)
++                    float(s["step"]),
++                    dtype=_get_scalar_dtype(is_fused=fused, param_dtype=p.dtype),
+                 )
+ 
+     def share_memory(self) -> None:
+@@ -167,7 +171,9 @@ class Adagrad(Optimizer):
+                             device=p.device,
+                         )
+                         if group["fused"]
+-                        else torch.tensor(0.0, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            0.0, dtype=_get_scalar_dtype(param_dtype=p.dtype)
++                        )
+                     )
+ 
+                     initial_accumulator_value = self.defaults[
+diff --git a/torch/optim/adam.py b/torch/optim/adam.py
+index c02815c..74dadd1 100644
+--- a/torch/optim/adam.py
++++ b/torch/optim/adam.py
+@@ -134,7 +134,10 @@ class Adam(Optimizer):
+                             device=p.device,
+                         )
+                         if group["capturable"] or group["fused"]
+-                        else torch.tensor(step_val, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            step_val,
++                            dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                        )
+                     )
+ 
+     def _init_group(
+@@ -173,7 +176,11 @@ class Adam(Optimizer):
+                             device=p.device,
+                         )
+                         if group["capturable"] or group["fused"]
+-                        else torch.tensor(0.0, dtype=_get_scalar_dtype(), device="cpu")
++                        else torch.tensor(
++                            0.0,
++                            dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                            device="cpu",
++                        )
+                     )
+                     # Exponential moving average of gradient values
+                     state["exp_avg"] = torch.zeros_like(
+diff --git a/torch/optim/adamax.py b/torch/optim/adamax.py
+index 3f23903..b3163a2 100644
+--- a/torch/optim/adamax.py
++++ b/torch/optim/adamax.py
+@@ -82,7 +82,10 @@ class Adamax(Optimizer):
+                             step_val, dtype=_get_scalar_dtype(), device=p.device
+                         )
+                         if group["capturable"]
+-                        else torch.tensor(step_val, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            step_val,
++                            dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                        )
+                     )
+ 
+     def _init_group(
+@@ -105,7 +108,7 @@ class Adamax(Optimizer):
+                 state["step"] = (
+                     torch.zeros((), dtype=_get_scalar_dtype(), device=p.device)
+                     if group["capturable"]
+-                    else torch.tensor(0.0, dtype=_get_scalar_dtype())
++                    else torch.tensor(0.0, dtype=_get_scalar_dtype(param_dtype=p.dtype))
+                 )
+                 state["exp_avg"] = torch.zeros_like(
+                     p, memory_format=torch.preserve_format
+diff --git a/torch/optim/nadam.py b/torch/optim/nadam.py
+index f95a59d..53586dd 100644
+--- a/torch/optim/nadam.py
++++ b/torch/optim/nadam.py
+@@ -92,7 +92,10 @@ class NAdam(Optimizer):
+                                 step_val, dtype=_get_scalar_dtype(), device=p.device
+                             )
+                             if group["capturable"]
+-                            else torch.tensor(step_val, dtype=_get_scalar_dtype())
++                            else torch.tensor(
++                                step_val,
++                                dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                            )
+                         )
+                     if not torch.is_tensor(p_state["mu_product"]):
+                         mu_prod_val = p_state["mu_product"]
+@@ -101,7 +104,10 @@ class NAdam(Optimizer):
+                                 mu_prod_val, dtype=_get_scalar_dtype(), device=p.device
+                             )
+                             if group["capturable"]
+-                            else torch.tensor(mu_prod_val, dtype=_get_scalar_dtype())
++                            else torch.tensor(
++                                mu_prod_val,
++                                dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                            )
+                         )
+ 
+     def _init_group(
+@@ -132,12 +138,16 @@ class NAdam(Optimizer):
+                     state["step"] = (
+                         torch.zeros((), dtype=_get_scalar_dtype(), device=p.device)
+                         if group["capturable"]
+-                        else torch.tensor(0.0, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            0.0, dtype=_get_scalar_dtype(param_dtype=p.dtype)
++                        )
+                     )
+                     state["mu_product"] = (
+                         torch.ones((), dtype=_get_scalar_dtype(), device=p.device)
+                         if group["capturable"]
+-                        else torch.tensor(1.0, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            1.0, dtype=_get_scalar_dtype(param_dtype=p.dtype)
++                        )
+                     )
+                     # Exponential moving average of gradient values
+                     state["exp_avg"] = torch.zeros_like(
+diff --git a/torch/optim/optimizer.py b/torch/optim/optimizer.py
+index 66e27d8..f397ec2 100644
+--- a/torch/optim/optimizer.py
++++ b/torch/optim/optimizer.py
+@@ -219,9 +219,13 @@ def _view_as_real(
+                 s[i] = torch.view_as_real(s[i])
+ 
+ 
+-def _get_scalar_dtype(is_fused: bool | None = None) -> torch.dtype:
++def _get_scalar_dtype(
++    is_fused: bool | None = None, param_dtype: torch.dtype | None = None
++) -> torch.dtype:
+     if is_fused:
+         return torch.float32
++    if param_dtype == torch.float64:
++        return torch.float64
+     return (
+         torch.float64 if torch.get_default_dtype() == torch.float64 else torch.float32
+     )
+diff --git a/torch/optim/radam.py b/torch/optim/radam.py
+index ffe90f5..4152954 100644
+--- a/torch/optim/radam.py
++++ b/torch/optim/radam.py
+@@ -87,7 +87,10 @@ class RAdam(Optimizer):
+                             step_val, dtype=_get_scalar_dtype(), device=p.device
+                         )
+                         if group["capturable"]
+-                        else torch.tensor(step_val, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            step_val,
++                            dtype=_get_scalar_dtype(param_dtype=p.dtype),
++                        )
+                     )
+ 
+     def _init_group(
+@@ -108,7 +111,9 @@ class RAdam(Optimizer):
+                     state["step"] = (
+                         torch.zeros((), dtype=_get_scalar_dtype(), device=p.device)
+                         if group["capturable"]
+-                        else torch.tensor(0.0, dtype=_get_scalar_dtype())
++                        else torch.tensor(
++                            0.0, dtype=_get_scalar_dtype(param_dtype=p.dtype)
++                        )
+                     )
+                     # Exponential moving average of gradient values
+                     state["exp_avg"] = torch.zeros_like(
+-- 
+2.53.0.windows.2
+

@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7396426970",
+    "html_url": "https://github.com/pytorch/pytorch/issues/207150#issuecomment-7396426970",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/207150",
+    "id": 7396426970,
+    "node_id": "IC_kwDOA-j9z88AAAABuNyE2g",
+    "user": {
+      "login": "jeffdaily",
+      "id": 904248,
+      "node_id": "MDQ6VXNlcjkwNDI0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/904248?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeffdaily",
+      "html_url": "https://github.com/jeffdaily",
+      "followers_url": "https://api.github.com/users/jeffdaily/followers",
+      "following_url": "https://api.github.com/users/jeffdaily/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeffdaily/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeffdaily/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeffdaily/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeffdaily/orgs",
+      "repos_url": "https://api.github.com/users/jeffdaily/repos",
+      "events_url": "https://api.github.com/users/jeffdaily/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeffdaily/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-04T00:08:47Z",
+    "updated_at": "2026-12-04T00:08:47Z",
+    "body": "My agent came up with this analysis, but I've read and approved it.\n\n> Granting `pytorch/pytorch` write access on the `manylinux2_28-builder` package is a package-settings change only an org admin can make. A route that needs no admin: mirror the builder as a tag of `ghcr.io/pytorch/ci-image` (for example `manylinux2_28-builder-rocm10.2-<hash>`). `docker-builds.yml` already pushes there from `ciflow/docker` runs with `GITHUB_TOKEN`, and `_rocm-test-no-dind.yml` already pulls from GHCR anonymously. Since the mirror only runs on `ciflow/docker` (main publishes builders to Docker Hub), the `GHCR_PAT` used for main-branch `ci-image` pushes is not needed. Suggest switching #206632 to that destination.\n",
+    "author_association": "COLLABORATOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7396426970/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]
