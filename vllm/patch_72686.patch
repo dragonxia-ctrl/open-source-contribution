@@ -1,0 +1,329 @@
+diff --git a/requirements/common.txt b/requirements/common.txt
+index 1f25273..e7cf9ce 100644
+--- a/requirements/common.txt
++++ b/requirements/common.txt
+@@ -59,3 +59,5 @@ opentelemetry-sdk >= 1.45.1
+ opentelemetry-api >= 1.45.1
+ opentelemetry-exporter-otlp >= 1.45.1
+ opentelemetry-semantic-conventions-ai >= 0.4.1
++zstandard >= 0.23.0  # Decode zstd-compressed HTTP request bodies
++brotli >= 1.1.0  # Decode Brotli-compressed HTTP request bodies
+diff --git a/tests/entrypoints/serve/middleware/test_request_decompression.py b/tests/entrypoints/serve/middleware/test_request_decompression.py
+new file mode 100644
+index 0000000..6893869
+--- /dev/null
++++ b/tests/entrypoints/serve/middleware/test_request_decompression.py
+@@ -0,0 +1,124 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""Tests for zstd/Brotli request-body decompression."""
++
++import brotli
++import pytest
++import zstandard
++from fastapi import FastAPI, Request
++from starlette.testclient import TestClient
++
++from vllm.entrypoints.serve.middleware.decompress import (
++    RequestDecompressionMiddleware,
++)
++
++pytestmark = [pytest.mark.cpu_test]
++
++
++def make_client(max_body_bytes: int = 1024) -> TestClient:
++    app = FastAPI()
++
++    @app.post("/echo")
++    async def echo(request: Request):
++        return {"body": (await request.body()).decode()}
++
++    @app.post("/headers")
++    async def headers(request: Request):
++        return {
++            "content-encoding": request.headers.get("content-encoding"),
++            "content-length": request.headers.get("content-length"),
++        }
++
++    app.add_middleware(
++        RequestDecompressionMiddleware, max_body_bytes=max_body_bytes
++    )
++    return TestClient(app)
++
++
++def test_zstd_body_is_decompressed():
++    body = b'{"messages": ["hello"]}'
++    compressed = zstandard.ZstdCompressor().compress(body)
++
++    response = make_client().post(
++        "/echo", content=compressed, headers={"content-encoding": "zstd"}
++    )
++
++    assert response.status_code == 200
++    assert response.json() == {"body": body.decode()}
++
++
++def test_brotli_body_is_decompressed():
++    body = b'{"messages": ["hello"]}'
++    compressed = brotli.compress(body)
++
++    response = make_client().post(
++        "/echo", content=compressed, headers={"content-encoding": "br"}
++    )
++
++    assert response.status_code == 200
++    assert response.json() == {"body": body.decode()}
++
++
++def test_body_without_encoding_passes_through():
++    body = b'{"messages": ["hello"]}'
++
++    response = make_client().post("/echo", content=body)
++
++    assert response.status_code == 200
++    assert response.json() == {"body": body.decode()}
++
++
++def test_decompression_rewrites_headers():
++    body = b"hello"
++    compressed = zstandard.ZstdCompressor().compress(body)
++
++    response = make_client().post(
++        "/headers", content=compressed, headers={"content-encoding": "zstd"}
++    )
++
++    assert response.status_code == 200
++    assert response.json() == {
++        "content-encoding": None,
++        "content-length": str(len(body)),
++    }
++
++
++def test_unsupported_encoding_returns_415():
++    response = make_client().post(
++        "/echo", content=b"anything", headers={"content-encoding": "gzip"}
++    )
++
++    assert response.status_code == 415
++    assert "zstd or br" in response.json()["error"]["message"]
++
++
++@pytest.mark.parametrize(
++    ("encoding", "payload"),
++    [("zstd", b"not a zstd frame"), ("br", b"not a brotli stream")],
++)
++def test_malformed_body_returns_400(encoding, payload):
++    response = make_client().post(
++        "/echo", content=payload, headers={"content-encoding": encoding}
++    )
++
++    assert response.status_code == 400
++    assert "Invalid" in response.json()["error"]["message"]
++
++
++def test_decompressed_body_over_limit_returns_413():
++    body = b"x" * 100
++    compressed = zstandard.ZstdCompressor().compress(body)
++
++    response = make_client(max_body_bytes=10).post(
++        "/echo", content=compressed, headers={"content-encoding": "zstd"}
++    )
++
++    assert response.status_code == 413
++
++
++def test_compressed_body_over_limit_returns_413():
++    response = make_client(max_body_bytes=10).post(
++        "/echo", content=b"x" * 11, headers={"content-encoding": "zstd"}
++    )
++
++    assert response.status_code == 413
+diff --git a/vllm/entrypoints/serve/middleware/decompress.py b/vllm/entrypoints/serve/middleware/decompress.py
+new file mode 100644
+index 0000000..ce85de4
+--- /dev/null
++++ b/vllm/entrypoints/serve/middleware/decompress.py
+@@ -0,0 +1,165 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""Decompress zstd/Brotli HTTP request bodies before they reach the app."""
++
++import io
++
++import brotli
++import zstandard
++from starlette.datastructures import Headers, MutableHeaders
++from starlette.responses import JSONResponse
++
++from vllm import envs
++from vllm.logger import init_logger
++
++logger = init_logger(__name__)
++
++_DEFAULT_MAX_BODY_BYTES = 32 * 1024 * 1024
++_CHUNK_SIZE = 64 * 1024
++
++
++class _BodyTooLarge(Exception):
++    pass
++
++
++class _InvalidBody(Exception):
++    pass
++
++
++class RequestDecompressionMiddleware:
++    """Decode request bodies marked with ``Content-Encoding: zstd`` or ``br``.
++
++    Both the compressed input and the decoded output are capped at
++    ``max_body_bytes`` so a small request cannot expand without bound.
++    Requests without a recognized ``Content-Encoding`` pass through unchanged.
++    """
++
++    def __init__(self, app, max_body_bytes: int | None = None):
++        self.app = app
++        if max_body_bytes is None:
++            max_body_bytes = envs.VLLM_HTTP_MAX_REQUEST_BODY_SIZE
++        # A zero limit means "unlimited" for the Rust frontend, but
++        # decompression always needs a bound.
++        self.max_body_bytes = max_body_bytes or _DEFAULT_MAX_BODY_BYTES
++
++    async def __call__(self, scope, receive, send):
++        if scope["type"] != "http":
++            return await self.app(scope, receive, send)
++
++        encoding = Headers(scope=scope).get("content-encoding", "")
++        encoding = encoding.strip().lower()
++        if not encoding or encoding == "identity":
++            return await self.app(scope, receive, send)
++        if encoding not in ("zstd", "br"):
++            await self._reject(
++                scope,
++                receive,
++                send,
++                415,
++                f"Unsupported Content-Encoding {encoding!r}; use zstd or br.",
++            )
++            return
++
++        try:
++            compressed = await self._read_body(receive)
++            body = self._decompress(encoding, compressed)
++        except _BodyTooLarge:
++            await self._reject(
++                scope,
++                receive,
++                send,
++                413,
++                "Request body exceeds the decompression size limit.",
++            )
++            return
++        except _InvalidBody:
++            await self._reject(
++                scope,
++                receive,
++                send,
++                400,
++                f"Invalid {encoding!r} request body.",
++            )
++            return
++
++        headers = MutableHeaders(scope=scope)
++        del headers["content-encoding"]
++        headers["content-length"] = str(len(body))
++
++        sent = False
++
++        async def replay():
++            nonlocal sent
++            if sent:
++                return {"type": "http.disconnect"}
++            sent = True
++            return {"type": "http.request", "body": body, "more_body": False}
++
++        await self.app(scope, replay, send)
++
++    async def _read_body(self, receive) -> bytes:
++        chunks: list[bytes] = []
++        total = 0
++        while True:
++            message = await receive()
++            if message["type"] == "http.disconnect":
++                raise _InvalidBody
++            chunk = message.get("body", b"")
++            total += len(chunk)
++            if total > self.max_body_bytes:
++                raise _BodyTooLarge
++            chunks.append(chunk)
++            if not message.get("more_body", False):
++                return b"".join(chunks)
++
++    def _decompress(self, encoding: str, compressed: bytes) -> bytes:
++        if not compressed:
++            raise _InvalidBody
++        if encoding == "zstd":
++            return self._decompress_zstd(compressed)
++        return self._decompress_brotli(compressed)
++
++    def _decompress_zstd(self, compressed: bytes) -> bytes:
++        decompressor = zstandard.ZstdDecompressor()
++        chunks: list[bytes] = []
++        total = 0
++        try:
++            with decompressor.stream_reader(io.BytesIO(compressed)) as reader:
++                while True:
++                    chunk = reader.read(
++                        min(_CHUNK_SIZE, self.max_body_bytes + 1 - total)
++                    )
++                    if not chunk:
++                        break
++                    total += len(chunk)
++                    if total > self.max_body_bytes:
++                        raise _BodyTooLarge
++                    chunks.append(chunk)
++        except zstandard.ZstdError as err:
++            raise _InvalidBody from err
++        return b"".join(chunks)
++
++    def _decompress_brotli(self, compressed: bytes) -> bytes:
++        decompressor = brotli.Decompressor()
++        chunks: list[bytes] = []
++        total = 0
++        try:
++            for start in range(0, len(compressed), _CHUNK_SIZE):
++                chunk = decompressor.process(compressed[start : start + _CHUNK_SIZE])
++                total += len(chunk)
++                if total > self.max_body_bytes:
++                    raise _BodyTooLarge
++                chunks.append(chunk)
++            if not decompressor.is_finished():
++                raise _InvalidBody
++        except brotli.error as err:
++            raise _InvalidBody from err
++        return b"".join(chunks)
++
++    @staticmethod
++    async def _reject(scope, receive, send, status_code, message):
++        response = JSONResponse(
++            {"error": {"message": message, "type": "Bad Request", "code": status_code}},
++            status_code=status_code,
++        )
++        await response(scope, receive, send)
+diff --git a/vllm/entrypoints/serve/middleware/register.py b/vllm/entrypoints/serve/middleware/register.py
+index 3b132ce..40b7a42 100644
+--- a/vllm/entrypoints/serve/middleware/register.py
++++ b/vllm/entrypoints/serve/middleware/register.py
+@@ -29,6 +29,13 @@ def init_entrypoints_middleware(
+         allow_headers=args.allowed_headers,
+     )
+ 
++    # Decode compressed request bodies before they reach the routes. Added
++    # before authentication so the authentication middleware stays outermost
++    # and rejects unauthenticated requests before any decompression work.
++    from .decompress import RequestDecompressionMiddleware
++
++    app.add_middleware(RequestDecompressionMiddleware)
++
+     # Ensure --api-key option from CLI takes precedence over VLLM_API_KEY
+     if tokens := [key for key in (args.api_key or [envs.VLLM_API_KEY]) if key]:
+         from .authenticate import AuthenticationMiddleware
