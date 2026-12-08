@@ -1,0 +1,63 @@
+From 6bf123e90876c065026d4191fdc130a3361cd96a Mon Sep 17 00:00:00 2001
+From: Your Name <you@example.com>
+Date: Fri, 20 Nov 2026 06:56:51 +0000
+Subject: [PATCH] Allow TorchVersion in the weights_only unpickler
+
+torch.__version__ is a torch.torch_version.TorchVersion, a str subclass with
+__slots__ = (). Pickling it stores GLOBAL torch.torch_version TorchVersion
+plus NEWOBJ with the version string, but TorchVersion was not in the default
+allowlist, so any checkpoint that stores torch.__version__ as metadata failed
+to load with the default weights_only=True.
+
+Add TorchVersion to _get_allowed_globals. It has no state and no custom
+reduce, so loading it only calls str.__new__ with the version string. Other
+str subclasses and unlisted classes are still rejected.
+
+Fixes #205005
+---
+ test/test_serialization.py       | 14 ++++++++++++++
+ torch/_weights_only_unpickler.py |  3 +++
+ 2 files changed, 17 insertions(+)
+
+diff --git a/test/test_serialization.py b/test/test_serialization.py
+index c4c94e6..b61fefa 100644
+--- a/test/test_serialization.py
++++ b/test/test_serialization.py
+@@ -1291,6 +1291,20 @@ class TestSerialization(TestCase, SerializationMixin):
+                 f.seek(0)
+                 torch.load(f, weights_only=True)
+ 
++    def test_weights_only_torch_version(self):
++        # torch.__version__ is a ``TorchVersion`` (a str subclass), so
++        # checkpoints that store it as metadata must load by default.
++        obj = {"torch_version": torch.__version__, "t": torch.ones(2)}
++        with BytesIOContext() as f:
++            torch.save(obj, f)
++            f.seek(0)
++            loaded = torch.load(f, weights_only=True)
++        self.assertIsInstance(loaded["torch_version"], torch.torch_version.TorchVersion)
++        self.assertEqual(loaded["torch_version"], torch.__version__)
++        self.assertEqual(loaded["t"], obj["t"])
++        # the loaded value still supports version comparisons
++        self.assertTrue(loaded["torch_version"] >= "1.0.0")
++
+     def test_weights_only_safe_globals_newobj(self):
+         # This will use NEWOBJ
+         p = Point(x=1, y=2)
+diff --git a/torch/_weights_only_unpickler.py b/torch/_weights_only_unpickler.py
+index 228d8b9..19ae835 100644
+--- a/torch/_weights_only_unpickler.py
++++ b/torch/_weights_only_unpickler.py
+@@ -190,6 +190,9 @@ def _get_allowed_globals():
+         "torch.Size": torch.Size,
+         "torch.Tensor": torch.Tensor,
+         "torch.device": torch.device,
++        # str subclass (``__slots__ = ()``) that ``torch.__version__`` is an
++        # instance of, so checkpoints storing it as metadata can be loaded
++        "torch.torch_version.TorchVersion": torch.torch_version.TorchVersion,
+         "_codecs.encode": encode,  # for bytes
+         "builtins.bytearray": bytearray,  # for bytearray
+         "builtins.set": set,  # for set
+-- 
+2.43.0
+

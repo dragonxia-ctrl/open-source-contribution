@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7430070925",
+    "html_url": "https://github.com/pytorch/pytorch/issues/207083#issuecomment-7430070925",
+    "issue_url": "https://api.github.com/repos/pytorch/pytorch/issues/207083",
+    "id": 7430070925,
+    "node_id": "IC_kwDOA-j9z88AAAABut3ijQ",
+    "user": {
+      "login": "jeffdaily",
+      "id": 904248,
+      "node_id": "MDQ6VXNlcjkwNDI0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/904248?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeffdaily",
+      "html_url": "https://github.com/jeffdaily",
+      "followers_url": "https://api.github.com/users/jeffdaily/followers",
+      "following_url": "https://api.github.com/users/jeffdaily/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeffdaily/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeffdaily/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeffdaily/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeffdaily/orgs",
+      "repos_url": "https://api.github.com/users/jeffdaily/repos",
+      "events_url": "https://api.github.com/users/jeffdaily/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeffdaily/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-05T02:15:33Z",
+    "updated_at": "2026-12-05T02:15:33Z",
+    "body": "Thanks for the clear writeup. Please fix the comparison (`!= FAIL`, as `ReadFile()` does) and keep the function: it is public C++ API, and removing it would need a deprecation cycle for no real gain. There is no Python binding, so a gtest under `aten/src/ATen/test/` (added to `aten/tools/run_tests.sh` so `test_aten` runs it on CUDA and ROCm) is a good place for the regression test.\n",
+    "author_association": "COLLABORATOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/pytorch/pytorch/issues/comments/7430070925/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

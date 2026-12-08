@@ -1,0 +1,13 @@
+[CUDA] Check batch bounds before loading CTC loss metadata
+
+ctc_loss_log_alpha_gpu_kernel loads input_lengths[b], target_lengths[b],
+and tg_batch_offsets[b] before checking `b >= batch_size`. When
+batch_size is not a multiple of threads_batch, the trailing threads read
+out of bounds. -O2 usually sinks the unused loads past the early return,
+but the source is undefined behavior and faults in debug/non-sinking
+builds.
+
+Move the early return ahead of the loads, matching
+ctc_loss_backward_log_beta_gpu_kernel.
+
+Fixes #207744

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "test_debug_log.py",
+    "path": "test/higher_order_ops/test_debug_log.py",
+    "sha": "59959f45dba7ebf93f17b05af16f477050c2d9cf",
+    "size": 2455,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_debug_log.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_debug_log.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/59959f45dba7ebf93f17b05af16f477050c2d9cf",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_debug_log.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_debug_log.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/59959f45dba7ebf93f17b05af16f477050c2d9cf",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_debug_log.py"
+    }
+  },
+  {
+    "name": "test_inline_asm_elementwise.py",
+    "path": "test/higher_order_ops/test_inline_asm_elementwise.py",
+    "sha": "a759a783deefa62b68888ef80183dff30bd318d2",
+    "size": 45081,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_inline_asm_elementwise.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_inline_asm_elementwise.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/a759a783deefa62b68888ef80183dff30bd318d2",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_inline_asm_elementwise.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_inline_asm_elementwise.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/a759a783deefa62b68888ef80183dff30bd318d2",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_inline_asm_elementwise.py"
+    }
+  },
+  {
+    "name": "test_invoke_quant.py",
+    "path": "test/higher_order_ops/test_invoke_quant.py",
+    "sha": "b609c0ae16faaed8a850da294a7750d2deda4c94",
+    "size": 7660,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_invoke_quant.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_invoke_quant.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/b609c0ae16faaed8a850da294a7750d2deda4c94",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_invoke_quant.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_invoke_quant.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/b609c0ae16faaed8a850da294a7750d2deda4c94",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_invoke_quant.py"
+    }
+  },
+  {
+    "name": "test_invoke_subgraph.py",
+    "path": "test/higher_order_ops/test_invoke_subgraph.py",
+    "sha": "f7edc3261f3547db8f24d4e4d7b7f40fef99c72c",
+    "size": 256589,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_invoke_subgraph.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_invoke_subgraph.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/f7edc3261f3547db8f24d4e4d7b7f40fef99c72c",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_invoke_subgraph.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_invoke_subgraph.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/f7edc3261f3547db8f24d4e4d7b7f40fef99c72c",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_invoke_subgraph.py"
+    }
+  },
+  {
+    "name": "test_local_map.py",
+    "path": "test/higher_order_ops/test_local_map.py",
+    "sha": "eaf1c5d3d668a4f3e278dd878957a2e02b07f457",
+    "size": 42378,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_local_map.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_local_map.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/eaf1c5d3d668a4f3e278dd878957a2e02b07f457",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_local_map.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_local_map.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/eaf1c5d3d668a4f3e278dd878957a2e02b07f457",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_local_map.py"
+    }
+  },
+  {
+    "name": "test_print.py",
+    "path": "test/higher_order_ops/test_print.py",
+    "sha": "c183b9fdd0e613582c9f2e4b8d019f056b45a108",
+    "size": 41301,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_print.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_print.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/c183b9fdd0e613582c9f2e4b8d019f056b45a108",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_print.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_print.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/c183b9fdd0e613582c9f2e4b8d019f056b45a108",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_print.py"
+    }
+  },
+  {
+    "name": "test_with_effects.py",
+    "path": "test/higher_order_ops/test_with_effects.py",
+    "sha": "6d5ffbb3a224c14f622d6c2e96aa0f97d86128dc",
+    "size": 55783,
+    "url": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_with_effects.py?ref=main",
+    "html_url": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_with_effects.py",
+    "git_url": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6d5ffbb3a224c14f622d6c2e96aa0f97d86128dc",
+    "download_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/test/higher_order_ops/test_with_effects.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/pytorch/pytorch/contents/test/higher_order_ops/test_with_effects.py?ref=main",
+      "git": "https://api.github.com/repos/pytorch/pytorch/git/blobs/6d5ffbb3a224c14f622d6c2e96aa0f97d86128dc",
+      "html": "https://github.com/pytorch/pytorch/blob/main/test/higher_order_ops/test_with_effects.py"
+    }
+  }
+]

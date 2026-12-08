@@ -1,0 +1,13 @@
+[inductor] Fall back for addmm when alpha == 0
+
+torch.addmm ignores the matmul result when alpha == 0, including NaN and
+inf values. The Inductor addmm decomposition rewrites the op to
+`alpha * out + beta * self`, and `0 * nan` is nan, so a NaN in mat1 or
+mat2 leaked into compiled outputs on CPU, XPU, and CUDA (CUDA already
+fell back for beta == 0, but not alpha == 0).
+
+Return NotImplemented when alpha is statically known to be zero, so
+tuned_addmm handles the op. Add a regression test covering alpha == 0
+with NaNs in the matmul inputs, with and without beta == 0.
+
+Fixes #196596

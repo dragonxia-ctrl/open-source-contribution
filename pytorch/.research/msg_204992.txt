@@ -1,0 +1,19 @@
+[optim] Use the parameter dtype for the step counter
+
+The step counter is created with _get_scalar_dtype(), which follows
+torch.get_default_dtype() rather than the parameter dtype. With float64
+parameters under the default float32 dtype the counter stays float32,
+and torch.compile evaluates the bias-correction constants in float32
+while eager converts the counter to a Python float and evaluates them in
+float64. Adam, AdamW, NAdam, RAdam, Adamax, and Adagrad then differ from
+eager in the seventh significant digit.
+
+Let _get_scalar_dtype() take the parameter dtype and return float64 for
+float64 parameters when the counter lives on CPU. Capturable and fused
+counters keep their existing dtypes, and the default-dtype-float64
+behaviour is unchanged.
+
+Add a regression test that compiles the step of each affected optimizer
+and compares float64 parameters with eager exactly.
+
+Fixes #204992
