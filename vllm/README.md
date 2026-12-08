@@ -26,11 +26,11 @@ Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补�
 
 | Issue | 分支 | 提交 |
 | ---: | --- | --- |
-| #72735 | `fix/72735-cohere-embed-billing` | `b2a67d4` |
-| #70055 | `fix/70055-hisparse-late-ack` | `8b341b9` |
-| #72686 | `feat/72686-request-body-decompression` | `be8bcd4` |
-| #49973 | `feat/49973-ubuntu-2604-image` | `65530eb` |
-| #66301 | `docs/66301-slurm-ray-deployment` | `5565ebf` |
+| #72735 | `fix/72735-cohere-embed-billing` | `5f0fe02` |
+| #70055 | `fix/70055-hisparse-late-ack` | `d0e380b` |
+| #72686 | `feat/72686-request-body-decompression` | `1800d52` |
+| #49973 | `feat/49973-ubuntu-2604-image` | `4db9987` |
+| #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` |
 
 向 upstream 创建 PR 的 compare 链接：
 
