@@ -52,9 +52,13 @@ Tests added:
   -k CohereBilledUnits -v
 ```
 
-> The patch was prepared in an environment without PyTorch/GPU, so this
-> command has not been executed yet. The submitter must run it and paste the
-> exact pytest summary before opening the PR.
+Validation performed on branch commit `5f0fe02`:
+
+- Python 3.11.7, CPU-only PyTorch 2.14.0+cpu, `VLLM_TARGET_DEVICE=cpu`
+- `pytest tests/entrypoints/pooling/embed/test_io_processor.py -q`
+  → `77 passed in 33.37s`
+- New tests only (`-k CohereBilledUnits -v`)
+  → `3 passed, 74 deselected in 1.95s`
 
 ### Duplicate check
 

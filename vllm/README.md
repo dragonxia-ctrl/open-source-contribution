@@ -27,7 +27,7 @@ Fork `dragonxia-ctrl/vllm` 已同步到 upstream `main` @ `dc0702a`，每个补�
 | Issue | 分支 | 提交 | PR |
 | ---: | --- | --- | --- |
 | #72735 | `fix/72735-cohere-embed-billing` | `5f0fe02` | [#72800](https://github.com/vllm-project/vllm/pull/72800) |
-| #70055 | `fix/70055-hisparse-late-ack` | `d0e380b` | [#72801](https://github.com/vllm-project/vllm/pull/72801) |
+| #70055 | `fix/70055-hisparse-late-ack` | `136ebe3` | [#72801](https://github.com/vllm-project/vllm/pull/72801) |
 | #72686 | `feat/72686-request-body-decompression` | `1800d52` | [#72802](https://github.com/vllm-project/vllm/pull/72802) |
 | #49973 | `feat/49973-ubuntu-2604-image` | `4db9987` | [#72803](https://github.com/vllm-project/vllm/pull/72803) |
 | #66301 | `docs/66301-slurm-ray-deployment` | `e3062ab` | [#72804](https://github.com/vllm-project/vllm/pull/72804) |

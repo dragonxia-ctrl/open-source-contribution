@@ -38,9 +38,13 @@ Test added:
   -k late_import_ack -v
 ```
 
-> The patch was prepared in an environment without PyTorch/GPU, so this
-> command has not been executed yet. The submitter must run it and paste the
-> exact pytest summary before opening the PR.
+Validation performed on branch commit `136ebe3`:
+
+- Python 3.11.7, CPU-only PyTorch 2.14.0+cpu, `VLLM_TARGET_DEVICE=cpu`
+- `pytest tests/v1/kv_connector/unit/test_hisparse_connector.py -q`
+  → `15 passed, 2 xfailed in 7.47s` (the two xfails are pre-existing)
+- New test only (`-k late_import_ack -v`)
+  → `1 passed, 16 deselected in 1.05s`
 
 ### Duplicate check
 

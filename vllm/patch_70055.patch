@@ -1,8 +1,8 @@
 diff --git a/tests/v1/kv_connector/unit/test_hisparse_connector.py b/tests/v1/kv_connector/unit/test_hisparse_connector.py
-index 19a4b6c..92f673c 100644
+index 19a4b6c..8f5ff8b 100644
 --- a/tests/v1/kv_connector/unit/test_hisparse_connector.py
 +++ b/tests/v1/kv_connector/unit/test_hisparse_connector.py
-@@ -567,3 +567,52 @@ def test_residency_updates_persist_by_state_row():
+@@ -567,3 +567,53 @@ def test_residency_updates_persist_by_state_row():
  
      assert table[0, [0, 2]].tolist() == [[4, 5, 0, 0], [1, 0, 3, 6]]
      assert table[1, [0, 2]].tolist() == [[14, 15, 0, 0], [11, 0, 13, 16]]
@@ -39,6 +39,7 @@ index 19a4b6c..92f673c 100644
 +        sha256,
 +    )
 +    assert manager.allocate_slots(request, num_new_tokens=64) is not None
++    scheduler.requests[request.request_id] = request
 +    coordinator.record_pending_host_import(request.request_id, 64)
 +
 +    # The request finishes (aborts) before the external load is acknowledged.

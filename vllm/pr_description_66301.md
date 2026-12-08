@@ -40,10 +40,12 @@ mkdocs build --strict
 mkdocs serve
 ```
 
-> The patch was prepared in an environment without the docs toolchain, so these
-> commands have not been executed. The submitter must run the docs checks and,
-> ideally, try the `sbatch` example on a real SLURM cluster (or a local
-> `srun`-based test) before submitting.
+Static validation performed on branch commit `e3062ab`:
+
+- `docs/deployment/slurm.md` renders with Python-Markdown (5 fenced code
+  blocks, no broken relative links).
+- `mkdocs build --strict` not run: the docs toolchain is not installed in the
+  preparation environment. Run it before marking the PR ready.
 
 ### Duplicate check
 

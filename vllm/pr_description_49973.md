@@ -53,9 +53,15 @@ docker run --rm --gpus all vllm:openai-ubuntu26.04 \
   --model Qwen/Qwen3-0.6B --max-model-len 1024
 ```
 
-> The patch was prepared without Docker/GPU access, so these commands have not
-> been executed. The submitter must run at least the build and smoke test on a
-> machine with a 26.04-capable CUDA base image, and paste the output in the PR.
+Static validation performed on branch commit `4db9987`:
+
+- `python tools/generate_versions_json.py` exits 0 and leaves
+  `docker/versions.json` unchanged.
+- `docker/docker-bake.hcl` parses and contains the `test-ubuntu2604` and
+  `openai-ubuntu2604` targets.
+- `docker buildx bake` / image build not run: Docker is unavailable in the
+  preparation environment. Run the commands above on a Docker host before
+  marking the PR ready.
 
 ### Duplicate check
 
