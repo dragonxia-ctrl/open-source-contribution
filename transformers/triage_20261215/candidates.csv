@@ -1,0 +1,4 @@
+﻿首次创建时间（北京）,编号,标题,Issue 链接,准入标签,评论数,决定,依据,证据链接,时间线 PR
+2025-11-24 01:40:57,42344,How to fine-tune SAM 3D models?,https://github.com/huggingface/transformers/issues/42344,New model,2,候选,维护者建议先在 Hub 发布 SAM 3D Body 移植，暂不直接开上游 PR,https://github.com/huggingface/transformers/issues/42344#issuecomment-6994420127,
+2024-03-18 06:19:37,29704,Grok-1 MoE support,https://github.com/huggingface/transformers/issues/29704,New model,4,候选,已有独立 Hub 实现，未见认领上游移植。完整验证涉及约 314B 参数,https://github.com/huggingface/transformers/issues/29704#issuecomment-6297296375,
+2024-03-06 02:26:38,29466,BASED ,https://github.com/huggingface/transformers/issues/29466,New model,2,候选,维护者给出公开权重和移植指南，首选 360M 检查点,https://github.com/huggingface/transformers/issues/29466#issuecomment-6297289543,

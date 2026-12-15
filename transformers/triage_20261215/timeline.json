@@ -1,0 +1,6254 @@
+[
+  {
+    "number": 51306,
+    "title": "[Tracker] OpenVINO bugs worked around in transformers.exporters",
+    "createdAt": "2026-11-26T10:44:17Z",
+    "updatedAt": "2026-12-14T11:37:05Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "IlyasMoutawwakil"
+    },
+    "assignees": 0,
+    "labels": [
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 68,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7192951540",
+          "author": {
+            "login": "saeekailas"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7201430548",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7202328444",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7202971768",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7207357380",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7207363655",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7207532238",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7209007167",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7213138654",
+          "author": {
+            "login": "VirtualNPC"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7213767920",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7213903674",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7214085359",
+          "author": {
+            "login": "VirtualNPC"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7215552014",
+          "author": {
+            "login": "saeekailas"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7219568376",
+          "author": {
+            "login": "ktk-07"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7225225582",
+          "author": {
+            "login": "VirtualNPC"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7225318096",
+          "author": {
+            "login": "ktk-07"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7226316582",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7226316868",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7226317195",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7233678151",
+          "author": {
+            "login": "rahulcomet"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7235133492",
+          "author": {
+            "login": "HrithikGo"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7235459421",
+          "author": {
+            "login": "Sahil-Bablani"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7236181557",
+          "author": {
+            "login": "HrithikGo"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7238306730",
+          "author": {
+            "login": "Ad1tya-K"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7239607819",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7242484713",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7242484980",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7243601407",
+          "author": {
+            "login": "ageorge0368"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7247363008",
+          "author": {
+            "login": "rahulcomet"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7248624984",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7254762372",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7256036516",
+          "author": {
+            "login": "Ad1tya-K"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7256369924",
+          "author": {
+            "login": "HrithikGo"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7260900807",
+          "author": {
+            "login": "Alecbossard"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7264765397",
+          "author": {
+            "login": "hector2394"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7265055091",
+          "author": {
+            "login": "ageorge0368"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7275271106",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7277211252",
+          "author": {
+            "login": "Ad1tya-K"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7277530208",
+          "author": {
+            "login": "ageorge0368"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7283846398",
+          "author": {
+            "login": "hector2394"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7284561914",
+          "author": {
+            "login": "ktk-07"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7298540540",
+          "author": {
+            "login": "ageorge0368"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7309599811",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7337977274",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7339681055",
+          "author": {
+            "login": "kulkarniatharva118"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7340589914",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7373152323",
+          "author": {
+            "login": "Ad1tya-K"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7374372726",
+          "author": {
+            "login": "imsoumya18"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7390761321",
+          "author": {
+            "login": "manoj-ck2008"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7391006070",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7395812700",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7441105029",
+          "author": {
+            "login": "0ssy"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7472994701",
+          "author": {
+            "login": "Sahil-Bablani"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7475687721",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7482523775",
+          "author": {
+            "login": "voropaevv"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7482591915",
+          "author": {
+            "login": "imsoumya18"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7487744879",
+          "author": {
+            "login": "shamiursunny"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7528137706",
+          "author": {
+            "login": "nandini123229"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7545182761",
+          "author": {
+            "login": "vishwakt"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7546429750",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7560180131",
+          "author": {
+            "login": "kulkarniatharva118"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7582390875",
+          "author": {
+            "login": "vishwakt"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7616687522",
+          "author": {
+            "login": "mhuzaifashah"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7617662792",
+          "author": {
+            "login": "MartinJKU"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7627437299",
+          "author": {
+            "login": "manoj-ck2008"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7627501396",
+          "author": {
+            "login": "sbuttam18-pja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7633594408",
+          "author": {
+            "login": "nandini123229"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7697365473",
+          "author": {
+            "login": "mhuzaifashah"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50785",
+        "state": "OPEN",
+        "title": "Exporters: fixes to the export path, checked on inputs the exports never saw, and 27 patches dropped"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40361",
+        "state": "OPEN",
+        "title": "[PT FE] Add translation for aten.mm.dtype, aten.mm.default, and aten.bmm.dtype"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40385",
+        "state": "OPEN",
+        "title": "Add translation for torch.sym_float."
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40402",
+        "state": "OPEN",
+        "title": "[PyTorch] Run polar layer test in torch.export mode"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40423",
+        "state": "OPEN",
+        "title": "[BUG][TRANSFORMATIONS][PT FE] Fix NaN for a fully masked SDPA query row"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40426",
+        "state": "OPEN",
+        "title": "[PT FE] Support scan higher-order op from torch.export"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40445",
+        "state": "OPEN",
+        "title": "Fix negative axes in PyTorch unfold conversion"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40457",
+        "state": "OPEN",
+        "title": "[PyTorch FE] Support captured inputs in torch.while_loop"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40483",
+        "state": "OPEN",
+        "title": "[CPU] Fix dynamic weighted embedding bags"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40485",
+        "state": "OPEN",
+        "title": "[PT FE] Add dedicated translators for torch.sym_min and torch.sym_max"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40797",
+        "state": "OPEN",
+        "title": "[PyTorch FE] Support smaller indices on non-gather dimensions in `aten::gather`"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51830",
+        "state": "OPEN",
+        "title": "OpenVINO exporter: skip `_fix_empty_cat` on OpenVINO 2026.5"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51832",
+        "state": "OPEN",
+        "title": "Fix corner alignment in OpenVINO antialiased resize"
+      },
+      {
+        "url": "https://github.com/openvinotoolkit/openvino/pull/40952",
+        "state": "OPEN",
+        "title": "[PyTorch] Add empty expand export regression test"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51960",
+        "state": "OPEN",
+        "title": "OpenVINO exporter: drop `_patch_fftn`, which FNet never reaches"
+      }
+    ]
+  },
+  {
+    "number": 51305,
+    "title": "[Tracker] ONNX bugs worked around in transformers.exporters",
+    "createdAt": "2026-11-26T10:44:15Z",
+    "updatedAt": "2026-12-07T08:01:48Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "IlyasMoutawwakil"
+    },
+    "assignees": 0,
+    "labels": [
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 26,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7193344699",
+          "author": {
+            "login": "saeekailas"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7200939739",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7201429606",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7201430111",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7201484926",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7202052117",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7202270688",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7202971359",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7208377533",
+          "author": {
+            "login": "justinchuby-bot"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7209087802",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7226316025",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7226316323",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7228269830",
+          "author": {
+            "login": "samudraneel05"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7242484482",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7243350549",
+          "author": {
+            "login": "misbahulhaque1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7254762169",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7257517248",
+          "author": {
+            "login": "Alecbossard"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7261954254",
+          "author": {
+            "login": "davidmorgadocarames"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7274656052",
+          "author": {
+            "login": "misbahulhaque1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7275269855",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7275730350",
+          "author": {
+            "login": "samudraneel05"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7277368023",
+          "author": {
+            "login": "davidmorgadocarames"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7277771159",
+          "author": {
+            "login": "misbahulhaque1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7309734116",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7461304491",
+          "author": {
+            "login": "Molkaat"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7475686418",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50785",
+        "state": "OPEN",
+        "title": "Exporters: fixes to the export path, checked on inputs the exports never saw, and 27 patches dropped"
+      },
+      {
+        "url": "https://github.com/justinchuby/torch-onnx/pull/237",
+        "state": "MERGED",
+        "title": "Add native strided scatter lowering for fill_diagonal exports"
+      }
+    ]
+  },
+  {
+    "number": 51304,
+    "title": "[Tracker] PyTorch bugs worked around in transformers.exporters",
+    "createdAt": "2026-11-26T10:44:12Z",
+    "updatedAt": "2026-12-07T08:01:45Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "IlyasMoutawwakil"
+    },
+    "assignees": 0,
+    "labels": [
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 14,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7193384483",
+          "author": {
+            "login": "saeekailas"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7201429195",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7206837690",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7206897901",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7207335240",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7208985075",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7213940088",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7214570465",
+          "author": {
+            "login": "nishumbh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7240116136",
+          "author": {
+            "login": "tayheau"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7242484315",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7253011131",
+          "author": {
+            "login": "thatquietkid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7254761986",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7343073663",
+          "author": {
+            "login": "tayheau"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7475685357",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50785",
+        "state": "OPEN",
+        "title": "Exporters: fixes to the export path, checked on inputs the exports never saw, and 27 patches dropped"
+      },
+      {
+        "url": "https://github.com/pytorch/pytorch/pull/206840",
+        "state": "OPEN",
+        "title": "[Export] Use guard_or_false in slice_forward bounds checks to support unbacked slice end"
+      },
+      {
+        "url": "https://github.com/pytorch/pytorch/pull/206845",
+        "state": "OPEN",
+        "title": "[Export] Lazily compute _guards_code and skip guards generation in run_decompositions"
+      },
+      {
+        "url": "https://github.com/pytorch/pytorch/pull/207477",
+        "state": "OPEN",
+        "title": "handle unbacked end on `slice_forward`"
+      }
+    ]
+  },
+  {
+    "number": 51303,
+    "title": "[Tracker] ExecuTorch bugs worked around in transformers.exporters",
+    "createdAt": "2026-11-26T10:44:09Z",
+    "updatedAt": "2026-12-10T15:25:39Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "IlyasMoutawwakil"
+    },
+    "assignees": 0,
+    "labels": [
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 38,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7193543788",
+          "author": {
+            "login": "saeekailas"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7194403253",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7200196039",
+          "author": {
+            "login": "VyoJ"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7201428826",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7205570455",
+          "author": {
+            "login": "khola22"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7206078854",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7207089716",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7207187775",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7209008051",
+          "author": {
+            "login": "abaybektursun"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7213903274",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7213939676",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7215819047",
+          "author": {
+            "login": "abaybektursun"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7215990060",
+          "author": {
+            "login": "themanoj-025"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7226315433",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7226315736",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7289402371",
+          "author": {
+            "login": "JakeStevens"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7290935077",
+          "author": {
+            "login": "JakeStevens"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7300590601",
+          "author": {
+            "login": "seo-joon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7309735514",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7334804739",
+          "author": {
+            "login": "seo-joon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7340590421",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7358965060",
+          "author": {
+            "login": "chavgova"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7413942067",
+          "author": {
+            "login": "JakeStevens"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7419801930",
+          "author": {
+            "login": "virajsh4h"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7427687255",
+          "author": {
+            "login": "AlienBTw"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7475684362",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7479102445",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7480336187",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7487600670",
+          "author": {
+            "login": "JakeStevens"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7487619756",
+          "author": {
+            "login": "JakeStevens"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7501477436",
+          "author": {
+            "login": "chavgova"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7517623372",
+          "author": {
+            "login": "virajsh4h"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7527499202",
+          "author": {
+            "login": "AlienBTw"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7530402301",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7532664211",
+          "author": {
+            "login": "seo-joon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7546429151",
+          "author": {
+            "login": "IlyasMoutawwakil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7575289551",
+          "author": {
+            "login": "virajsh4h"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7591016623",
+          "author": {
+            "login": "MarouaZoubir"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50785",
+        "state": "OPEN",
+        "title": "Exporters: fixes to the export path, checked on inputs the exports never saw, and 27 patches dropped"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/25768",
+        "state": "CLOSED",
+        "title": "[exir] Add pow to `executorch_prim`"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/25773",
+        "state": "MERGED",
+        "title": "Add floor.Scalar prim op for symbolic math.floor"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/25775",
+        "state": "MERGED",
+        "title": "[Transforms] Preserve clone in RemoveCloneOpsTransform when input is also an output"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/25964",
+        "state": "MERGED",
+        "title": "[exir] Handle unbacked contiguous strides in dim_order_from_stride"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/26103",
+        "state": "MERGED",
+        "title": "[exir] Decompose aten.bernoulli.p into rand < p"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/26239",
+        "state": "OPEN",
+        "title": "Support complex rotary inputs in Edge lowering"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/26266",
+        "state": "OPEN",
+        "title": "Add executorch_prim::pow.Scalar prim op for symbolic pow"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51934",
+        "state": "OPEN",
+        "title": "Document and test explicit ExecuTorch export bounds for MiniMax-M3-VL prefill"
+      },
+      {
+        "url": "https://github.com/pytorch/executorch/pull/26347",
+        "state": "OPEN",
+        "title": "[exir] Add opt-in upper bound for unbacked sizes with no bound"
+      }
+    ]
+  },
+  {
+    "number": 43595,
+    "title": "Tell Us: What Would Make Trainer Better?",
+    "createdAt": "2026-01-29T13:12:09Z",
+    "updatedAt": "2026-10-27T12:37:51Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "SunMarc"
+    },
+    "assignees": 0,
+    "labels": [
+      "trainer",
+      "Feature request",
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 19,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3818971330",
+          "author": {
+            "login": "chschroeder"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3819236355",
+          "author": {
+            "login": "ParagEkbote"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3820188691",
+          "author": {
+            "login": "FremyCompany"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3821527712",
+          "author": {
+            "login": "cynricfu"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3827125004",
+          "author": {
+            "login": "muyihao"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3839045905",
+          "author": {
+            "login": "jbdel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-3842669562",
+          "author": {
+            "login": "qgallouedec"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4124652802",
+          "author": {
+            "login": "msummerfield"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4175243811",
+          "author": {
+            "login": "PeteBleackley"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4256429510",
+          "author": {
+            "login": "Aravind-11"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4258064198",
+          "author": {
+            "login": "PeteBleackley"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4258089807",
+          "author": {
+            "login": "Aravind-11"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4258258200",
+          "author": {
+            "login": "PeteBleackley"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4269606130",
+          "author": {
+            "login": "Nearbe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4270101647",
+          "author": {
+            "login": "Nearbe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-4274190997",
+          "author": {
+            "login": "Nearbe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-6346795105",
+          "author": {
+            "login": "not-lain"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-6441715198",
+          "author": {
+            "login": "huzaifaasim017"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43595#issuecomment-6442064097",
+          "author": {
+            "login": "huzaifaasim017"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/43774",
+        "state": "CLOSED",
+        "title": "Add activation offloading to trainer"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/43809",
+        "state": "MERGED",
+        "title": "Add TRL CI bot workflow to trigger tests on PR comments"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/49240",
+        "state": "MERGED",
+        "title": "Add Trainer.loss_is_scaled_for_ga to declare whether compute_loss already scales for gradient accumulation"
+      }
+    ]
+  },
+  {
+    "number": 40170,
+    "title": "Add MXFP4 MoE/attention backward kernels",
+    "createdAt": "2025-08-14T15:39:11Z",
+    "updatedAt": "2026-10-21T00:28:19Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "Rocketknight1"
+    },
+    "assignees": 0,
+    "labels": [
+      "Feature request",
+      "Good Difficult Issue",
+      "Quantization",
+      "contributions-welcome",
+      "Mixture of Experts",
+      "kernels"
+    ],
+    "comments": {
+      "totalCount": 15,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3189188098",
+          "author": {
+            "login": "tohskai"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3189763310",
+          "author": {
+            "login": "akacmazz"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3191299929",
+          "author": {
+            "login": "mananchawla2005"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3191411719",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3191494421",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3191648290",
+          "author": {
+            "login": "tohskai"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3196635015",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3197492305",
+          "author": {
+            "login": "cmp-nct"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3200578363",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3212853266",
+          "author": {
+            "login": "Opdoop"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3275278097",
+          "author": {
+            "login": "avihu111"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3280323744",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3292809800",
+          "author": {
+            "login": "tohskai"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3298612978",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3308987180",
+          "author": {
+            "login": "jamesatkindo"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/40180",
+        "state": "CLOSED",
+        "title": "Enable native mxfp4 training support for GPT-OSS models"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/43771",
+        "state": "CLOSED",
+        "title": "fix: Add MXFP4 MoE/attention backward kernels"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47464",
+        "state": "CLOSED",
+        "title": "Add MXFP4 training support via a dequantize-on-the-fly fallback"
+      }
+    ]
+  },
+  {
+    "number": 36205,
+    "title": "Request to add DINO object detector",
+    "createdAt": "2025-02-14T19:46:23Z",
+    "updatedAt": "2026-10-20T17:56:38Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tcourat"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Vision",
+      "contributions-welcome"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2660897279",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2660969804",
+          "author": {
+            "login": "tcourat"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2661238320",
+          "author": {
+            "login": "Ruhaan838"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2661320630",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2670575300",
+          "author": {
+            "login": "Ruhaan838"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2670730637",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2670735943",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2723789676",
+          "author": {
+            "login": "konstantinos-p"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36205#issuecomment-6297539945",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/36711",
+        "state": "OPEN",
+        "title": "[WIP] Add DINO DETR Model to HuggingFace Transformers"
+      }
+    ]
+  },
+  {
+    "number": 51949,
+    "title": "[New model] Native support for Ouro-1.4B and Huginn-0125 recurrent-depth language models",
+    "createdAt": "2026-12-10T02:21:06Z",
+    "updatedAt": "2026-12-11T14:51:59Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "Prachi-kushwaha"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51949#issuecomment-7611958300",
+          "author": {
+            "login": "Sanskar1724"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51949#issuecomment-7622840505",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/51949#issuecomment-7624273531",
+          "author": {
+            "login": "Sanskar1724"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 51667,
+    "title": "[New model] HyperNix0xV3, HyperNix0xV3-2 and HyperNix0xV3-3",
+    "createdAt": "2026-12-03T06:16:22Z",
+    "updatedAt": "2026-12-03T06:16:22Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "trail-b1az3r"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 0,
+      "nodes": []
+    },
+    "prs": []
+  },
+  {
+    "number": 50692,
+    "title": "Add ZAQERIS AXIOM (ZaqerisAxiomForCausalLM)",
+    "createdAt": "2026-11-13T07:28:37Z",
+    "updatedAt": "2026-12-06T05:20:31Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ZAQERIS"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/50692#issuecomment-6915866617",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/50692#issuecomment-7452206705",
+          "author": {
+            "login": "seatpagegut"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 50389,
+    "title": "[Keypoint matching] Request to add FlexGlue",
+    "createdAt": "2026-11-05T10:33:18Z",
+    "updatedAt": "2026-11-05T10:33:18Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tcourat"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 0,
+      "nodes": []
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50777",
+        "state": "OPEN",
+        "title": "Add FlexGlue"
+      }
+    ]
+  },
+  {
+    "number": 49884,
+    "title": "Add Times Series Forecasting Models",
+    "createdAt": "2026-10-22T21:44:54Z",
+    "updatedAt": "2026-11-29T03:43:35Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "yaswanth19"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6418843729",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6577271161",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6602429114",
+          "author": {
+            "login": "vasqu"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6602672213",
+          "author": {
+            "login": "kashif"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6603303551",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6628663381",
+          "author": {
+            "login": "kashif"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6628976080",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-6654137026",
+          "author": {
+            "login": "qgallouedec"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/49884#issuecomment-7250221981",
+          "author": {
+            "login": "arkapravopal04"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51337",
+        "state": "OPEN",
+        "title": "Add Timestral"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51349",
+        "state": "OPEN",
+        "title": "Add TimesFM 3"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51430",
+        "state": "OPEN",
+        "title": "Add TimeH2O"
+      }
+    ]
+  },
+  {
+    "number": 48851,
+    "title": "Need Kimi K3 model architecture support",
+    "createdAt": "2026-09-16T05:54:11Z",
+    "updatedAt": "2026-10-20T17:52:55Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "imezx"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48851#issuecomment-5706692528",
+          "author": {
+            "login": "priyanshu0463"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48851#issuecomment-5911648332",
+          "author": {
+            "login": "woodforestsen"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48851#issuecomment-5914066061",
+          "author": {
+            "login": "vasqu"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/48890",
+        "state": "OPEN",
+        "title": "Feat: Add Kimi K3 architecture support"
+      }
+    ]
+  },
+  {
+    "number": 48755,
+    "title": "Add DeepSeek-V4.1-Flash (deepseek_v41)",
+    "createdAt": "2026-09-13T10:24:08Z",
+    "updatedAt": "2026-11-27T16:09:38Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "malaiwah"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 16,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5653990351",
+          "author": {
+            "login": "malaiwah"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5660828479",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5662414506",
+          "author": {
+            "login": "shahd-elgouhary"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5684295210",
+          "author": {
+            "login": "remi-or"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5751555043",
+          "author": {
+            "login": "quada"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5870297147",
+          "author": {
+            "login": "quada"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-5873154902",
+          "author": {
+            "login": "remi-or"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6345842197",
+          "author": {
+            "login": "benthecarman"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6471404172",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6848221099",
+          "author": {
+            "login": "remi-or"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6849772721",
+          "author": {
+            "login": "geetu040"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6918821982",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6920924333",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6921538987",
+          "author": {
+            "login": "remi-or"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6950077182",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/48755#issuecomment-6967458823",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/48721",
+        "state": "CLOSED",
+        "title": "Add DeepSeek-V4.1 (deepseek_v41) text model"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/48768",
+        "state": "CLOSED",
+        "title": "Add DeepSeek-V4.1 vision support"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50919",
+        "state": "OPEN",
+        "title": "Add DeepSeek-V4.1-Flash"
+      }
+    ]
+  },
+  {
+    "number": 47787,
+    "title": "Add RWKV-7 (Goose)",
+    "createdAt": "2026-08-05T05:52:07Z",
+    "updatedAt": "2026-10-20T17:49:01Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "Hakureirm"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Feature request"
+    ],
+    "comments": {
+      "totalCount": 18,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5191790541",
+          "author": {
+            "login": "Mahnoor-Zaffar"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5191888499",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5192045649",
+          "author": {
+            "login": "Mahnoor-Zaffar"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5204525687",
+          "author": {
+            "login": "aabbdev"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5204816149",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5206179341",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5206521855",
+          "author": {
+            "login": "aabbdev"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5206648246",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5207016633",
+          "author": {
+            "login": "aabbdev"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5208009414",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5312676329",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5312823474",
+          "author": {
+            "login": "aabbdev"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5312953382",
+          "author": {
+            "login": "Hakureirm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5615231233",
+          "author": {
+            "login": "github-actions"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5639789080",
+          "author": {
+            "login": "qgallouedec"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-5644838037",
+          "author": {
+            "login": "aabbdev"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-6033705107",
+          "author": {
+            "login": "github-actions"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47787#issuecomment-6297394617",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47780",
+        "state": "OPEN",
+        "title": "Add RWKV-7 (Goose)"
+      },
+      {
+        "url": "https://github.com/rwkv-rs/transformers-rwkv/pull/8",
+        "state": "MERGED",
+        "title": "Fix RWKV framework integration contracts"
+      },
+      {
+        "url": "https://github.com/rwkv-rs/transformers-rwkv/pull/11",
+        "state": "MERGED",
+        "title": "[RWKV] Align module names with Transformers conventions"
+      }
+    ]
+  },
+  {
+    "number": 47732,
+    "title": "Add native support for OpenBMB MiniCPM4",
+    "createdAt": "2026-08-03T10:27:05Z",
+    "updatedAt": "2026-10-20T17:48:53Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "sushmanthreddy"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47732#issuecomment-6297392005",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47736",
+        "state": "OPEN",
+        "title": "Minicpm4"
+      }
+    ]
+  },
+  {
+    "number": 47695,
+    "title": "Add native support for OpenBMB VoxCPM2",
+    "createdAt": "2026-07-31T21:22:59Z",
+    "updatedAt": "2026-10-20T17:48:45Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "sushmanthreddy"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47695#issuecomment-6297389726",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47736",
+        "state": "OPEN",
+        "title": "Minicpm4"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47756",
+        "state": "OPEN",
+        "title": "support for VoxCPM2"
+      }
+    ]
+  },
+  {
+    "number": 47692,
+    "title": "Add native support for Amazon Chronos-2",
+    "createdAt": "2026-07-31T20:16:41Z",
+    "updatedAt": "2026-11-28T03:56:23Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "sushmanthreddy"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 4,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47692#issuecomment-6297387407",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47692#issuecomment-7230268347",
+          "author": {
+            "login": "SeanPeppers"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47692#issuecomment-7233113185",
+          "author": {
+            "login": "Prachi-kushwaha"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47692#issuecomment-7233529861",
+          "author": {
+            "login": "SeanPeppers"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47693",
+        "state": "CLOSED",
+        "title": "added the chronous 2 first revision code"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/49941",
+        "state": "OPEN",
+        "title": "added chronos2 model"
+      }
+    ]
+  },
+  {
+    "number": 47004,
+    "title": "Add LoMa keypoint detector & matcher",
+    "createdAt": "2026-07-01T15:15:57Z",
+    "updatedAt": "2026-10-20T20:07:06Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tcourat"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-4868435772",
+          "author": {
+            "login": "ruhil6789"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-4874745119",
+          "author": {
+            "login": "tcourat"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-4881576855",
+          "author": {
+            "login": "Srikar-ai"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-4916939473",
+          "author": {
+            "login": "Gitanaskhan26"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-4992595324",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-5013100536",
+          "author": {
+            "login": "Gitanaskhan26"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-6297560202",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-6297955651",
+          "author": {
+            "login": "ruhil6789"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/47004#issuecomment-6300355299",
+          "author": {
+            "login": "Gitanaskhan26"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47401",
+        "state": "OPEN",
+        "title": "Add LoMa keypoint matching model"
+      }
+    ]
+  },
+  {
+    "number": 45099,
+    "title": "add HyperCLOVA X SEED Vision Instruct 3B",
+    "createdAt": "2026-03-29T16:48:01Z",
+    "updatedAt": "2026-10-21T05:33:12Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "bigshanedogg"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 14,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4155707258",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4155774821",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4155891170",
+          "author": {
+            "login": "bigshanedogg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4155925961",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4156023302",
+          "author": {
+            "login": "bigshanedogg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4162014412",
+          "author": {
+            "login": "jp1924"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4163040991",
+          "author": {
+            "login": "bigshanedogg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4163522074",
+          "author": {
+            "login": "jp1924"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4163754324",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4164237414",
+          "author": {
+            "login": "bigshanedogg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-4164321458",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-6297382866",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-6307497633",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45099#issuecomment-6308862406",
+          "author": {
+            "login": "jp1924"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/44314",
+        "state": "MERGED",
+        "title": "add HyperClovaX Vision"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51105",
+        "state": "OPEN",
+        "title": "Add HyperCLOVAX Vision (HyperCLOVAX-SEED-Vision-Instruct-3B)"
+      }
+    ]
+  },
+  {
+    "number": 45027,
+    "title": "Support Voxtral-4B-TTS-2603 on transformers library",
+    "createdAt": "2026-03-26T17:18:40Z",
+    "updatedAt": "2026-10-20T17:48:16Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "MohamedAliRashad"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 10,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4157388715",
+          "author": {
+            "login": "sachinkumarsingh092"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4157761898",
+          "author": {
+            "login": "eustlb"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4158118846",
+          "author": {
+            "login": "divyajot5005"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4158311405",
+          "author": {
+            "login": "sachinkumarsingh092"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4180579400",
+          "author": {
+            "login": "divyajot5005"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4233945961",
+          "author": {
+            "login": "divyajot5005"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-4236061447",
+          "author": {
+            "login": "sachinkumarsingh092"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-5172534621",
+          "author": {
+            "login": "grisaitis"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-5174346068",
+          "author": {
+            "login": "sachinkumarsingh092"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/45027#issuecomment-6297380354",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/45401",
+        "state": "CLOSED",
+        "title": "Add support for Voxtral-4B-TTS-2603 to transformers"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47821",
+        "state": "CLOSED",
+        "title": "[Revive] Add support for Voxtral-4B-TTS-2603 to transformers"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51233",
+        "state": "OPEN",
+        "title": "Add voxtral tts"
+      }
+    ]
+  },
+  {
+    "number": 43671,
+    "title": "Proposal to add Qwen3-TTS support",
+    "createdAt": "2026-02-02T02:33:32Z",
+    "updatedAt": "2026-11-06T03:34:50Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ShahVandit"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 13,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-3841400477",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-3847097779",
+          "author": {
+            "login": "farzanehnakhaee70"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-3851156496",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-3855046428",
+          "author": {
+            "login": "ebezzam"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-3984403468",
+          "author": {
+            "login": "pjgao"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-4017111518",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-4092058442",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-4092209151",
+          "author": {
+            "login": "ebezzam"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-4605720431",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-5160764579",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-5898380772",
+          "author": {
+            "login": "ShahVandit"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-6297375459",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/43671#issuecomment-6676166498",
+          "author": {
+            "login": "ShahVandit"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/44517",
+        "state": "OPEN",
+        "title": "Add qwen3 tts"
+      }
+    ]
+  },
+  {
+    "number": 42977,
+    "title": "Add ViT NEPA",
+    "createdAt": "2025-12-21T05:33:08Z",
+    "updatedAt": "2026-10-20T17:47:53Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "sbucaille"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42977#issuecomment-3865535889",
+          "author": {
+            "login": "WayneJin0918"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42977#issuecomment-6297372861",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/42978",
+        "state": "OPEN",
+        "title": "Add ViT NEPA"
+      }
+    ]
+  },
+  {
+    "number": 42791,
+    "title": "Add support for GPT_OSS with tp_plan or enable native tensor parallelism",
+    "createdAt": "2025-12-11T04:31:19Z",
+    "updatedAt": "2026-10-20T17:57:35Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "quic-akuruvil"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42791#issuecomment-3674113298",
+          "author": {
+            "login": "3outeille"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42791#issuecomment-6297557873",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 42758,
+    "title": "Add support for Microsoft VibeVoice models",
+    "createdAt": "2025-12-10T04:19:25Z",
+    "updatedAt": "2026-10-20T17:57:28Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "AliBagheriNejad"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Good Second Issue"
+    ],
+    "comments": {
+      "totalCount": 7,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-3641900560",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-3706897458",
+          "author": {
+            "login": "Aniketsy"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-3780040706",
+          "author": {
+            "login": "ebezzam"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-5504713353",
+          "author": {
+            "login": "JagjotB"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-5505857149",
+          "author": {
+            "login": "ebezzam"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-5505910874",
+          "author": {
+            "login": "JagjotB"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42758#issuecomment-6297555639",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/42828",
+        "state": "CLOSED",
+        "title": "Add VibeVoice Model Support (Config, Modeling, Tokenizer, Processor, Scheduler, Auto-Registration + Weight Converter)"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/43372",
+        "state": "CLOSED",
+        "title": "Add VibeVoice text-to-speech model"
+      }
+    ]
+  },
+  {
+    "number": 42344,
+    "title": "How to fine-tune SAM 3D models?",
+    "createdAt": "2025-11-23T17:40:57Z",
+    "updatedAt": "2026-11-18T23:14:11Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "bruno686"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42344#issuecomment-6297367970",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42344#issuecomment-6994420127",
+          "author": {
+            "login": "qgallouedec"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 42209,
+    "title": "Add Evo2 Genomic foundation model",
+    "createdAt": "2025-11-14T11:54:33Z",
+    "updatedAt": "2026-10-20T17:47:32Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "McClain-Thiel"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42209#issuecomment-3532881108",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42209#issuecomment-3536698429",
+          "author": {
+            "login": "shanto12"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42209#issuecomment-3560315846",
+          "author": {
+            "login": "KarthikSundar2002"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42209#issuecomment-3563231657",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/42209#issuecomment-6297365829",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/42210",
+        "state": "OPEN",
+        "title": "Add Evo 2 genomic foundation model"
+      }
+    ]
+  },
+  {
+    "number": 41862,
+    "title": "Request for InternVL3_5_Flash",
+    "createdAt": "2025-10-25T16:10:57Z",
+    "updatedAt": "2026-10-20T17:47:25Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "YanxingLiu"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 4,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/41862#issuecomment-3456194290",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/41862#issuecomment-3461836476",
+          "author": {
+            "login": "Chenhao-Guan"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/41862#issuecomment-3467827143",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/41862#issuecomment-6297363337",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/42138",
+        "state": "CLOSED",
+        "title": "add new model internvl-3_5-Flash"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/42166",
+        "state": "OPEN",
+        "title": "add internvl_flash model"
+      }
+    ]
+  },
+  {
+    "number": 40767,
+    "title": "3D Object Detection Models",
+    "createdAt": "2025-09-09T13:16:33Z",
+    "updatedAt": "2026-10-21T18:40:32Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "SeucheAchat9115"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40767#issuecomment-3294075929",
+          "author": {
+            "login": "yonigozlan"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40767#issuecomment-3294274404",
+          "author": {
+            "login": "SeucheAchat9115"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40767#issuecomment-3529751136",
+          "author": {
+            "login": "SeucheAchat9115"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40767#issuecomment-6297551183",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/40767#issuecomment-6314036787",
+          "author": {
+            "login": "hasanfaesal"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/49836",
+        "state": "OPEN",
+        "title": "Add BEVFormer"
+      }
+    ]
+  },
+  {
+    "number": 38708,
+    "title": "Bert2D: A 2D-Word Embedding Model for Morphologically Rich Languages",
+    "createdAt": "2025-06-09T23:58:41Z",
+    "updatedAt": "2026-10-20T17:46:49Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "yigit353"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38708#issuecomment-6297351679",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/38707",
+        "state": "CLOSED",
+        "title": "Introducing Bert2D for Morphologically Rich Languages"
+      }
+    ]
+  },
+  {
+    "number": 38267,
+    "title": "Add support for BAGEL from ByteDance",
+    "createdAt": "2025-05-21T17:02:43Z",
+    "updatedAt": "2026-12-06T07:45:21Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "Shakib-IO"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 19,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2898670640",
+          "author": {
+            "login": "Shakib-IO"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2900407083",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2900485849",
+          "author": {
+            "login": "Andy1621"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2908497466",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2908816539",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2916490982",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2916652852",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2916753960",
+          "author": {
+            "login": "Andy1621"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-2917916430",
+          "author": {
+            "login": "Shakib-IO"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3016579373",
+          "author": {
+            "login": "Seas0"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3017689374",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3017923348",
+          "author": {
+            "login": "sayakpaul"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3018029093",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3135541977",
+          "author": {
+            "login": "Dswn888"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3135667033",
+          "author": {
+            "login": "yaswanth19"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3139849018",
+          "author": {
+            "login": "Dswn888"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-3407224897",
+          "author": {
+            "login": "Dswn888"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-6297349350",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/38267#issuecomment-7453891033",
+          "author": {
+            "login": "arkapravopal04"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/38569",
+        "state": "CLOSED",
+        "title": "Add Bagel"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51786",
+        "state": "OPEN",
+        "title": "Add BAGEL"
+      }
+    ]
+  },
+  {
+    "number": 36900,
+    "title": "groot n1",
+    "createdAt": "2025-03-22T07:28:19Z",
+    "updatedAt": "2026-10-26T22:59:32Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "sushmanthreddy"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36900#issuecomment-2745125611",
+          "author": {
+            "login": "sushmanthreddy"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36900#issuecomment-3298602302",
+          "author": {
+            "login": "arvindr9"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36900#issuecomment-3298682111",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36900#issuecomment-6297342421",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36900#issuecomment-6429332915",
+          "author": {
+            "login": "qgallouedec"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50855",
+        "state": "OPEN",
+        "title": "Add GR00T N1.7"
+      }
+    ]
+  },
+  {
+    "number": 36874,
+    "title": "Support for SpatialLM series model",
+    "createdAt": "2025-03-21T06:49:49Z",
+    "updatedAt": "2026-10-20T17:46:13Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "nekomeowww"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36874#issuecomment-2743277894",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36874#issuecomment-2743311994",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36874#issuecomment-2743828542",
+          "author": {
+            "login": "nekomeowww"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36874#issuecomment-2747393781",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36874#issuecomment-6297340075",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 36817,
+    "title": "Add EuroBert Model To Config",
+    "createdAt": "2025-03-19T09:56:20Z",
+    "updatedAt": "2026-10-20T17:56:59Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "zynos"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36817#issuecomment-2737067888",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36817#issuecomment-3950362008",
+          "author": {
+            "login": "tomaarsen"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36817#issuecomment-6297546743",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 36718,
+    "title": "Add RoMa keypoint matcher",
+    "createdAt": "2025-03-14T10:42:45Z",
+    "updatedAt": "2026-10-20T17:56:52Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tcourat"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Vision"
+    ],
+    "comments": {
+      "totalCount": 17,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-2724626151",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-2724635278",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-2933011252",
+          "author": {
+            "login": "henrikm11"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-2948855084",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3199967389",
+          "author": {
+            "login": "alexdzm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3206881369",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3208188035",
+          "author": {
+            "login": "henrikm11"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3209500003",
+          "author": {
+            "login": "alexdzm"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3236703528",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3243233155",
+          "author": {
+            "login": "henrikm11"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-3298789825",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-4811343864",
+          "author": {
+            "login": "srishtiii28"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-4831878441",
+          "author": {
+            "login": "durmaz07"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-4840042837",
+          "author": {
+            "login": "srishtiii28"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-4972006357",
+          "author": {
+            "login": "srishtiii28"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-4974812915",
+          "author": {
+            "login": "durmaz07"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36718#issuecomment-6297544450",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/47082",
+        "state": "OPEN",
+        "title": "Add RoMa keypoint matcher"
+      }
+    ]
+  },
+  {
+    "number": 36629,
+    "title": "Add Magma from Microsoft to Transformers",
+    "createdAt": "2025-03-10T12:58:08Z",
+    "updatedAt": "2026-10-20T17:46:06Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "VladOS95-cyber"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 19,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2710507723",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2710710017",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2712668907",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2713559762",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2716320175",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2717154555",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741381125",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741389323",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741397221",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741436819",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741465482",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741517531",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741558698",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741785741",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741789702",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2741795890",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2742677404",
+          "author": {
+            "login": "zucchini-nlp"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2744181575",
+          "author": {
+            "login": "jwyang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/36629#issuecomment-6297337786",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 35929,
+    "title": "Add YuE audio model",
+    "createdAt": "2025-01-28T07:35:55Z",
+    "updatedAt": "2026-10-29T10:01:27Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ArthurZucker"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Good Difficult Issue"
+    ],
+    "comments": {
+      "totalCount": 8,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-2620459638",
+          "author": {
+            "login": "Manalelaidouni"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-2621135725",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-2628686865",
+          "author": {
+            "login": "Realmbird"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-2630657558",
+          "author": {
+            "login": "Mike014"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-3314881323",
+          "author": {
+            "login": "rukundob451"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-3316693855",
+          "author": {
+            "login": "Manalelaidouni"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-6297326238",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/35929#issuecomment-6493679835",
+          "author": {
+            "login": "ebezzam"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 33710,
+    "title": "Add support for Molmo",
+    "createdAt": "2024-09-26T01:44:01Z",
+    "updatedAt": "2026-10-20T17:45:09Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "fakerybakery"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Feature request",
+      "Vision",
+      "Multimodal"
+    ],
+    "comments": {
+      "totalCount": 10,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2378661477",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2380874079",
+          "author": {
+            "login": "Muennighoff"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2381245254",
+          "author": {
+            "login": "VladOS95-cyber"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2383986513",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2471131608",
+          "author": {
+            "login": "PadmajaVaishnavi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2483535634",
+          "author": {
+            "login": "molbap"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2659887458",
+          "author": {
+            "login": "nikg7"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2665341087",
+          "author": {
+            "login": "molbap"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-2697815871",
+          "author": {
+            "login": "iukej"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/33710#issuecomment-6297319357",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/33962",
+        "state": "CLOSED",
+        "title": "Add Molmo (7B-D, 7B-O)"
+      }
+    ]
+  },
+  {
+    "number": 33669,
+    "title": "Add support for OmDet-Turbo multi-gpu inference with DataParallel.",
+    "createdAt": "2024-09-23T19:37:04Z",
+    "updatedAt": "2024-09-24T16:26:04Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "yonigozlan"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Distributed Training / Models",
+      "Feature request"
+    ],
+    "comments": {
+      "totalCount": 0,
+      "nodes": []
+    },
+    "prs": []
+  },
+  {
+    "number": 32164,
+    "title": "Add Matching Anything by Segmenting Anything (MASA) MOT tracking model",
+    "createdAt": "2024-07-23T16:07:14Z",
+    "updatedAt": "2026-12-03T07:51:06Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "rolson24"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-2245669689",
+          "author": {
+            "login": "rolson24"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-2245835278",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-2250564245",
+          "author": {
+            "login": "rolson24"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-2250752423",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-2251569272",
+          "author": {
+            "login": "rolson24"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-3066682595",
+          "author": {
+            "login": "YeiSimon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-3068625659",
+          "author": {
+            "login": "qubvel"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-6297312539",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/32164#issuecomment-7371503982",
+          "author": {
+            "login": "omkar-334"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51628",
+        "state": "OPEN",
+        "title": "feat: Add MASA (Matching Anything by Segmenting Anything)"
+      }
+    ]
+  },
+  {
+    "number": 31836,
+    "title": "Add support for MiniCPM-V-2 and MiniCPM-Llama3-V-2_5",
+    "createdAt": "2024-07-08T08:17:15Z",
+    "updatedAt": "2026-10-20T17:44:41Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "HwwwwwwwH"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2213445808",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2213544426",
+          "author": {
+            "login": "HwwwwwwwH"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2213553327",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2213596261",
+          "author": {
+            "login": "HwwwwwwwH"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2219714212",
+          "author": {
+            "login": "HwwwwwwwH"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2225272018",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2226828856",
+          "author": {
+            "login": "Mihaiii"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-2239072294",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/31836#issuecomment-6297310187",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/50929",
+        "state": "OPEN",
+        "title": "Add MiniCPM-Llama3-V 2.5"
+      }
+    ]
+  },
+  {
+    "number": 30818,
+    "title": "Integrate IndicTrans2 models and tokenizer into HF Transformers",
+    "createdAt": "2024-05-15T04:20:15Z",
+    "updatedAt": "2026-11-30T19:05:17Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "VarunGumma"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-2112449518",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-2112471584",
+          "author": {
+            "login": "VarunGumma"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-2112538213",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-2118604560",
+          "author": {
+            "login": "VarunGumma"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-6297303254",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-7234294651",
+          "author": {
+            "login": "SeanPeppers"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-7248190627",
+          "author": {
+            "login": "SeanPeppers"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-7284740749",
+          "author": {
+            "login": "qgallouedec"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30818#issuecomment-7288823105",
+          "author": {
+            "login": "SeanPeppers"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51695",
+        "state": "OPEN",
+        "title": "Add IndicTrans2"
+      }
+    ]
+  },
+  {
+    "number": 30369,
+    "title": "[DynamicHead - Microsoft] Implementation request",
+    "createdAt": "2024-04-21T10:08:44Z",
+    "updatedAt": "2026-10-20T17:55:42Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "lsch0lz"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 4,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30369#issuecomment-2068017956",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30369#issuecomment-2068026278",
+          "author": {
+            "login": "lsch0lz"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30369#issuecomment-2075782197",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/30369#issuecomment-6297522218",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 29704,
+    "title": "Grok-1 MoE support",
+    "createdAt": "2024-03-17T22:19:37Z",
+    "updatedAt": "2026-10-20T17:43:57Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "AlpinDale"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 4,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29704#issuecomment-2009000788",
+          "author": {
+            "login": "kabachuha"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29704#issuecomment-2009459115",
+          "author": {
+            "login": "chu-tianxiang"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29704#issuecomment-2012043414",
+          "author": {
+            "login": "nivibilla"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29704#issuecomment-6297296375",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 29490,
+    "title": "Add Microsoft's Code Reviewer model as a dedicated model",
+    "createdAt": "2024-03-06T15:42:14Z",
+    "updatedAt": "2026-10-20T17:43:49Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "fasterinnerlooper"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29490#issuecomment-6297294061",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/29196",
+        "state": "CLOSED",
+        "title": "Add codereviewer"
+      }
+    ]
+  },
+  {
+    "number": 29466,
+    "title": "BASED ",
+    "createdAt": "2024-03-05T18:26:38Z",
+    "updatedAt": "2026-10-20T17:43:35Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "axelmagn"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29466#issuecomment-2036108181",
+          "author": {
+            "login": "simran-arora"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/29466#issuecomment-6297289543",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 28285,
+    "title": "Add Mixture of Tokens model",
+    "createdAt": "2023-12-30T09:21:52Z",
+    "updatedAt": "2026-10-20T17:43:21Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "chedatomasz"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/28285#issuecomment-2195606400",
+          "author": {
+            "login": "chedatomasz"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/28285#issuecomment-6297284982",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/28290",
+        "state": "CLOSED",
+        "title": "[WIP] Add Mixture of Tokens Transformer"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/29371",
+        "state": "CLOSED",
+        "title": "Add Mixture of Tokens model"
+      }
+    ]
+  },
+  {
+    "number": 27453,
+    "title": "Audio-MAE - ViTMAE for audio",
+    "createdAt": "2023-11-11T23:38:22Z",
+    "updatedAt": "2026-11-09T19:12:06Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "justinluong"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 17,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1807945930",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1811889377",
+          "author": {
+            "login": "Pratyush-exe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1815508334",
+          "author": {
+            "login": "justinluong"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1815802227",
+          "author": {
+            "login": "Pratyush-exe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1835279779",
+          "author": {
+            "login": "justinluong"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1836649971",
+          "author": {
+            "login": "Pratyush-exe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1839097276",
+          "author": {
+            "login": "Pratyush-exe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1841127718",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1857414075",
+          "author": {
+            "login": "Pratyush-exe"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1877494568",
+          "author": {
+            "login": "ps4vs"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1912483563",
+          "author": {
+            "login": "sanchit-gandhi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1972587213",
+          "author": {
+            "login": "pennychong94"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1975962530",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1978481409",
+          "author": {
+            "login": "ps4vs"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-1982240817",
+          "author": {
+            "login": "pennychong94"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-6297280254",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/27453#issuecomment-6748974960",
+          "author": {
+            "login": "qgallouedec"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/29478",
+        "state": "CLOSED",
+        "title": "[WIP] Adds AudioMAE"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/30479",
+        "state": "CLOSED",
+        "title": "[WIP] adds AudioMAE model"
+      }
+    ]
+  },
+  {
+    "number": 26501,
+    "title": "Add FAST model",
+    "createdAt": "2023-09-30T01:47:39Z",
+    "updatedAt": "2026-10-20T17:54:58Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "raghavanone"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26501#issuecomment-1741624513",
+          "author": {
+            "login": "raghavanone"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26501#issuecomment-1741686758",
+          "author": {
+            "login": "mahimairaja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26501#issuecomment-6297508582",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/26657",
+        "state": "CLOSED",
+        "title": "Add Fast model "
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/27425",
+        "state": "CLOSED",
+        "title": "Introduce Textnet backbone (needed for Fast model)"
+      }
+    ]
+  },
+  {
+    "number": 26360,
+    "title": "Add ProPainter to transformers",
+    "createdAt": "2023-09-23T19:04:37Z",
+    "updatedAt": "2026-10-20T17:54:51Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "shauray8"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 16,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1732476530",
+          "author": {
+            "login": "mahimairaja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1732477723",
+          "author": {
+            "login": "shauray8"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1733452400",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1733645647",
+          "author": {
+            "login": "rafaelpadilla"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1733930936",
+          "author": {
+            "login": "shauray8"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1734079711",
+          "author": {
+            "login": "mahimairaja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1734124690",
+          "author": {
+            "login": "shauray8"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1734649845",
+          "author": {
+            "login": "mahimairaja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1734991862",
+          "author": {
+            "login": "mahimairaja"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-1761798934",
+          "author": {
+            "login": "rafaelpadilla"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-2295959585",
+          "author": {
+            "login": "royvelich"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-2296782089",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-2317773921",
+          "author": {
+            "login": "RUFFY-369"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-2318154354",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-2318335678",
+          "author": {
+            "login": "royvelich"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26360#issuecomment-6297506212",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/26391",
+        "state": "CLOSED",
+        "title": "[WIP]Add ProPainter"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/26449",
+        "state": "CLOSED",
+        "title": "Added Image Processor for ProPainter"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/25789",
+        "state": "CLOSED",
+        "title": "Adding Llava to transformers"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/33217",
+        "state": "CLOSED",
+        "title": "Add propainter"
+      }
+    ]
+  },
+  {
+    "number": 26298,
+    "title": "Synk_Dive",
+    "createdAt": "2023-09-20T15:31:31Z",
+    "updatedAt": "2026-10-20T17:54:44Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "yasmws"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/26298#issuecomment-6297503947",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 26269,
+    "title": "AugViT TensorFlow implementation ",
+    "createdAt": "2023-09-19T17:44:26Z",
+    "updatedAt": "2023-09-23T16:00:52Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ushareng"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 0,
+      "nodes": []
+    },
+    "prs": []
+  },
+  {
+    "number": 25123,
+    "title": "Add Vocos model",
+    "createdAt": "2023-07-26T17:20:17Z",
+    "updatedAt": "2026-10-20T17:42:08Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ylacombe"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 7,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1666443300",
+          "author": {
+            "login": "adi-kmt"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1667929277",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1671838319",
+          "author": {
+            "login": "sanchit-gandhi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1672764543",
+          "author": {
+            "login": "adi-kmt"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1688238468",
+          "author": {
+            "login": "adi-kmt"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1705558345",
+          "author": {
+            "login": "sanchit-gandhi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/25123#issuecomment-6297262567",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 24659,
+    "title": "Add HyenaDNA model",
+    "createdAt": "2023-07-05T06:35:17Z",
+    "updatedAt": "2026-10-20T17:42:01Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tanaymeh"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/24659#issuecomment-1621408332",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/24659#issuecomment-1626767659",
+          "author": {
+            "login": "tanaymeh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/24659#issuecomment-1629488793",
+          "author": {
+            "login": "djaym7"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/24659#issuecomment-1630056564",
+          "author": {
+            "login": "tanaymeh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/24659#issuecomment-6297260326",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 23846,
+    "title": "Add LaVIN model",
+    "createdAt": "2023-05-29T19:01:46Z",
+    "updatedAt": "2026-10-20T17:54:15Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "tensorpro"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23846#issuecomment-1612490814",
+          "author": {
+            "login": "shauray8"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23846#issuecomment-6297494869",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/24499",
+        "state": "CLOSED",
+        "title": "[WIP] Add LaVIN model"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/24645",
+        "state": "CLOSED",
+        "title": "[WIP] Add LaVIN"
+      }
+    ]
+  },
+  {
+    "number": 23814,
+    "title": "Adding GPTNeoX (Tensorflow version)",
+    "createdAt": "2023-05-27T14:46:00Z",
+    "updatedAt": "2026-10-20T17:54:07Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "athleticcoder21"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1565458263",
+          "author": {
+            "login": "athleticcoder21"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1568425609",
+          "author": {
+            "login": "sgugger"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1568549339",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1568559980",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1569503562",
+          "author": {
+            "login": "athleticcoder21"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1616744526",
+          "author": {
+            "login": "athleticcoder21"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1629478076",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-1629495412",
+          "author": {
+            "login": "athleticcoder21"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/23814#issuecomment-6297492460",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 22756,
+    "title": "TypeError: export() got an unexpected keyword argument 'preprocessor'",
+    "createdAt": "2023-04-14T03:42:51Z",
+    "updatedAt": "2026-10-21T12:48:46Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "susht3"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/22756#issuecomment-1508301624",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/22756#issuecomment-6297490227",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 21682,
+    "title": "kros_test",
+    "createdAt": "2023-02-18T10:29:29Z",
+    "updatedAt": "2026-10-20T17:53:45Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "brigs1"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21682#issuecomment-6297485548",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 21668,
+    "title": "Add SeaFormer model",
+    "createdAt": "2023-02-16T19:29:32Z",
+    "updatedAt": "2026-10-20T17:53:38Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "inderpreetsingh01"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 12,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1433656755",
+          "author": {
+            "login": "strankid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1434503348",
+          "author": {
+            "login": "alaradirik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1434629507",
+          "author": {
+            "login": "lzrobots"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1435704711",
+          "author": {
+            "login": "strankid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1435707567",
+          "author": {
+            "login": "inderpreetsingh01"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1435710887",
+          "author": {
+            "login": "strankid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1435914971",
+          "author": {
+            "login": "alaradirik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1438218702",
+          "author": {
+            "login": "inderpreetsingh01"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1438593886",
+          "author": {
+            "login": "strankid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1438703363",
+          "author": {
+            "login": "inderpreetsingh01"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-1445486570",
+          "author": {
+            "login": "strankid"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/21668#issuecomment-6297483298",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/21774",
+        "state": "CLOSED",
+        "title": "[WIP] Add Seaformer"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/21819",
+        "state": "CLOSED",
+        "title": "Add Seaformer model"
+      }
+    ]
+  },
+  {
+    "number": 20822,
+    "title": "Train mobileBERT from scratch for other languages",
+    "createdAt": "2022-12-19T09:11:02Z",
+    "updatedAt": "2023-05-19T10:16:21Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "fabianbrandscheid"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20822#issuecomment-1554350858",
+          "author": null
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 20545,
+    "title": "add MeMViT model",
+    "createdAt": "2022-12-02T06:04:56Z",
+    "updatedAt": "2026-10-20T17:53:24Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "fcakyon"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 11,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1334885457",
+          "author": {
+            "login": "alaradirik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1337852385",
+          "author": {
+            "login": "fcakyon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1368185797",
+          "author": {
+            "login": "fcakyon"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1380267864",
+          "author": {
+            "login": "Sandstorm831"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1380708713",
+          "author": {
+            "login": "alaradirik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1433472647",
+          "author": {
+            "login": "inderpreetsingh01"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1433524357",
+          "author": {
+            "login": "02shanks"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1840534264",
+          "author": {
+            "login": "shivanimall"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-1849915191",
+          "author": {
+            "login": "02shanks"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-2895235951",
+          "author": {
+            "login": "camilla-deckard"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20545#issuecomment-6297478612",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/38695",
+        "state": "CLOSED",
+        "title": "[NEW MODEL] MViTV2"
+      }
+    ]
+  },
+  {
+    "number": 20392,
+    "title": "Add BART-LS",
+    "createdAt": "2022-11-22T17:52:13Z",
+    "updatedAt": "2026-10-20T17:53:16Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "KMFODA"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 6,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1337606814",
+          "author": {
+            "login": "thakursc1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1339252842",
+          "author": {
+            "login": "KMFODA"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1466965116",
+          "author": {
+            "login": "jmzeng"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1467580830",
+          "author": {
+            "login": "KMFODA"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1468077348",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20392#issuecomment-6297476290",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 20133,
+    "title": "Compact Transformer",
+    "createdAt": "2022-11-09T09:06:06Z",
+    "updatedAt": "2026-10-20T17:53:09Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "astariul"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20133#issuecomment-1336384018",
+          "author": {
+            "login": "navinelahi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20133#issuecomment-1497205556",
+          "author": {
+            "login": "atharvakavitkar"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/20133#issuecomment-6297473957",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/24507",
+        "state": "CLOSED",
+        "title": "Add Compact Convolutional Transformer model (CCT)"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/51648",
+        "state": "CLOSED",
+        "title": "Add Compact Convolutional Transformer (CCT) support"
+      }
+    ]
+  },
+  {
+    "number": 19511,
+    "title": "ERNIE and tensorflow2",
+    "createdAt": "2022-10-12T07:01:30Z",
+    "updatedAt": "2026-10-20T17:52:54Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "Smile-L-up"
+    },
+    "assignees": 0,
+    "labels": [
+      "TensorFlow",
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 3,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19511#issuecomment-1275701836",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19511#issuecomment-1276049739",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19511#issuecomment-6297469239",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 19081,
+    "title": "add Unified-IO",
+    "createdAt": "2022-09-17T02:39:28Z",
+    "updatedAt": "2026-10-20T17:41:25Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "thedarkzeno"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1263408741",
+          "author": {
+            "login": "marinone94"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1285741157",
+          "author": {
+            "login": "alceballosa"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1399564577",
+          "author": {
+            "login": "ChanBong"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1457964819",
+          "author": {
+            "login": "kumar-devesh"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1458026056",
+          "author": {
+            "login": "alceballosa"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1458693299",
+          "author": {
+            "login": "osanseviero"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1460079550",
+          "author": {
+            "login": "alaradirik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-2622753141",
+          "author": {
+            "login": "Merna-Atef"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/19081#issuecomment-6297249018",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 18395,
+    "title": "GFT: Generative Fundamental Training",
+    "createdAt": "2022-08-01T09:50:58Z",
+    "updatedAt": "2026-10-20T17:52:47Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "wangyi-fudan"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/18395#issuecomment-6297467014",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 18118,
+    "title": "Model parallelism for m2m100",
+    "createdAt": "2022-07-13T01:53:12Z",
+    "updatedAt": "2026-10-20T17:52:40Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "elricwan"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/18118#issuecomment-1195123642",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/18118#issuecomment-6297464690",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 18063,
+    "title": "Add TF implementation of LongT5 model",
+    "createdAt": "2022-07-07T19:02:04Z",
+    "updatedAt": "2022-08-27T10:10:23Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "stancld"
+    },
+    "assignees": 0,
+    "labels": [
+      "TensorFlow",
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 1,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/18063#issuecomment-1229164182",
+          "author": {
+            "login": "stancld"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/18812",
+        "state": "CLOSED",
+        "title": "Add TF implementation of LongT5"
+      }
+    ]
+  },
+  {
+    "number": 17703,
+    "title": "Add Flax implementation for BLOOM",
+    "createdAt": "2022-06-14T15:51:59Z",
+    "updatedAt": "2026-10-20T17:52:24Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "haileyschoelkopf"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 8,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156281432",
+          "author": {
+            "login": "younesbelkada"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156424927",
+          "author": {
+            "login": "haileyschoelkopf"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156674455",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156682903",
+          "author": {
+            "login": "patil-suraj"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156695730",
+          "author": {
+            "login": "sanchit-gandhi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1156757693",
+          "author": {
+            "login": "haileyschoelkopf"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-1159040506",
+          "author": {
+            "login": "haileyschoelkopf"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17703#issuecomment-6297459672",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/17761",
+        "state": "CLOSED",
+        "title": "[WIP] Flax BLOOM implementation + demo"
+      }
+    ]
+  },
+  {
+    "number": 17339,
+    "title": "Google's Trillson Audio Classification",
+    "createdAt": "2022-05-18T20:12:24Z",
+    "updatedAt": "2026-10-20T17:41:18Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "patrickvonplaten"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model",
+      "Good Second Issue"
+    ],
+    "comments": {
+      "totalCount": 19,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1130490464",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1130734742",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1130959463",
+          "author": {
+            "login": "vumichien"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1131256653",
+          "author": {
+            "login": "nandwalritik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132172283",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132176822",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132209271",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132212593",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132292190",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132296962",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132308225",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132382355",
+          "author": {
+            "login": "nandwalritik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132502272",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1132544069",
+          "author": {
+            "login": "vumichien"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1133002670",
+          "author": {
+            "login": "artemisep"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1133619884",
+          "author": {
+            "login": "abhimishra91"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1135044639",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-1155055928",
+          "author": {
+            "login": "andy1122"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17339#issuecomment-6297246811",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/17387",
+        "state": "CLOSED",
+        "title": "Add Google's Trillson Audio Classification Model"
+      }
+    ]
+  },
+  {
+    "number": 17224,
+    "title": "ALBEF: Align Before Fuse",
+    "createdAt": "2022-05-13T01:51:08Z",
+    "updatedAt": "2026-10-20T17:52:03Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "ggoggam"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 8,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1211368189",
+          "author": {
+            "login": "DanielFLevine-zz"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1216219807",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1216767632",
+          "author": {
+            "login": "DanielFLevine-zz"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1776446710",
+          "author": {
+            "login": "ethansmith2000"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1807515149",
+          "author": {
+            "login": "Yassin-fan"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1811165789",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-2178900045",
+          "author": {
+            "login": "chengjiali"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/17224#issuecomment-6297452831",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 15763,
+    "title": "Add TUNet",
+    "createdAt": "2022-02-22T06:51:17Z",
+    "updatedAt": "2026-10-20T17:51:33Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "OllieBroadhurst"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15763#issuecomment-1047781661",
+          "author": {
+            "login": "patil-suraj"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15763#issuecomment-1706379603",
+          "author": {
+            "login": "02shanks"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15763#issuecomment-1710544469",
+          "author": {
+            "login": "asartran"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15763#issuecomment-1727031390",
+          "author": {
+            "login": "02shanks"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15763#issuecomment-6297442924",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 15535,
+    "title": "vits support? ",
+    "createdAt": "2022-02-06T07:57:52Z",
+    "updatedAt": "2026-10-20T17:51:18Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "lucasjinreal"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15535#issuecomment-1385027329",
+          "author": {
+            "login": "02shanks"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15535#issuecomment-6297437989",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 15451,
+    "title": "Adding RelationExtraction head to layoutLMv2 and layoutXLM models",
+    "createdAt": "2022-02-01T04:52:44Z",
+    "updatedAt": "2024-08-15T06:02:07Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "R0bk"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 31,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1026685873",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1026834340",
+          "author": {
+            "login": "R0bk"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1026842006",
+          "author": {
+            "login": "R0bk"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1026918361",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1027424761",
+          "author": {
+            "login": "R0bk"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1027455144",
+          "author": {
+            "login": "R0bk"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1029927348",
+          "author": {
+            "login": "Isha09Garg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1029943951",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1030039755",
+          "author": {
+            "login": "sgugger"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1036411881",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1036422032",
+          "author": {
+            "login": "sgugger"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1036511933",
+          "author": {
+            "login": "sgugger"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1051276401",
+          "author": {
+            "login": "yagmur-q"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1061645138",
+          "author": {
+            "login": "lawsonxwl"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1085655125",
+          "author": {
+            "login": "sujit420"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1085673556",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1087386480",
+          "author": {
+            "login": "Isha09Garg"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1093866346",
+          "author": {
+            "login": "anamtaamin"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1099541238",
+          "author": {
+            "login": "quasimik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1104141031",
+          "author": {
+            "login": "mattdeeperinsights"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1173023987",
+          "author": {
+            "login": "data2450"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1184168028",
+          "author": {
+            "login": "alejandrojcastaneira"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1190066161",
+          "author": {
+            "login": "alejandrojcastaneira"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1206233733",
+          "author": {
+            "login": "NurielWainstein"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1216194932",
+          "author": {
+            "login": "hjerbii"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1265220664",
+          "author": {
+            "login": "Sharanya-krishnamurthi"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1275092688",
+          "author": {
+            "login": "jyotiyadav94"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1361513332",
+          "author": {
+            "login": "Rajmehta123"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1466109571",
+          "author": {
+            "login": "munish0838"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-1550751885",
+          "author": {
+            "login": "yang0369"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15451#issuecomment-2290724464",
+          "author": {
+            "login": "Muhammad-Hamza-Jadoon"
+          }
+        }
+      ]
+    },
+    "prs": [
+      {
+        "url": "https://github.com/huggingface/transformers/pull/15629",
+        "state": "MERGED",
+        "title": "Fix _configuration_file argument getting passed to model"
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/pull/19120",
+        "state": "CLOSED",
+        "title": "Add LayoutLMv2ForRelationExtraction"
+      }
+    ]
+  },
+  {
+    "number": 15387,
+    "title": "Evidentiality-guided Generator - Retrieval model",
+    "createdAt": "2022-01-28T11:46:12Z",
+    "updatedAt": "2026-10-20T17:51:11Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "patrickvonplaten"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 11,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024139066",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024858223",
+          "author": {
+            "login": "qqaatw"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024897984",
+          "author": {
+            "login": "bhavitvyamalik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024898013",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024898084",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024899037",
+          "author": {
+            "login": "bhavitvyamalik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024905437",
+          "author": {
+            "login": "qqaatw"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1027103011",
+          "author": {
+            "login": "bhavitvyamalik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1028454103",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1028454257",
+          "author": {
+            "login": "patrickvonplaten"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/15387#issuecomment-6297435600",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 14814,
+    "title": "Support on Mixture of expert models",
+    "createdAt": "2021-12-17T14:05:20Z",
+    "updatedAt": "2026-10-20T17:50:56Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "fym0503"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 9,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-996922782",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-998525271",
+          "author": {
+            "login": "fym0503"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-999350230",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-1013891721",
+          "author": {
+            "login": "github-actions"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-1104281951",
+          "author": {
+            "login": "cerisara"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-1104807041",
+          "author": {
+            "login": "NielsRogge"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-1105042263",
+          "author": {
+            "login": "patil-suraj"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-1105092381",
+          "author": {
+            "login": "cerisara"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/14814#issuecomment-6297430860",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 12768,
+    "title": "Alphafold 2.0",
+    "createdAt": "2021-07-17T07:55:01Z",
+    "updatedAt": "2026-10-20T17:50:35Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "elk-cloner"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 5,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12768#issuecomment-882284351",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12768#issuecomment-882925091",
+          "author": {
+            "login": "Rocketknight1"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12768#issuecomment-961941216",
+          "author": {
+            "login": "guolinke"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12768#issuecomment-962419040",
+          "author": {
+            "login": "Narsil"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12768#issuecomment-6297424087",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 12241,
+    "title": "Modify BERT encoder layers?",
+    "createdAt": "2021-06-18T02:40:01Z",
+    "updatedAt": "2026-10-20T17:50:27Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "calusbr"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12241#issuecomment-876285937",
+          "author": {
+            "login": "LysandreJik"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/12241#issuecomment-6297421676",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 10935,
+    "title": "Add DALL-E: Zero-Shot Text-to-Image Generation",
+    "createdAt": "2021-03-28T04:13:41Z",
+    "updatedAt": "2026-10-20T17:50:13Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "slavakurilyak"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 6,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-827676289",
+          "author": {
+            "login": "github-actions"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-854102164",
+          "author": null
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-1177612174",
+          "author": {
+            "login": "farzanehnakhaee70"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-1179154570",
+          "author": {
+            "login": "julien-c"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-1750961928",
+          "author": {
+            "login": "Tanman2001"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10935#issuecomment-6297417141",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  },
+  {
+    "number": 10365,
+    "title": "Knowledge Retrieval missing from BlenderBot Implementation",
+    "createdAt": "2021-02-24T05:44:08Z",
+    "updatedAt": "2021-02-24T09:29:44Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": null,
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 0,
+      "nodes": []
+    },
+    "prs": []
+  },
+  {
+    "number": 10234,
+    "title": "Request to add Switch Transformer",
+    "createdAt": "2021-02-17T14:57:41Z",
+    "updatedAt": "2026-10-20T17:50:06Z",
+    "state": "OPEN",
+    "locked": false,
+    "author": {
+      "login": "coderpotter"
+    },
+    "assignees": 0,
+    "labels": [
+      "New model"
+    ],
+    "comments": {
+      "totalCount": 2,
+      "nodes": [
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10234#issuecomment-781544521",
+          "author": {
+            "login": "thominj"
+          }
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/issues/10234#issuecomment-6297414964",
+          "author": {
+            "login": "ArthurZucker"
+          }
+        }
+      ]
+    },
+    "prs": []
+  }
+]

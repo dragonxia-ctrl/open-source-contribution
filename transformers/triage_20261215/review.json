@@ -1,0 +1,266 @@
+[
+  {
+    "number": 51306,
+    "status": "排除",
+    "reason": "OpenVINO 跟踪帖的第 1 项已被认领",
+    "ref": "https://github.com/huggingface/transformers/issues/51306#issuecomment-7192951540"
+  },
+  {
+    "number": 51305,
+    "status": "排除",
+    "reason": "ONNX 跟踪帖的第 1 项已被认领",
+    "ref": "https://github.com/huggingface/transformers/issues/51305#issuecomment-7193344699"
+  },
+  {
+    "number": 51304,
+    "status": "排除",
+    "reason": "PyTorch 跟踪帖的第 1 项已被认领",
+    "ref": "https://github.com/huggingface/transformers/issues/51304#issuecomment-7193384483"
+  },
+  {
+    "number": 51303,
+    "status": "排除",
+    "reason": "ExecuTorch 跟踪帖的第 1 项已被认领",
+    "ref": "https://github.com/huggingface/transformers/issues/51303#issuecomment-7193543788"
+  },
+  {
+    "number": 43595,
+    "status": "排除",
+    "reason": "Trainer 汇总帖，正文已有系列 PR",
+    "ref": "https://github.com/huggingface/transformers/issues/43595"
+  },
+  {
+    "number": 40170,
+    "status": "排除",
+    "reason": "贡献者已提交 #40180",
+    "ref": "https://github.com/huggingface/transformers/issues/40170#issuecomment-3189763310"
+  },
+  {
+    "number": 36205,
+    "status": "排除",
+    "reason": "已有贡献者主动接手，另有关联 PR #36711",
+    "ref": "https://github.com/huggingface/transformers/issues/36205#issuecomment-2661238320"
+  },
+  {
+    "number": 51949,
+    "status": "排除",
+    "reason": "已有认领，维护者建议使用远程代码",
+    "ref": "https://github.com/huggingface/transformers/issues/51949#issuecomment-7622840505"
+  },
+  {
+    "number": 51667,
+    "status": "排除",
+    "reason": "作者已准备好可提交的移植分支",
+    "ref": "https://github.com/huggingface/transformers/issues/51667"
+  },
+  {
+    "number": 50692,
+    "status": "排除",
+    "reason": "作者团队已提出自行实现，维护者暂不建议集成",
+    "ref": "https://github.com/huggingface/transformers/issues/50692#issuecomment-6915866617"
+  },
+  {
+    "number": 42791,
+    "status": "排除",
+    "reason": "已有 PR #42906",
+    "ref": "https://github.com/huggingface/transformers/issues/42791#issuecomment-3674113298"
+  },
+  {
+    "number": 42344,
+    "status": "候选",
+    "reason": "维护者建议先在 Hub 发布 SAM 3D Body 移植，暂不直接开上游 PR",
+    "ref": "https://github.com/huggingface/transformers/issues/42344#issuecomment-6994420127"
+  },
+  {
+    "number": 36874,
+    "status": "排除",
+    "reason": "已有人表示参与实现",
+    "ref": "https://github.com/huggingface/transformers/issues/36874#issuecomment-2743828542"
+  },
+  {
+    "number": 36817,
+    "status": "排除",
+    "reason": "已由 #39455 支持",
+    "ref": "https://github.com/huggingface/transformers/issues/36817#issuecomment-6297546743"
+  },
+  {
+    "number": 36629,
+    "status": "排除",
+    "reason": "贡献者说将提交 Magma PR，另查到 #37267",
+    "ref": "https://github.com/huggingface/transformers/issues/36629#issuecomment-2744181575"
+  },
+  {
+    "number": 35929,
+    "status": "排除",
+    "reason": "已有草稿 PR，另查到 #41041",
+    "ref": "https://github.com/huggingface/transformers/issues/35929#issuecomment-3316693855"
+  },
+  {
+    "number": 33669,
+    "status": "排除",
+    "reason": "作者计划有需求时创建 PR，未确认可由他人接手",
+    "ref": "https://github.com/huggingface/transformers/issues/33669"
+  },
+  {
+    "number": 30369,
+    "status": "排除",
+    "reason": "作者已主动提出贡献实现",
+    "ref": "https://github.com/huggingface/transformers/issues/30369"
+  },
+  {
+    "number": 29704,
+    "status": "候选",
+    "reason": "已有独立 Hub 实现，未见认领上游移植。完整验证涉及约 314B 参数",
+    "ref": "https://github.com/huggingface/transformers/issues/29704#issuecomment-6297296375"
+  },
+  {
+    "number": 29466,
+    "status": "候选",
+    "reason": "维护者给出公开权重和移植指南，首选 360M 检查点",
+    "ref": "https://github.com/huggingface/transformers/issues/29466#issuecomment-6297289543"
+  },
+  {
+    "number": 26298,
+    "status": "暂缓",
+    "reason": "无可核实的公开权重、论文或实现",
+    "ref": "https://github.com/huggingface/transformers/issues/26298#issuecomment-6297503947"
+  },
+  {
+    "number": 26269,
+    "status": "排除",
+    "reason": "作者已明确提出贡献 TensorFlow 实现",
+    "ref": "https://github.com/huggingface/transformers/issues/26269"
+  },
+  {
+    "number": 25123,
+    "status": "排除",
+    "reason": "已有人申请实现，另查到 #39403",
+    "ref": "https://github.com/huggingface/transformers/issues/25123#issuecomment-1666443300"
+  },
+  {
+    "number": 24659,
+    "status": "排除",
+    "reason": "已有人声明在做集成",
+    "ref": "https://github.com/huggingface/transformers/issues/24659#issuecomment-1629488793"
+  },
+  {
+    "number": 23814,
+    "status": "排除",
+    "reason": "作者提出自行实现 TensorFlow 版本",
+    "ref": "https://github.com/huggingface/transformers/issues/23814"
+  },
+  {
+    "number": 22756,
+    "status": "排除",
+    "reason": "维护者指出旧导出接口已移除",
+    "ref": "https://github.com/huggingface/transformers/issues/22756#issuecomment-6297490227"
+  },
+  {
+    "number": 21682,
+    "status": "暂缓",
+    "reason": "缺少实现和公开权重",
+    "ref": "https://github.com/huggingface/transformers/issues/21682#issuecomment-6297485548"
+  },
+  {
+    "number": 20822,
+    "status": "排除",
+    "reason": "已有认领",
+    "ref": "https://github.com/huggingface/transformers/issues/20822#issuecomment-1554350858"
+  },
+  {
+    "number": 20545,
+    "status": "排除",
+    "reason": "已有贡献者明确申请接手 MeMViT",
+    "ref": "https://github.com/huggingface/transformers/issues/20545#issuecomment-2895235951"
+  },
+  {
+    "number": 20392,
+    "status": "排除",
+    "reason": "已有贡献意向，尚缺 Hub 上的模型权重",
+    "ref": "https://github.com/huggingface/transformers/issues/20392#issuecomment-1337606814"
+  },
+  {
+    "number": 19511,
+    "status": "排除",
+    "reason": "维护者说明已移除 TensorFlow 支持",
+    "ref": "https://github.com/huggingface/transformers/issues/19511#issuecomment-6297469239"
+  },
+  {
+    "number": 19081,
+    "status": "排除",
+    "reason": "已明确在做",
+    "ref": "https://github.com/huggingface/transformers/issues/19081#issuecomment-1458026056"
+  },
+  {
+    "number": 18395,
+    "status": "暂缓",
+    "reason": "没有可核实的 Hub 公开权重，正文仅做介绍",
+    "ref": "https://github.com/huggingface/transformers/issues/18395#issuecomment-6297467014"
+  },
+  {
+    "number": 18118,
+    "status": "排除",
+    "reason": "维护者提供现有实现和并行方案",
+    "ref": "https://github.com/huggingface/transformers/issues/18118#issuecomment-6297464690"
+  },
+  {
+    "number": 17224,
+    "status": "排除",
+    "reason": "已有人主动接手",
+    "ref": "https://github.com/huggingface/transformers/issues/17224#issuecomment-1211368189"
+  },
+  {
+    "number": 15763,
+    "status": "排除",
+    "reason": "已有贡献者准备实现",
+    "ref": "https://github.com/huggingface/transformers/issues/15763#issuecomment-1727031390"
+  },
+  {
+    "number": 15535,
+    "status": "排除",
+    "reason": "已有实现 #24085",
+    "ref": "https://github.com/huggingface/transformers/issues/15535#issuecomment-6297437989"
+  },
+  {
+    "number": 15387,
+    "status": "排除",
+    "reason": "已声明会开 PR",
+    "ref": "https://github.com/huggingface/transformers/issues/15387#issuecomment-1024899037"
+  },
+  {
+    "number": 14814,
+    "status": "排除",
+    "reason": "已有多种 MoE 实现",
+    "ref": "https://github.com/huggingface/transformers/issues/14814#issuecomment-6297430860"
+  },
+  {
+    "number": 12768,
+    "status": "排除",
+    "reason": "曾有内部团队跟进，验证资源不足",
+    "ref": "https://github.com/huggingface/transformers/issues/12768#issuecomment-882925091"
+  },
+  {
+    "number": 12241,
+    "status": "排除",
+    "reason": "使用问题，维护者建议自定义封装",
+    "ref": "https://github.com/huggingface/transformers/issues/12241#issuecomment-6297421676"
+  },
+  {
+    "number": 10935,
+    "status": "排除",
+    "reason": "已有人在跟进，原版完整权重未发布",
+    "ref": "https://github.com/huggingface/transformers/issues/10935#issuecomment-1179154570"
+  },
+  {
+    "number": 10365,
+    "status": "排除",
+    "reason": "发帖人在正文表达了贡献意向，保守排除",
+    "ref": "https://github.com/huggingface/transformers/issues/10365"
+  },
+  {
+    "number": 10234,
+    "status": "排除",
+    "reason": "已有实现 #19323",
+    "ref": "https://github.com/huggingface/transformers/issues/10234#issuecomment-6297414964"
+  }
+]

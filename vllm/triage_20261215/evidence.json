@@ -1,0 +1,173 @@
+[
+  {
+    "number": 40544,
+    "scope": "融合 MoE 算子",
+    "reason": "明确表示想接手",
+    "comments": 8,
+    "evidence": "https://github.com/vllm-project/vllm/issues/40544#issuecomment-4300402357",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 40004,
+    "scope": "优先级抢占调度",
+    "reason": "主动认领，另有评论引用 PR #40087",
+    "comments": 27,
+    "evidence": "https://github.com/vllm-project/vllm/issues/40004#issuecomment-4324988443",
+    "extra": "https://github.com/vllm-project/vllm/issues/40004#issuecomment-4410985734",
+    "category": "标签排除"
+  },
+  {
+    "number": 39428,
+    "scope": "编译融合端到端测试",
+    "reason": "已有人主动接手",
+    "comments": 13,
+    "evidence": "https://github.com/vllm-project/vllm/issues/39428#issuecomment-4219535904",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 39030,
+    "scope": "部分 rank 加载慢",
+    "reason": "已表示要定位根因",
+    "comments": 7,
+    "evidence": "https://github.com/vllm-project/vllm/issues/39030#issuecomment-5492312700",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 38246,
+    "scope": "FlashInfer 编译日志",
+    "reason": "明确说正在做",
+    "comments": 12,
+    "evidence": "https://github.com/vllm-project/vllm/issues/38246#issuecomment-4136192799",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 38175,
+    "scope": "ViT 完整 CUDA Graph",
+    "reason": "GLM-V 子任务有人认领，跟踪帖有多条 PR",
+    "comments": 61,
+    "evidence": "https://github.com/vllm-project/vllm/issues/38175#issuecomment-4275329732",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 33702,
+    "scope": "NIXL 分离式服务路线图",
+    "reason": "评论已贴 PR #54483",
+    "comments": 9,
+    "evidence": "https://github.com/vllm-project/vllm/issues/33702#issuecomment-5472936320",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 28498,
+    "scope": "RL 端口冲突",
+    "reason": "已明确表示会做",
+    "comments": 25,
+    "evidence": "https://github.com/vllm-project/vllm/issues/28498#issuecomment-3524884229",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 25750,
+    "scope": "Whisper 功能跟踪",
+    "reason": "已有人开发离线音频分块",
+    "comments": 32,
+    "evidence": "https://github.com/vllm-project/vllm/issues/25750#issuecomment-3958153035",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 23957,
+    "scope": "Phi4Flash 支持",
+    "reason": "已请求分配",
+    "comments": 12,
+    "evidence": "https://github.com/vllm-project/vllm/issues/23957#issuecomment-5773114040",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 16353,
+    "scope": "多模态 CI 基准",
+    "reason": "明确表达接手意愿",
+    "comments": 15,
+    "evidence": "https://github.com/vllm-project/vllm/issues/16353#issuecomment-4194802968",
+    "extra": "",
+    "category": "标签排除"
+  },
+  {
+    "number": 72282,
+    "scope": "FlexAttention 测量",
+    "reason": "项目成员同意的是已认领者，后者已贴出结果",
+    "comments": 4,
+    "evidence": "https://github.com/vllm-project/vllm/issues/72282#issuecomment-7485099464",
+    "extra": "https://github.com/vllm-project/vllm/issues/72282#issuecomment-7485248219",
+    "category": "已认领"
+  },
+  {
+    "number": 72398,
+    "scope": "Muse Spark Open 批次一致性",
+    "reason": "已有三个修复分支，邀请面向分支作者",
+    "comments": 2,
+    "evidence": "https://github.com/vllm-project/vllm/issues/72398#issuecomment-7502573473",
+    "extra": "https://github.com/vllm-project/vllm/issues/72398#issuecomment-7553521976",
+    "category": "已认领"
+  },
+  {
+    "number": 73929,
+    "scope": "MLA DCP 工作区设备错误",
+    "reason": "已有贡献者写出修复，报告者随后同意其提 PR",
+    "comments": 2,
+    "evidence": "https://github.com/vllm-project/vllm/issues/73929#issuecomment-7667955529",
+    "extra": "https://github.com/vllm-project/vllm/issues/73929#issuecomment-7668070330",
+    "category": "已认领"
+  },
+  {
+    "number": 73149,
+    "scope": "采样并列值处理",
+    "reason": "两位贡献者都已表达认领意愿",
+    "comments": 2,
+    "evidence": "https://github.com/vllm-project/vllm/issues/73149#issuecomment-7570436311",
+    "extra": "",
+    "category": "已认领"
+  },
+  {
+    "number": 52053,
+    "scope": "DSpark 置信度校准",
+    "reason": "已有贡献者明确想接手",
+    "comments": 2,
+    "evidence": "https://github.com/vllm-project/vllm/issues/52053#issuecomment-5730326596",
+    "extra": "",
+    "category": "已认领"
+  },
+  {
+    "number": 74304,
+    "scope": "前缀缓存跳过缺块",
+    "reason": "复查时新增认领留言",
+    "comments": 1,
+    "evidence": "https://github.com/vllm-project/vllm/issues/74304#issuecomment-7719908399",
+    "extra": "",
+    "category": "已认领"
+  },
+  {
+    "number": 42487,
+    "scope": "按模式中断推理",
+    "reason": "仅指向现有 token 预算文档，未明确同意扩展",
+    "comments": 2,
+    "evidence": "https://github.com/vllm-project/vllm/issues/42487#issuecomment-4619632185",
+    "extra": "",
+    "category": "待确认"
+  },
+  {
+    "number": 46633,
+    "scope": "B300 启动崩溃",
+    "reason": "项目成员给了临时方案，另一人无法复现，未明确邀请修复",
+    "comments": 3,
+    "evidence": "https://github.com/vllm-project/vllm/issues/46633#issuecomment-4792379950",
+    "extra": "https://github.com/vllm-project/vllm/issues/46633#issuecomment-5436895854",
+    "category": "待确认"
+  }
+]
