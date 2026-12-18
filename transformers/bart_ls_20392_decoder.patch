@@ -1,0 +1,218 @@
+From fe74622dd8ca787c933625603ea1572c45041dc2 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 10:29:21 +0800
+Subject: [PATCH] Validate BART-LS decoder length and run integration tests on
+ the selected device
+
+Check the decoder position limit before encoding long inputs, including positions already in the cache. Cover overflow and the exact limit, document encoder-only feature extraction, and move the checkpoint tests to torch_device.
+---
+ docs/source/en/model_doc/bart_ls.md           |  4 +-
+ .../models/bart_ls/modeling_bart_ls.py        | 23 +++++++++-
+ .../models/bart_ls/modular_bart_ls.py         | 46 +++++++++++++++++--
+ tests/models/bart_ls/test_modeling_bart_ls.py | 36 +++++++++++++--
+ 4 files changed, 97 insertions(+), 12 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index 9e2a0cc..4600724 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -21,7 +21,7 @@ rendered properly in your Markdown viewer.
+ 
+ ## Load the pretrained model
+ 
+-The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use the encoder to extract representations from a document. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
++The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use `model.get_encoder()` for feature extraction, including when passing a model to `pipeline("feature-extraction", ...)`. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+@@ -71,7 +71,7 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+ ## Usage notes
+ 
+ - The encoder accepts up to 16,384 tokens. Use right padding and pass the attention mask. The model handles incomplete blocks internally.
+-- The decoder accepts up to 1,024 tokens. For long inputs, pass `decoder_input_ids` or `labels` when calling the model directly. Without either, the model shifts the source tokens to construct the decoder input.
++- The decoder accepts up to 1,024 tokens, including cached tokens. For long inputs, pass `decoder_input_ids` or `labels` when calling the model directly. Without either, the model shifts the source tokens to construct the decoder input.
+ - With eager attention and `output_attentions=True`, encoder attention weights describe local blocks. The batch and block dimensions are folded together. Pooling attention weights are not returned.
+ 
+ ## BartLSConfig
+diff --git a/src/transformers/models/bart_ls/modeling_bart_ls.py b/src/transformers/models/bart_ls/modeling_bart_ls.py
+index 3fa040b..a4e38a3 100644
+--- a/src/transformers/models/bart_ls/modeling_bart_ls.py
++++ b/src/transformers/models/bart_ls/modeling_bart_ls.py
+@@ -41,7 +41,14 @@ from ...modeling_outputs import (
+ )
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS, PreTrainedModel
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring, can_return_tuple, is_torchdynamo_compiling, logging
++from ...utils import (
++    TransformersKwargs,
++    auto_docstring,
++    can_return_tuple,
++    is_torchdynamo_compiling,
++    logging,
++    torch_compilable_check,
++)
+ from ...utils.deprecation import deprecate_kwarg
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import OutputRecorder, capture_outputs
+@@ -708,6 +715,20 @@ class BartLSModel(BartLSPreTrainedModel):
+             Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
+             If omitted, the input sequence is shifted to the right.
+         """
++        decoder_inputs = decoder_inputs_embeds if decoder_inputs_embeds is not None else decoder_input_ids
++        if decoder_inputs is None:
++            decoder_inputs = input_ids
++        if decoder_inputs is not None:
++            cache_length = cache.get_seq_length() if cache is not None else 0
++            decoder_length = cache_length + decoder_inputs.shape[1]
++            limit = self.config.max_decoder_position_embeddings
++            torch_compilable_check(
++                decoder_length <= limit,
++                lambda: (
++                    f"BART-LS supports at most {limit} decoder tokens including cached tokens, but got {decoder_length}. "
++                    "For long documents, pass shorter `decoder_input_ids` or use `model.get_encoder()` for feature extraction."
++                ),
++            )
+         # different to other models, BartLS automatically creates decoder_input_ids from
+         # input_ids if no decoder_input_ids are provided
+         if decoder_input_ids is None and decoder_inputs_embeds is None:
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index d6a288d..5c6589d 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -18,10 +18,11 @@ from huggingface_hub.dataclasses import strict
+ from torch import nn
+ from torch.nn import functional as F
+ 
+-from ...modeling_outputs import BaseModelOutput
++from ...cache_utils import Cache
++from ...modeling_outputs import BaseModelOutput, Seq2SeqModelOutput
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring, logging
++from ...utils import TransformersKwargs, auto_docstring, logging, torch_compilable_check
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import capture_outputs
+ from ..bart.configuration_bart import BartConfig
+@@ -216,13 +217,50 @@ class BartLSDecoder(BartDecoder):
+ 
+ @auto_docstring
+ class BartLSModel(BartModel):
+-    def forward(self, **super_kwargs):
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        decoder_input_ids: torch.LongTensor | None = None,
++        decoder_attention_mask: torch.LongTensor | None = None,
++        encoder_outputs: list[torch.Tensor] | None = None,
++        cache: Cache | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        decoder_inputs_embeds: torch.Tensor | None = None,
++        use_cache: bool | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> tuple | Seq2SeqModelOutput:
+         r"""
+         decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
+             Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
+             If omitted, the input sequence is shifted to the right.
+         """
+-        return super().forward(**super_kwargs)
++        decoder_inputs = decoder_inputs_embeds if decoder_inputs_embeds is not None else decoder_input_ids
++        if decoder_inputs is None:
++            decoder_inputs = input_ids
++        if decoder_inputs is not None:
++            cache_length = cache.get_seq_length() if cache is not None else 0
++            decoder_length = cache_length + decoder_inputs.shape[1]
++            limit = self.config.max_decoder_position_embeddings
++            torch_compilable_check(
++                decoder_length <= limit,
++                lambda: (
++                    f"BART-LS supports at most {limit} decoder tokens including cached tokens, but got {decoder_length}. "
++                    "For long documents, pass shorter `decoder_input_ids` or use `model.get_encoder()` for feature extraction."
++                ),
++            )
++        return super().forward(
++            input_ids=input_ids,
++            attention_mask=attention_mask,
++            decoder_input_ids=decoder_input_ids,
++            decoder_attention_mask=decoder_attention_mask,
++            encoder_outputs=encoder_outputs,
++            cache=cache,
++            inputs_embeds=inputs_embeds,
++            decoder_inputs_embeds=decoder_inputs_embeds,
++            use_cache=use_cache,
++            **kwargs,
++        )
+ 
+ 
+ @auto_docstring
+diff --git a/tests/models/bart_ls/test_modeling_bart_ls.py b/tests/models/bart_ls/test_modeling_bart_ls.py
+index 6ce5048..eb27c5c 100644
+--- a/tests/models/bart_ls/test_modeling_bart_ls.py
++++ b/tests/models/bart_ls/test_modeling_bart_ls.py
+@@ -125,6 +125,28 @@ class BartLSModelTest(ModelTesterMixin, GenerationTesterMixin, PipelineTesterMix
+         torch.testing.assert_close(reference.encoder_last_hidden_state, output.encoder_last_hidden_state[:, :21])
+         torch.testing.assert_close(reference.logits, output.logits)
+ 
++    def test_decoder_length_limit(self):
++        config = self.model_tester.get_config()
++        model = BartLSForConditionalGeneration(config).to(torch_device).eval()
++        limit = config.max_decoder_position_embeddings
++        ids = torch.arange(3, 3 + limit + 1, device=torch_device).unsqueeze(0)
++
++        error = rf"at most {limit} decoder tokens.*got {limit + 1}.*decoder_input_ids"
++
++        # Without a target, BART shifts the entire source into the shorter decoder.
++        with self.assertRaisesRegex(ValueError, error):
++            model(ids)
++        with self.assertRaisesRegex(ValueError, error):
++            model(ids[:, :2], decoder_input_ids=ids)
++
++        with torch.no_grad():
++            with self.assertRaisesRegex(ValueError, error):
++                model(ids[:, :2], decoder_inputs_embeds=model.get_input_embeddings()(ids))
++            outputs = model(ids, decoder_input_ids=ids[:, :limit], use_cache=True)
++            self.assertEqual(outputs.logits.shape[1], limit)
++            with self.assertRaisesRegex(ValueError, error):
++                model(ids, decoder_input_ids=ids[:, :1], cache=outputs.cache)
++
+     def test_cached_generation_roundtrip(self):
+         config = self.model_tester.get_config()
+         model = BartLSForConditionalGeneration(config).eval()
+@@ -163,7 +185,11 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+             )
+         convert_checkpoint(root / checkpoint, root / "dict.txt", root / "converted")
+         tokenizer = AutoTokenizer.from_pretrained(root / "converted")
+-        model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
++        model = (
++            AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager")
++            .to(torch_device)
++            .eval()
++        )
+         return tokenizer, model
+ 
+     def test_original_checkpoint(self):
+@@ -172,11 +198,11 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+         )
+         self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
+         # Span two encoder blocks and leave the last one partially filled.
+-        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
++        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt").to(torch_device)
+         self.assertEqual(inputs.input_ids.shape[-1], 1093)
+-        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
++        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]], device=torch_device)).logits
+         # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
+-        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
++        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291], device=torch_device)
+         torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
+         self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
+ 
+@@ -191,7 +217,7 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+             for region in range(1, 37)
+         )
+         report += " We recommend that the department require regional officials to document and verify all guardrail repairs."
+-        inputs = tokenizer(report, return_tensors="pt")
++        inputs = tokenizer(report, return_tensors="pt").to(torch_device)
+         self.assertEqual(inputs.input_ids.shape[-1], 1182)
+ 
+         # Check the greedy prefix against the original weights without forcing EOS at the cutoff.

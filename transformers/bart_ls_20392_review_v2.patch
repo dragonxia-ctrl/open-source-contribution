@@ -1,0 +1,2202 @@
+From 9c3c03af08b98769b22376ba6e22fd92cc98db06 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 09:16:27 +0800
+Subject: [PATCH 1/4] Add BART-LS for long-document conditional generation
+
+Use block-local encoder attention and pooled context in the top layers. Convert the original fairseq checkpoint and dictionary, and test long inputs, generation and token mapping.
+---
+ docs/source/en/_toctree.yml                   |   2 +
+ docs/source/en/model_doc/bart_ls.md           |  61 ++
+ src/transformers/models/__init__.py           |   1 +
+ src/transformers/models/auto/auto_mappings.py |   1 +
+ src/transformers/models/auto/modeling_auto.py |   3 +
+ .../models/auto/tokenization_auto.py          |   1 +
+ src/transformers/models/bart_ls/__init__.py   |  33 +
+ .../models/bart_ls/configuration_bart_ls.py   |  87 ++
+ ..._bart_ls_original_checkpoint_to_pytorch.py |  75 ++
+ .../models/bart_ls/modeling_bart_ls.py        | 864 ++++++++++++++++++
+ .../models/bart_ls/modular_bart_ls.py         | 237 +++++
+ tests/models/bart_ls/__init__.py              |   0
+ tests/models/bart_ls/test_modeling_bart_ls.py | 176 ++++
+ 13 files changed, 1541 insertions(+)
+ create mode 100644 docs/source/en/model_doc/bart_ls.md
+ create mode 100644 src/transformers/models/bart_ls/__init__.py
+ create mode 100644 src/transformers/models/bart_ls/configuration_bart_ls.py
+ create mode 100644 src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+ create mode 100644 src/transformers/models/bart_ls/modeling_bart_ls.py
+ create mode 100644 src/transformers/models/bart_ls/modular_bart_ls.py
+ create mode 100644 tests/models/bart_ls/__init__.py
+ create mode 100644 tests/models/bart_ls/test_modeling_bart_ls.py
+
+diff --git a/docs/source/en/_toctree.yml b/docs/source/en/_toctree.yml
+index 032fb96..148ddb5 100644
+--- a/docs/source/en/_toctree.yml
++++ b/docs/source/en/_toctree.yml
+@@ -543,6 +543,8 @@
+         title: Bamba
+       - local: model_doc/bart
+         title: BART
++      - local: model_doc/bart_ls
++        title: BART-LS
+       - local: model_doc/barthez
+         title: BARThez
+       - local: model_doc/bartpho
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+new file mode 100644
+index 0000000..eee9028
+--- /dev/null
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -0,0 +1,61 @@
++<!--Copyright 2026 The HuggingFace Team. All rights reserved.
++
++Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
++the License. You may obtain a copy of the License at
++
++http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on
++an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
++specific language governing permissions and limitations under the License.
++
++⚠️ Note that this file is in Markdown but contains specific syntax for our doc-builder (similar to MDX) that may not be
++rendered properly in your Markdown viewer.
++
++-->
++*This model was published in HF papers on 2022-09-21 and contributed to Hugging Face Transformers on 2026-12-18.*
++
++# BART-LS
++
++[BART-LS](https://huggingface.co/papers/2209.10052) adapts [BART](./bart) to long documents. Each encoder layer attends within non-overlapping blocks of 1,024 tokens. The last four layers also attend across blocks by averaging projected keys and values over overlapping windows of 18 tokens with stride 12. The decoder uses standard BART attention.
++
++## Convert the original checkpoint
++
++Download [model_100k.pt](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt) and [dict.txt](https://dl.fbaipublicfiles.com/lsbart/dict.txt) from the [original project](https://github.com/facebookresearch/bart_ls). From a Transformers checkout, run the following command. The converter reads the GPT-2 byte-pair merges from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) and uses the original dictionary to assign token IDs, including 341 sentinel tokens.
++
++```bash
++python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
++    --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
++```
++
++The pretrained checkpoint is trained for denoising. Fine-tune it on document-summary pairs before using it for summarization.
++
++```python
++from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
++
++tokenizer = AutoTokenizer.from_pretrained("./bart-ls")
++model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls")
++inputs = tokenizer("The team published <sentinel_0> on Friday.", return_tensors="pt")
++outputs = model.generate(**inputs, max_new_tokens=32)
++print(tokenizer.decode(outputs[0]))
++```
++
++## Usage notes
++
++- The encoder accepts up to 16,384 tokens. Use right padding and pass the attention mask. The model handles incomplete blocks internally.
++- The decoder accepts up to 1,024 tokens. For long inputs, pass `decoder_input_ids` or `labels` when calling the model directly. Without either, the model shifts the source tokens to construct the decoder input.
++- With eager attention and `output_attentions=True`, encoder attention weights describe local blocks. The batch and block dimensions are folded together. Pooling attention weights are not returned.
++
++## BartLSConfig
++
++[[autodoc]] BartLSConfig
++
++## BartLSModel
++
++[[autodoc]] BartLSModel
++    - forward
++
++## BartLSForConditionalGeneration
++
++[[autodoc]] BartLSForConditionalGeneration
++    - forward
+diff --git a/src/transformers/models/__init__.py b/src/transformers/models/__init__.py
+index 251708a..ee7b7e7 100644
+--- a/src/transformers/models/__init__.py
++++ b/src/transformers/models/__init__.py
+@@ -45,6 +45,7 @@ if TYPE_CHECKING:
+     from .bamba import *
+     from .bark import *
+     from .bart import *
++    from .bart_ls import *
+     from .barthez import *
+     from .bartpho import *
+     from .beam import *
+diff --git a/src/transformers/models/auto/auto_mappings.py b/src/transformers/models/auto/auto_mappings.py
+index d85c86e..d12e491 100644
+--- a/src/transformers/models/auto/auto_mappings.py
++++ b/src/transformers/models/auto/auto_mappings.py
+@@ -53,6 +53,7 @@ CONFIG_MAPPING_NAMES = OrderedDict(
+         ("bamba", "BambaConfig"),
+         ("bark", "BarkConfig"),
+         ("bart", "BartConfig"),
++        ("bart_ls", "BartLSConfig"),
+         ("beam", "BeamConfig"),
+         ("beit", "BeitConfig"),
+         ("bert", "BertConfig"),
+diff --git a/src/transformers/models/auto/modeling_auto.py b/src/transformers/models/auto/modeling_auto.py
+index d4d122b..a932b27 100644
+--- a/src/transformers/models/auto/modeling_auto.py
++++ b/src/transformers/models/auto/modeling_auto.py
+@@ -65,6 +65,7 @@ MODEL_MAPPING_NAMES = OrderedDict(
+         ("bamba", "BambaModel"),
+         ("bark", "BarkModel"),
+         ("bart", "BartModel"),
++        ("bart_ls", "BartLSModel"),
+         ("beam", "BeamModel"),
+         ("beit", "BeitModel"),
+         ("bert", "BertModel"),
+@@ -708,6 +709,7 @@ MODEL_FOR_PRETRAINING_MAPPING_NAMES = OrderedDict(
+         ("albert", "AlbertForPreTraining"),
+         ("audioflamingo3", "AudioFlamingo3ForConditionalGeneration"),
+         ("bart", "BartForConditionalGeneration"),
++        ("bart_ls", "BartLSForConditionalGeneration"),
+         ("bert", "BertForPreTraining"),
+         ("big_bird", "BigBirdForPreTraining"),
+         ("bloom", "BloomForCausalLM"),
+@@ -1500,6 +1502,7 @@ MODEL_FOR_SEQ_TO_SEQ_CAUSAL_LM_MAPPING_NAMES = OrderedDict(
+         # Model for Seq2Seq Causal LM mapping
+         ("audioflamingo3", "AudioFlamingo3ForConditionalGeneration"),
+         ("bart", "BartForConditionalGeneration"),
++        ("bart_ls", "BartLSForConditionalGeneration"),
+         ("bigbird_pegasus", "BigBirdPegasusForConditionalGeneration"),
+         ("blenderbot", "BlenderbotForConditionalGeneration"),
+         ("blenderbot-small", "BlenderbotSmallForConditionalGeneration"),
+diff --git a/src/transformers/models/auto/tokenization_auto.py b/src/transformers/models/auto/tokenization_auto.py
+index 6608374..0ec416c 100644
+--- a/src/transformers/models/auto/tokenization_auto.py
++++ b/src/transformers/models/auto/tokenization_auto.py
+@@ -72,6 +72,7 @@ TOKENIZER_MAPPING_NAMES = OrderedDict[str, str | None](
+         ("aya_vision", "CohereTokenizer" if is_tokenizers_available() else None),
+         ("bark", "BertTokenizer" if is_tokenizers_available() else None),
+         ("bart", "RobertaTokenizer" if is_tokenizers_available() else None),
++        ("bart_ls", "RobertaTokenizer" if is_tokenizers_available() else None),
+         ("barthez", "BarthezTokenizer" if is_tokenizers_available() else None),
+         ("bartpho", "BartphoTokenizer"),
+         ("beam", "TokenizersBackend" if is_tokenizers_available() else None),
+diff --git a/src/transformers/models/bart_ls/__init__.py b/src/transformers/models/bart_ls/__init__.py
+new file mode 100644
+index 0000000..854a25f
+--- /dev/null
++++ b/src/transformers/models/bart_ls/__init__.py
+@@ -0,0 +1,33 @@
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++#           This file was automatically generated from the modules in `src/transformers/models/bart_ls`.
++#           Do NOT edit this file manually as any edits will be overwritten by auto-generation of the file.
++#                       A module is picked up once it exports a name through `__all__`.
++#                   Regenerate the file with: `python utils/check_inits.py --fix_and_overwrite`
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++# Copyright 2021 The Fairseq Authors and The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++from typing import TYPE_CHECKING
++
++from ...utils import _LazyModule
++from ...utils.import_utils import define_import_structure
++
++
++if TYPE_CHECKING:
++    from .configuration_bart_ls import *
++    from .modeling_bart_ls import *
++else:
++    import sys
++
++    _file = globals()["__file__"]
++    sys.modules[__name__] = _LazyModule(__name__, _file, define_import_structure(_file), module_spec=__spec__)
+diff --git a/src/transformers/models/bart_ls/configuration_bart_ls.py b/src/transformers/models/bart_ls/configuration_bart_ls.py
+new file mode 100644
+index 0000000..b661b0f
+--- /dev/null
++++ b/src/transformers/models/bart_ls/configuration_bart_ls.py
+@@ -0,0 +1,87 @@
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++#           This file was automatically generated from src/transformers/models/bart_ls/modular_bart_ls.py.
++#               Do NOT edit this file manually as any edits will be overwritten by the generation of
++#             the file from the modular. If any change should be done, please apply the change to the
++#                          modular_bart_ls.py file directly. One of our CI enforces this.
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++# Copyright 2021 The Fairseq Authors and The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++from huggingface_hub.dataclasses import strict
++
++from ...configuration_utils import PreTrainedConfig
++from ...utils import auto_docstring
++
++
++@auto_docstring(
++    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    custom_intro=(
++        "Configuration for [`BartLSModel`]. Defaults match Meta's "
++        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
++        "Convert the fairseq weights and dictionary before loading them with Transformers."
++    ),
++)
++@strict
++class BartLSConfig(PreTrainedConfig):
++    r"""
++    max_decoder_position_embeddings (`int`, *optional*, defaults to 1024):
++        Maximum length of the decoder sequence. The encoder uses `max_position_embeddings`.
++    block_size (`int`, *optional*, defaults to 1024):
++        Number of tokens in a non-overlapping encoder self-attention block.
++    pooling_layers (`int`, *optional*, defaults to 4):
++        Number of final encoder layers that also attend to pooled keys and values across blocks.
++    """
++
++    model_type = "bart_ls"
++    attribute_map = {
++        "num_attention_heads": "encoder_attention_heads",
++        "hidden_size": "d_model",
++        "num_hidden_layers": "encoder_layers",
++    }
++    vocab_size: int = 50606
++    max_position_embeddings: int = 16384
++    encoder_layers: int | None = 12
++    encoder_ffn_dim: int | None = 4096
++    encoder_attention_heads: int | None = 16
++    decoder_layers: int | None = 12
++    decoder_ffn_dim: int | None = 4096
++    decoder_attention_heads: int | None = 16
++    encoder_layerdrop: float | None = 0.0
++    decoder_layerdrop: float | None = 0.0
++    activation_function: str | None = "gelu"
++    d_model: int | None = 1024
++    dropout: float | int | None = 0.1
++    attention_dropout: float = 0.1
++    activation_dropout: float | int | None = 0.0
++    init_std: float | None = 0.02
++    scale_embedding: bool | None = False
++    use_cache: bool = True
++    pad_token_id: int | None = 1
++    bos_token_id: int | None = 0
++    eos_token_id: int | list[int] | None = 2
++    is_encoder_decoder: bool | None = True
++    decoder_start_token_id: int | None = 2
++    forced_eos_token_id: int | list[int] | None = 2
++    tie_word_embeddings: bool = True
++    max_decoder_position_embeddings: int = 1024
++    block_size: int = 1024
++    pooling_layers: int = 4
++
++    def validate_architecture(self):
++        if self.block_size < 1:
++            raise ValueError("block_size must be positive")
++        if not 0 <= self.pooling_layers <= self.encoder_layers:
++            raise ValueError("pooling_layers must be between 0 and encoder_layers")
++
++
++__all__ = ["BartLSConfig"]
+diff --git a/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+new file mode 100644
+index 0000000..570ea77
+--- /dev/null
++++ b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+@@ -0,0 +1,75 @@
++# Copyright 2021 The Fairseq Authors and The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++"""Convert Meta's fairseq BART-LS model_100k.pt and dict.txt to a local Transformers directory."""
++
++import argparse
++import json
++from pathlib import Path
++
++import torch
++from huggingface_hub import hf_hub_download
++
++from transformers import BartLSConfig, BartLSForConditionalGeneration, RobertaTokenizer
++
++
++def convert_tokenizer(dictionary: Path, config: BartLSConfig):
++    # The fairseq dictionary stores GPT-2 BPE indices in frequency order, followed by the denoising tokens.
++    bpe_path = hf_hub_download("openai-community/gpt2", "tokenizer.json")
++    bpe = json.loads(Path(bpe_path).read_text(encoding="utf-8"))["model"]
++    pieces = {index: token for token, index in bpe["vocab"].items()}
++    tokens = ["<s>", "<pad>", "</s>", "<unk>"]
++    for line in dictionary.read_text(encoding="utf-8").splitlines():
++        symbol, _ = line.rsplit(" ", 1)
++        tokens.append(pieces[int(symbol)] if symbol.isdecimal() else symbol)
++
++    vocab = {token: index for index, token in enumerate(tokens)}
++    if len(vocab) != len(tokens) or len(tokens) != config.vocab_size:
++        raise ValueError("Expected the original BART-LS dictionary with 50602 distinct entries")
++    merges = [tuple(pair.split()) if isinstance(pair, str) else tuple(pair) for pair in bpe["merges"]]
++    return RobertaTokenizer(
++        vocab=vocab,
++        merges=merges,
++        extra_special_tokens=[token for token in tokens if token.startswith("<sentinel_")],
++        model_max_length=config.max_position_embeddings,
++    )
++
++
++def convert_checkpoint(checkpoint: Path, dictionary: Path, output_dir: Path):
++    config = BartLSConfig()
++    tokenizer = convert_tokenizer(dictionary, config)
++    with torch.serialization.safe_globals([argparse.Namespace]):
++        state = torch.load(checkpoint, map_location="cpu", weights_only=True)["model"]
++
++    state.pop("encoder.version", None)
++    state.pop("decoder.version", None)
++    shared = state["encoder.embed_tokens.weight"]
++    if not torch.equal(shared, state["decoder.embed_tokens.weight"]) or not torch.equal(
++        shared, state.pop("decoder.output_projection.weight")
++    ):
++        raise ValueError("Expected tied encoder, decoder and output projection weights")
++
++    state["shared.weight"] = shared
++    model = BartLSForConditionalGeneration(config)
++    model.model.load_state_dict(state, strict=True)
++    model.tie_weights()
++    model.save_pretrained(output_dir)
++    tokenizer.save_pretrained(output_dir)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--checkpoint", type=Path, required=True)
++    parser.add_argument("--dictionary", type=Path, required=True)
++    parser.add_argument("--output_dir", type=Path, required=True)
++    convert_checkpoint(**vars(parser.parse_args()))
+diff --git a/src/transformers/models/bart_ls/modeling_bart_ls.py b/src/transformers/models/bart_ls/modeling_bart_ls.py
+new file mode 100644
+index 0000000..3fa040b
+--- /dev/null
++++ b/src/transformers/models/bart_ls/modeling_bart_ls.py
+@@ -0,0 +1,864 @@
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++#           This file was automatically generated from src/transformers/models/bart_ls/modular_bart_ls.py.
++#               Do NOT edit this file manually as any edits will be overwritten by the generation of
++#             the file from the modular. If any change should be done, please apply the change to the
++#                          modular_bart_ls.py file directly. One of our CI enforces this.
++#                🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨
++# Copyright 2021 The Fairseq Authors and The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import math
++from collections.abc import Callable
++
++import torch
++from torch import nn
++from torch.nn import CrossEntropyLoss
++from torch.nn import functional as F
++
++from ... import initialization as init
++from ...activations import ACT2FN
++from ...cache_utils import Cache, DynamicCache, EncoderDecoderCache
++from ...generation import GenerationMixin
++from ...masking_utils import create_bidirectional_mask, create_causal_mask
++from ...modeling_flash_attention_utils import FlashAttentionKwargs
++from ...modeling_layers import GradientCheckpointingLayer
++from ...modeling_outputs import (
++    BaseModelOutput,
++    BaseModelOutputWithPastAndCrossAttentions,
++    Seq2SeqLMOutput,
++    Seq2SeqModelOutput,
++)
++from ...modeling_utils import ALL_ATTENTION_FUNCTIONS, PreTrainedModel
++from ...processing_utils import Unpack
++from ...utils import TransformersKwargs, auto_docstring, can_return_tuple, is_torchdynamo_compiling, logging
++from ...utils.deprecation import deprecate_kwarg
++from ...utils.generic import merge_with_config_defaults
++from ...utils.output_capturing import OutputRecorder, capture_outputs
++from .configuration_bart_ls import BartLSConfig
++
++
++logger = logging.get_logger(__name__)
++
++
++def eager_attention_forward(
++    module: nn.Module,
++    query: torch.Tensor,
++    key: torch.Tensor,
++    value: torch.Tensor,
++    attention_mask: torch.Tensor | None,
++    scaling: float | None = None,
++    dropout: float = 0.0,
++    **kwargs: Unpack[TransformersKwargs],
++):
++    if scaling is None:
++        scaling = query.size(-1) ** -0.5
++
++    # Take the dot product between "query" and "key" to get the raw attention scores.
++    attn_weights = torch.matmul(query, key.transpose(2, 3)) * scaling
++
++    if attention_mask is not None:
++        attn_weights = attn_weights + attention_mask
++
++    attn_weights = nn.functional.softmax(attn_weights, dim=-1)
++    attn_weights = nn.functional.dropout(attn_weights, p=dropout, training=module.training)
++
++    attn_output = torch.matmul(attn_weights, value)
++    attn_output = attn_output.transpose(1, 2).contiguous()
++
++    return attn_output, attn_weights
++
++
++class BartLSAttentionPool(nn.Module):
++    """Attend to overlapping averages of the projected local attention outputs."""
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__()
++        self.config = config
++        self.num_heads = config.encoder_attention_heads
++        self.head_dim = config.d_model // self.num_heads
++        self.dropout = config.attention_dropout
++        self.is_causal = False
++        self.q_proj = nn.Linear(config.d_model, config.d_model)
++        self.k_proj = nn.Linear(config.d_model, config.d_model)
++        self.v_proj = nn.Linear(config.d_model, config.d_model)
++        self.out_proj = nn.Linear(config.d_model, config.d_model)
++
++    def forward(
++        self, hidden_states: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Unpack[TransformersKwargs]
++    ) -> torch.Tensor:
++        batch_size, seq_len, _ = hidden_states.shape
++        head_shape = (batch_size, -1, self.num_heads, self.head_dim)
++        query = self.q_proj(hidden_states).view(head_shape).transpose(1, 2)
++        # Fairseq projects before pooling. Padding contributes zeros to the fixed divisor of 18.
++        key = self.k_proj(hidden_states).masked_fill(~attention_mask.unsqueeze(-1), 0)
++        value = self.v_proj(hidden_states).masked_fill(~attention_mask.unsqueeze(-1), 0)
++        # Fairseq pads to a block boundary. Only the next window can still overlap real tokens.
++        padding = min(-seq_len % self.config.block_size, 11)
++        key = F.pad(key, (0, 0, 0, padding))
++        value = F.pad(value, (0, 0, 0, padding))
++        attention_mask = F.pad(attention_mask, (0, padding))
++        key = F.avg_pool1d(key.transpose(1, 2), 18, stride=12, padding=9).transpose(1, 2)
++        value = F.avg_pool1d(value.transpose(1, 2), 18, stride=12, padding=9).transpose(1, 2)
++        key = key.reshape(head_shape).transpose(1, 2)
++        value = value.reshape(head_shape).transpose(1, 2)
++
++        # A window is visible if it contains at least one non-padding token.
++        valid = F.max_pool1d(attention_mask[:, None].float(), 18, stride=12, padding=9)
++        pool_mask = (1 - valid[:, :, None].to(query.dtype)) * torch.finfo(query.dtype).min
++        attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
++            self.config._attn_implementation, eager_attention_forward
++        )
++        output, _ = attention_interface(
++            self,
++            query,
++            key,
++            value,
++            pool_mask,
++            scaling=self.head_dim**-0.5,
++            dropout=self.dropout if self.training else 0.0,
++            **kwargs,
++        )
++        return self.out_proj(output.reshape(batch_size, seq_len, -1))
++
++
++class BartLSAttention(nn.Module):
++    """Multi-headed attention from 'Attention Is All You Need' paper"""
++
++    def __init__(
++        self,
++        embed_dim: int,
++        num_heads: int,
++        dropout: float = 0.0,
++        is_decoder: bool = False,
++        bias: bool = True,
++        is_causal: bool = False,
++        config: BartLSConfig | None = None,
++        layer_idx: int | None = None,
++    ):
++        super().__init__()
++        self.embed_dim = embed_dim
++        self.num_heads = num_heads
++        self.dropout = dropout
++        self.head_dim = embed_dim // num_heads
++        self.config = config
++
++        if (self.head_dim * num_heads) != self.embed_dim:
++            raise ValueError(
++                f"embed_dim must be divisible by num_heads (got `embed_dim`: {self.embed_dim}"
++                f" and `num_heads`: {num_heads})."
++            )
++        self.scaling = self.head_dim**-0.5
++        self.is_decoder = is_decoder
++        self.is_causal = is_causal
++        self.layer_idx = layer_idx
++        if layer_idx is None and self.is_decoder:
++            logger.warning_once(
++                f"Instantiating a decoder {self.__class__.__name__} without passing `layer_idx` is not recommended and "
++                "will lead to errors during the forward call, if caching is used. Please make sure to provide a `layer_idx` "
++                "when creating this class."
++            )
++
++        self.k_proj = nn.Linear(embed_dim, embed_dim, bias=bias)
++        self.v_proj = nn.Linear(embed_dim, embed_dim, bias=bias)
++        self.q_proj = nn.Linear(embed_dim, embed_dim, bias=bias)
++        self.out_proj = nn.Linear(embed_dim, embed_dim, bias=bias)
++
++    @deprecate_kwarg("past_key_values", "5.40.0", new_name="cache")
++    def forward(
++        self,
++        hidden_states: torch.Tensor,
++        key_value_states: torch.Tensor | None = None,
++        cache: Cache | None = None,
++        attention_mask: torch.Tensor | None = None,
++        # TODO: we need a refactor so that the different attention modules can get their specific kwargs
++        # ATM, we have mixed things encoder, decoder, and encoder-decoder attn
++        **kwargs: Unpack[FlashAttentionKwargs],
++    ) -> tuple[torch.Tensor, torch.Tensor | None]:
++        """Input shape: Batch x Time x Channel"""
++
++        # if key_value_states are provided this layer is used as a cross-attention layer
++        # for the decoder
++        is_cross_attention = key_value_states is not None
++
++        # determine input shapes
++        input_shape = hidden_states.shape[:-1]
++
++        hidden_shape = (*input_shape, -1, self.head_dim)
++
++        # get query proj
++        query_states = self.q_proj(hidden_states).view(hidden_shape).transpose(1, 2)
++
++        is_updated = False
++        if cache is not None:
++            if isinstance(cache, EncoderDecoderCache):
++                is_updated = cache.is_updated.get(self.layer_idx)
++                if is_cross_attention:
++                    # after the first generated id, we can subsequently re-use all key/value_states from cache
++                    curr_cache = cache.cross_attention_cache
++                else:
++                    curr_cache = cache.self_attention_cache
++            else:
++                curr_cache = cache
++
++        current_states = key_value_states if is_cross_attention else hidden_states
++        if is_cross_attention and cache is not None and is_updated:
++            # reuse k,v, cross_attentions
++            key_states = curr_cache.layers[self.layer_idx].keys
++            value_states = curr_cache.layers[self.layer_idx].values
++        else:
++            key_states = self.k_proj(current_states)
++            value_states = self.v_proj(current_states)
++            kv_shape = (*current_states.shape[:-1], -1, self.head_dim)
++            key_states = key_states.view(kv_shape).transpose(1, 2)
++            value_states = value_states.view(kv_shape).transpose(1, 2)
++
++            if cache is not None:
++                key_states, value_states = curr_cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)
++                # set flag that curr layer for cross-attn is already updated so we can re-use in subsequent calls
++                if is_cross_attention and isinstance(cache, EncoderDecoderCache):
++                    cache.is_updated[self.layer_idx] = True
++
++        attention_interface: Callable = ALL_ATTENTION_FUNCTIONS.get_interface(
++            self.config._attn_implementation, eager_attention_forward
++        )
++
++        attn_output, attn_weights = attention_interface(
++            self,
++            query_states,
++            key_states,
++            value_states,
++            attention_mask,
++            dropout=0.0 if not self.training else self.dropout,
++            scaling=self.scaling,
++            **kwargs,
++        )
++
++        attn_output = attn_output.reshape(*input_shape, -1).contiguous()
++        attn_output = self.out_proj(attn_output)
++
++        return attn_output, attn_weights
++
++
++class BartLSEncoderLayer(GradientCheckpointingLayer):
++    def __init__(self, config: BartLSConfig, layer_idx: int):
++        super().__init__()
++        self.embed_dim = config.d_model
++
++        self.self_attn = BartLSAttention(
++            embed_dim=self.embed_dim,
++            num_heads=config.encoder_attention_heads,
++            dropout=config.attention_dropout,
++            config=config,
++            layer_idx=layer_idx,
++        )
++        self.self_attn_layer_norm = nn.LayerNorm(self.embed_dim)
++        self.dropout = config.dropout
++        self.activation_fn = ACT2FN[config.activation_function]
++        self.activation_dropout = config.activation_dropout
++        self.fc1 = nn.Linear(self.embed_dim, config.encoder_ffn_dim)
++        self.fc2 = nn.Linear(config.encoder_ffn_dim, self.embed_dim)
++        self.final_layer_norm = nn.LayerNorm(self.embed_dim)
++        self.block_size = config.block_size
++        self.pool_attn = (
++            BartLSAttentionPool(config) if layer_idx >= config.encoder_layers - config.pooling_layers else None
++        )
++
++    def forward(
++        self, hidden_states: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Unpack[TransformersKwargs]
++    ) -> torch.Tensor:
++        residual = hidden_states
++        batch_size, seq_len, dim = hidden_states.shape
++        # Fold the block index into the batch to avoid allocating a full source-by-source mask.
++        block_size = min(seq_len, self.block_size)
++        padding = -seq_len % block_size
++        blocked = F.pad(hidden_states, (0, 0, 0, padding)).reshape(-1, block_size, dim)
++        mask = F.pad(attention_mask, (0, padding)).reshape(-1, block_size)
++        block_mask = (~mask[:, None, None, :]).to(hidden_states.dtype) * torch.finfo(hidden_states.dtype).min
++        local, _ = self.self_attn(blocked, attention_mask=block_mask, **kwargs)
++        hidden_states = local.reshape(batch_size, -1, dim)[:, :seq_len]
++        if self.pool_attn is not None:
++            hidden_states = hidden_states + self.pool_attn(hidden_states, attention_mask, **kwargs)
++        hidden_states = self.self_attn_layer_norm(
++            residual + F.dropout(hidden_states, p=self.dropout, training=self.training)
++        )
++
++        residual = hidden_states
++        hidden_states = self.activation_fn(self.fc1(hidden_states))
++        hidden_states = F.dropout(hidden_states, p=self.activation_dropout, training=self.training)
++        hidden_states = self.fc2(hidden_states)
++        return self.final_layer_norm(residual + F.dropout(hidden_states, p=self.dropout, training=self.training))
++
++
++@auto_docstring
++class BartLSPreTrainedModel(PreTrainedModel):
++    config: BartLSConfig
++    base_model_prefix = "model"
++    supports_gradient_checkpointing = True
++    _keys_to_ignore_on_load_unexpected = ["encoder.version", "decoder.version"]
++    _no_split_modules = [r"BartLSEncoderLayer", r"BartLSDecoderLayer"]
++    _supports_flash_attn = False
++    _supports_sdpa = True
++    _supports_flex_attn = False
++
++    _can_compile_fullgraph = True
++
++    def _init_weights(self, module):
++        super()._init_weights(module)
++        if isinstance(module, BartLSForConditionalGeneration):
++            init.zeros_(module.final_logits_bias)
++
++    @property
++    def dummy_inputs(self):
++        pad_token = self.config.pad_token_id
++        input_ids = torch.tensor([[0, 6, 10, 4, 2], [0, 8, 12, 2, pad_token]], device=self.device)
++        dummy_inputs = {
++            "attention_mask": input_ids.ne(pad_token),
++            "input_ids": input_ids,
++        }
++        return dummy_inputs
++
++
++class BartLSScaledWordEmbedding(nn.Embedding):
++    """
++    This module overrides nn.Embeddings' forward by multiplying with embeddings scale.
++    """
++
++    def __init__(self, num_embeddings: int, embedding_dim: int, padding_idx: int, embed_scale: float | None = 1.0):
++        super().__init__(num_embeddings, embedding_dim, padding_idx)
++        self.embed_scale = embed_scale
++
++    def forward(self, input_ids: torch.Tensor):
++        return super().forward(input_ids) * self.embed_scale
++
++
++class BartLSEncoder(BartLSPreTrainedModel):
++    """
++    Transformer encoder consisting of *config.encoder_layers* self attention layers. Each layer is a
++    [`BartLSEncoderLayer`].
++
++    Args:
++        config: BartLSConfig
++        embed_tokens (nn.Embedding): output embedding
++    """
++
++    _can_record_outputs = {
++        "hidden_states": BartLSEncoderLayer,
++        "attentions": BartLSAttention,
++    }
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__(config)
++
++        self.dropout = config.dropout
++        self.layerdrop = config.encoder_layerdrop
++
++        embed_dim = config.d_model
++        self.padding_idx = config.pad_token_id
++        self.max_source_positions = config.max_position_embeddings
++        embed_scale = math.sqrt(embed_dim) if config.scale_embedding else 1.0
++
++        self.embed_tokens = BartLSScaledWordEmbedding(
++            config.vocab_size, embed_dim, self.padding_idx, embed_scale=embed_scale
++        )
++
++        self.embed_positions = BartLSLearnedPositionalEmbedding(
++            config.max_position_embeddings,
++            embed_dim,
++        )
++        self.layers = nn.ModuleList([BartLSEncoderLayer(config, layer_idx=i) for i in range(config.encoder_layers)])
++        self.layernorm_embedding = nn.LayerNorm(embed_dim)
++
++        self.gradient_checkpointing = False
++        # Initialize weights and apply final processing
++        self.post_init()
++
++    @merge_with_config_defaults
++    @capture_outputs
++    @auto_docstring
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> BaseModelOutput:
++        if (input_ids is None) == (inputs_embeds is None):
++            raise ValueError("You must specify exactly one of input_ids or inputs_embeds")
++        if inputs_embeds is None:
++            inputs_embeds = self.embed_tokens(input_ids)
++        if attention_mask is None:
++            attention_mask = torch.ones(inputs_embeds.shape[:2], device=inputs_embeds.device, dtype=torch.bool)
++        attention_mask = attention_mask.bool()
++        # Fairseq numbers non-padding tokens from position 2, including for left-padded inputs.
++        position_ids = attention_mask.long().cumsum(dim=1) + self.embed_positions.offset - 1
++        positions = F.embedding(position_ids, self.embed_positions.weight)
++        hidden_states = self.layernorm_embedding(inputs_embeds + positions)
++        hidden_states = F.dropout(hidden_states, p=self.dropout, training=self.training)
++        hidden_states = hidden_states.masked_fill(~attention_mask.unsqueeze(-1), 0)
++
++        for encoder_layer in self.layers:
++            if self.training and self.layerdrop > 0 and torch.rand([]) < self.layerdrop:
++                continue
++            hidden_states = encoder_layer(hidden_states, attention_mask, **kwargs)
++        return BaseModelOutput(last_hidden_state=hidden_states)
++
++
++class BartLSLearnedPositionalEmbedding(nn.Embedding):
++    """
++    This module learns positional embeddings up to a fixed maximum size.
++    """
++
++    def __init__(self, num_embeddings: int, embedding_dim: int):
++        # BartLS is set up so that if padding_idx is specified then offset the embedding ids by 2
++        # and adjust num_embeddings appropriately. Other models don't have this hack
++        self.offset = 2
++        super().__init__(num_embeddings + self.offset, embedding_dim)
++
++    def forward(self, input_ids: torch.Tensor, cache_length: int = 0, position_ids: torch.Tensor | None = None):
++        """`input_ids' shape is expected to be [bsz x seqlen]."""
++
++        if position_ids is None:
++            bsz, seq_len = input_ids.shape[:2]
++            # Offsetting a fixed-length arange keeps the length static when `cache_length` is data-dependent
++            position_ids = (torch.arange(seq_len, dtype=torch.long, device=self.weight.device) + cache_length).expand(
++                bsz, -1
++            )
++        else:
++            position_ids = position_ids.unsqueeze(0)
++
++        return super().forward(position_ids + self.offset)
++
++
++class BartLSDecoderLayer(GradientCheckpointingLayer):
++    def __init__(self, config: BartLSConfig, layer_idx: int | None = None):
++        super().__init__()
++        self.embed_dim = config.d_model
++
++        self.self_attn = BartLSAttention(
++            embed_dim=self.embed_dim,
++            num_heads=config.decoder_attention_heads,
++            dropout=config.attention_dropout,
++            is_decoder=True,
++            is_causal=True,
++            config=config,
++            layer_idx=layer_idx,
++        )
++        self.dropout = config.dropout
++        self.activation_fn = ACT2FN[config.activation_function]
++        self.activation_dropout = config.activation_dropout
++
++        self.self_attn_layer_norm = nn.LayerNorm(self.embed_dim)
++        self.encoder_attn = BartLSAttention(
++            self.embed_dim,
++            config.decoder_attention_heads,
++            dropout=config.attention_dropout,
++            is_decoder=True,
++            config=config,
++            layer_idx=layer_idx,
++        )
++        self.encoder_attn_layer_norm = nn.LayerNorm(self.embed_dim)
++        self.fc1 = nn.Linear(self.embed_dim, config.decoder_ffn_dim)
++        self.fc2 = nn.Linear(config.decoder_ffn_dim, self.embed_dim)
++        self.final_layer_norm = nn.LayerNorm(self.embed_dim)
++
++    @deprecate_kwarg("past_key_values", "5.40.0", new_name="cache")
++    def forward(
++        self,
++        hidden_states: torch.Tensor,
++        attention_mask: torch.Tensor | None = None,
++        encoder_hidden_states: torch.Tensor | None = None,
++        encoder_attention_mask: torch.Tensor | None = None,
++        cache: Cache | None = None,
++        use_cache: bool | None = True,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> torch.Tensor:
++        residual = hidden_states
++
++        # Self Attention
++        hidden_states, _ = self.self_attn(
++            hidden_states,
++            cache=cache,
++            attention_mask=attention_mask,
++            **kwargs,
++        )
++        hidden_states = nn.functional.dropout(hidden_states, p=self.dropout, training=self.training)
++        hidden_states = residual + hidden_states
++        hidden_states = self.self_attn_layer_norm(hidden_states)
++
++        # Cross-Attention Block
++        if encoder_hidden_states is not None:
++            residual = hidden_states
++
++            hidden_states, _ = self.encoder_attn(
++                hidden_states,
++                key_value_states=encoder_hidden_states,
++                attention_mask=encoder_attention_mask,
++                cache=cache,
++                **kwargs,
++            )
++            hidden_states = nn.functional.dropout(hidden_states, p=self.dropout, training=self.training)
++            hidden_states = residual + hidden_states
++            hidden_states = self.encoder_attn_layer_norm(hidden_states)
++
++        # Fully Connected
++        residual = hidden_states
++        hidden_states = self.activation_fn(self.fc1(hidden_states))
++        hidden_states = nn.functional.dropout(hidden_states, p=self.activation_dropout, training=self.training)
++        hidden_states = self.fc2(hidden_states)
++        hidden_states = nn.functional.dropout(hidden_states, p=self.dropout, training=self.training)
++        hidden_states = residual + hidden_states
++        hidden_states = self.final_layer_norm(hidden_states)
++
++        return hidden_states
++
++
++class BartLSDecoder(BartLSPreTrainedModel):
++    """
++    Transformer decoder consisting of *config.decoder_layers* layers. Each layer is a [`BartLSDecoderLayer`]
++
++    Args:
++        config: BartLSConfig
++        embed_tokens (nn.Embedding): output embedding
++    """
++
++    _can_record_outputs = {
++        "hidden_states": BartLSDecoderLayer,
++        "attentions": OutputRecorder(BartLSAttention, index=1, layer_name="self_attn"),
++        "cross_attentions": OutputRecorder(BartLSAttention, index=1, layer_name="encoder_attn"),
++    }
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__(config)
++        self.dropout = config.dropout
++        self.layerdrop = config.decoder_layerdrop
++        self.padding_idx = config.pad_token_id
++        self.max_target_positions = config.max_decoder_position_embeddings
++        embed_scale = math.sqrt(config.d_model) if config.scale_embedding else 1.0
++
++        self.embed_tokens = BartLSScaledWordEmbedding(
++            config.vocab_size, config.d_model, self.padding_idx, embed_scale=embed_scale
++        )
++        self.embed_positions = BartLSLearnedPositionalEmbedding(config.max_decoder_position_embeddings, config.d_model)
++        self.layers = nn.ModuleList([BartLSDecoderLayer(config, layer_idx=i) for i in range(config.decoder_layers)])
++
++        self.layernorm_embedding = nn.LayerNorm(config.d_model)
++
++        self.gradient_checkpointing = False
++        # Initialize weights and apply final processing
++        self.post_init()
++
++    @merge_with_config_defaults
++    @capture_outputs
++    @auto_docstring
++    @deprecate_kwarg("past_key_values", "5.40.0", new_name="cache")
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        encoder_hidden_states: torch.Tensor | None = None,
++        encoder_attention_mask: torch.LongTensor | None = None,
++        cache: Cache | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        use_cache: bool | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> BaseModelOutputWithPastAndCrossAttentions:
++        if (input_ids is None) ^ (inputs_embeds is not None):
++            raise ValueError("You must specify exactly one of decoder_input_ids or decoder_inputs_embeds")
++
++        if inputs_embeds is None:
++            inputs_embeds = self.embed_tokens(input_ids)
++
++        # initialize `cache`
++        if use_cache and cache is None:
++            cache = (
++                EncoderDecoderCache(DynamicCache(config=self.config), DynamicCache(config=self.config))
++                if encoder_hidden_states is not None or self.config.is_encoder_decoder
++                else DynamicCache(config=self.config)
++            )
++
++        batch_size, seq_length = inputs_embeds.size()[:-1]
++        cache_length = cache.get_seq_length() if cache is not None else 0
++        position_ids = torch.arange(seq_length, device=inputs_embeds.device) + cache_length
++
++        if attention_mask is None and not is_torchdynamo_compiling():
++            # required mask seq length can be calculated via length of past cache
++            mask_seq_length = cache_length + seq_length
++            attention_mask = torch.ones(batch_size, mask_seq_length, device=inputs_embeds.device)
++
++        self_attn_cache = cache.self_attention_cache if isinstance(cache, EncoderDecoderCache) else cache
++
++        attention_mask = create_causal_mask(
++            config=self.config,
++            inputs_embeds=inputs_embeds,
++            attention_mask=attention_mask,
++            cache=self_attn_cache,
++        )
++        encoder_attention_mask = create_bidirectional_mask(
++            config=self.config,
++            inputs_embeds=inputs_embeds,
++            attention_mask=encoder_attention_mask,
++            encoder_hidden_states=encoder_hidden_states,
++        )
++
++        # embed positions
++        positions = self.embed_positions(input_ids, cache_length, position_ids=position_ids)
++        positions = positions.to(inputs_embeds.device)
++
++        hidden_states = inputs_embeds + positions
++        hidden_states = self.layernorm_embedding(hidden_states)
++
++        hidden_states = nn.functional.dropout(hidden_states, p=self.dropout, training=self.training)
++
++        for idx, decoder_layer in enumerate(self.layers):
++            # add LayerDrop (see https://huggingface.co/papers/1909.11556 for description)
++            if self.training and self.layerdrop > 0.0:
++                dropout_probability = torch.rand([])
++                if dropout_probability < self.layerdrop:
++                    continue
++
++            hidden_states = decoder_layer(
++                hidden_states,
++                attention_mask,
++                encoder_hidden_states,  # as a positional argument for gradient checkpointing
++                encoder_attention_mask=encoder_attention_mask,
++                cache=cache,
++                use_cache=use_cache,
++                **kwargs,
++            )
++
++        return BaseModelOutputWithPastAndCrossAttentions(
++            last_hidden_state=hidden_states,
++            cache=cache,
++        )
++
++
++def shift_tokens_right(input_ids: torch.Tensor, pad_token_id: int, decoder_start_token_id: int):
++    """
++    Shift input ids one token to the right.
++    """
++    shifted_input_ids = input_ids.new_zeros(input_ids.shape)
++    shifted_input_ids[:, 1:] = input_ids[:, :-1].clone()
++    shifted_input_ids[:, 0] = decoder_start_token_id
++
++    if pad_token_id is None:
++        raise ValueError("self.model.config.pad_token_id has to be defined.")
++    # replace possible -100 values in labels by `pad_token_id`
++    shifted_input_ids.masked_fill_(shifted_input_ids == -100, pad_token_id)
++
++    return shifted_input_ids
++
++
++@auto_docstring
++class BartLSModel(BartLSPreTrainedModel):
++    _tied_weights_keys = {
++        "decoder.embed_tokens.weight": "shared.weight",
++        "encoder.embed_tokens.weight": "shared.weight",
++    }
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__(config)
++
++        padding_idx, vocab_size = config.pad_token_id, config.vocab_size
++        embed_scale = math.sqrt(config.d_model) if config.scale_embedding else 1.0
++        self.shared = BartLSScaledWordEmbedding(vocab_size, config.d_model, padding_idx, embed_scale=embed_scale)
++
++        self.encoder = BartLSEncoder(config)
++        self.decoder = BartLSDecoder(config)
++
++        # Initialize weights and apply final processing
++        self.post_init()
++
++    def get_input_embeddings(self):
++        return self.shared
++
++    def set_input_embeddings(self, value):
++        self.shared = value
++        self.encoder.embed_tokens = self.shared
++        self.decoder.embed_tokens = self.shared
++
++    @can_return_tuple
++    @auto_docstring
++    @deprecate_kwarg("past_key_values", "5.40.0", new_name="cache")
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        decoder_input_ids: torch.LongTensor | None = None,
++        decoder_attention_mask: torch.LongTensor | None = None,
++        encoder_outputs: list[torch.Tensor] | None = None,
++        cache: Cache | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        decoder_inputs_embeds: torch.Tensor | None = None,
++        use_cache: bool | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> tuple | Seq2SeqModelOutput:
++        r"""
++        decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
++            Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
++            If omitted, the input sequence is shifted to the right.
++        """
++        # different to other models, BartLS automatically creates decoder_input_ids from
++        # input_ids if no decoder_input_ids are provided
++        if decoder_input_ids is None and decoder_inputs_embeds is None:
++            if input_ids is None:
++                raise ValueError(
++                    "If no `decoder_input_ids` or `decoder_inputs_embeds` are "
++                    "passed, `input_ids` cannot be `None`. Please pass either "
++                    "`input_ids` or `decoder_input_ids` or `decoder_inputs_embeds`."
++                )
++
++            decoder_input_ids = shift_tokens_right(
++                input_ids, self.config.pad_token_id, self.config.decoder_start_token_id
++            )
++
++        if encoder_outputs is None:
++            encoder_outputs: BaseModelOutput = self.encoder(
++                input_ids=input_ids,
++                attention_mask=attention_mask,
++                inputs_embeds=inputs_embeds,
++                **kwargs,
++            )
++        elif not isinstance(encoder_outputs, BaseModelOutput):
++            encoder_outputs = BaseModelOutput(
++                last_hidden_state=encoder_outputs[0],
++                hidden_states=encoder_outputs[1] if len(encoder_outputs) > 1 else None,
++                attentions=encoder_outputs[2] if len(encoder_outputs) > 2 else None,
++            )
++
++        decoder_outputs: BaseModelOutputWithPastAndCrossAttentions = self.decoder(
++            input_ids=decoder_input_ids,
++            attention_mask=decoder_attention_mask,
++            encoder_hidden_states=encoder_outputs[0],
++            encoder_attention_mask=attention_mask,
++            cache=cache,
++            inputs_embeds=decoder_inputs_embeds,
++            use_cache=use_cache,
++            **kwargs,
++        )
++
++        return Seq2SeqModelOutput(
++            last_hidden_state=decoder_outputs.last_hidden_state,
++            cache=decoder_outputs.cache,
++            decoder_hidden_states=decoder_outputs.hidden_states,
++            decoder_attentions=decoder_outputs.attentions,
++            cross_attentions=decoder_outputs.cross_attentions,
++            encoder_last_hidden_state=encoder_outputs.last_hidden_state,
++            encoder_hidden_states=encoder_outputs.hidden_states,
++            encoder_attentions=encoder_outputs.attentions,
++        )
++
++
++@auto_docstring
++class BartLSForConditionalGeneration(BartLSPreTrainedModel, GenerationMixin):
++    base_model_prefix = "model"
++    _tied_weights_keys = {
++        "lm_head.weight": "model.shared.weight",
++    }
++    _keys_to_ignore_on_load_missing = ["final_logits_bias"]
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__(config)
++        self.model = BartLSModel(config)
++        self.final_logits_bias = nn.Buffer(torch.zeros((1, self.model.shared.num_embeddings)))
++        self.lm_head = nn.Linear(config.d_model, self.model.shared.num_embeddings, bias=False)
++
++        # Initialize weights and apply final processing
++        self.post_init()
++
++    def resize_token_embeddings(
++        self, new_num_tokens: int, pad_to_multiple_of: int | None = None, mean_resizing: bool = True
++    ) -> nn.Embedding:
++        new_embeddings = super().resize_token_embeddings(new_num_tokens, pad_to_multiple_of, mean_resizing)
++        self._resize_final_logits_bias(new_embeddings.weight.shape[0])
++        return new_embeddings
++
++    def _resize_final_logits_bias(self, new_num_tokens: int) -> None:
++        old_num_tokens = self.final_logits_bias.shape[-1]
++        if new_num_tokens <= old_num_tokens:
++            new_bias = self.final_logits_bias[:, :new_num_tokens]
++        else:
++            extra_bias = torch.zeros((1, new_num_tokens - old_num_tokens), device=self.final_logits_bias.device)
++            new_bias = torch.cat([self.final_logits_bias, extra_bias], dim=1)
++        self.final_logits_bias = nn.Buffer(new_bias)
++
++    @can_return_tuple
++    @auto_docstring
++    @deprecate_kwarg("past_key_values", "5.40.0", new_name="cache")
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        decoder_input_ids: torch.LongTensor | None = None,
++        decoder_attention_mask: torch.LongTensor | None = None,
++        encoder_outputs: list[torch.Tensor] | None = None,
++        cache: Cache | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        decoder_inputs_embeds: torch.Tensor | None = None,
++        labels: torch.LongTensor | None = None,
++        use_cache: bool | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> tuple | Seq2SeqLMOutput:
++        r"""
++        labels (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
++            Target token IDs. Positions set to -100 are ignored when computing the loss. If no decoder
++            inputs are provided, the labels are shifted to the right to create them.
++        """
++        if labels is not None:
++            if use_cache:
++                logger.warning("The `use_cache` argument is changed to `False` since `labels` is provided.")
++            use_cache = False
++            if decoder_input_ids is None and decoder_inputs_embeds is None:
++                decoder_input_ids = shift_tokens_right(
++                    labels, self.config.pad_token_id, self.config.decoder_start_token_id
++                )
++
++        outputs: Seq2SeqModelOutput = self.model(
++            input_ids,
++            attention_mask=attention_mask,
++            decoder_input_ids=decoder_input_ids,
++            encoder_outputs=encoder_outputs,
++            decoder_attention_mask=decoder_attention_mask,
++            cache=cache,
++            inputs_embeds=inputs_embeds,
++            decoder_inputs_embeds=decoder_inputs_embeds,
++            use_cache=use_cache,
++            **kwargs,
++        )
++
++        lm_logits = self.lm_head(outputs[0])
++        lm_logits = lm_logits + self.final_logits_bias.to(lm_logits.device)
++
++        masked_lm_loss = None
++        if labels is not None:
++            labels = labels.to(lm_logits.device)
++            loss_fct = CrossEntropyLoss()
++            masked_lm_loss = loss_fct(lm_logits.view(-1, self.config.vocab_size), labels.view(-1))
++
++        return Seq2SeqLMOutput(
++            loss=masked_lm_loss,
++            logits=lm_logits,
++            cache=outputs.cache,
++            decoder_hidden_states=outputs.decoder_hidden_states,
++            decoder_attentions=outputs.decoder_attentions,
++            cross_attentions=outputs.cross_attentions,
++            encoder_last_hidden_state=outputs.encoder_last_hidden_state,
++            encoder_hidden_states=outputs.encoder_hidden_states,
++            encoder_attentions=outputs.encoder_attentions,
++        )
++
++    def prepare_decoder_input_ids_from_labels(self, labels: torch.Tensor):
++        return shift_tokens_right(labels, self.config.pad_token_id, self.config.decoder_start_token_id)
++
++
++__all__ = ["BartLSPreTrainedModel", "BartLSModel", "BartLSForConditionalGeneration"]
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+new file mode 100644
+index 0000000..b635de9
+--- /dev/null
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -0,0 +1,237 @@
++# Copyright 2021 The Fairseq Authors and The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++"""BART-LS uses local encoder attention augmented by pooled context in the top layers."""
++
++import torch
++from huggingface_hub.dataclasses import strict
++from torch import nn
++from torch.nn import functional as F
++
++from ...modeling_outputs import BaseModelOutput
++from ...modeling_utils import ALL_ATTENTION_FUNCTIONS
++from ...processing_utils import Unpack
++from ...utils import TransformersKwargs, auto_docstring
++from ...utils.generic import merge_with_config_defaults
++from ...utils.output_capturing import capture_outputs
++from ..bart.configuration_bart import BartConfig
++from ..bart.modeling_bart import (
++    BartDecoder,
++    BartEncoder,
++    BartEncoderLayer,
++    BartForConditionalGeneration,
++    BartLearnedPositionalEmbedding,
++    BartModel,
++    BartPreTrainedModel,
++    eager_attention_forward,
++)
++
++
++@auto_docstring(
++    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    custom_intro=(
++        "Configuration for [`BartLSModel`]. Defaults match Meta's "
++        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
++        "Convert the fairseq weights and dictionary before loading them with Transformers."
++    ),
++)
++@strict
++class BartLSConfig(BartConfig):
++    r"""
++    max_decoder_position_embeddings (`int`, *optional*, defaults to 1024):
++        Maximum length of the decoder sequence. The encoder uses `max_position_embeddings`.
++    block_size (`int`, *optional*, defaults to 1024):
++        Number of tokens in a non-overlapping encoder self-attention block.
++    pooling_layers (`int`, *optional*, defaults to 4):
++        Number of final encoder layers that also attend to pooled keys and values across blocks.
++    """
++
++    model_type = "bart_ls"
++    classifier_dropout = AttributeError()
++    is_decoder = AttributeError()
++    vocab_size: int = 50606
++    max_position_embeddings: int = 16384
++    max_decoder_position_embeddings: int = 1024
++    block_size: int = 1024
++    pooling_layers: int = 4
++    attention_dropout: float = 0.1
++
++    def __post_init__(self, **kwargs):
++        raise AttributeError()
++
++    def validate_architecture(self):
++        if self.block_size < 1:
++            raise ValueError("block_size must be positive")
++        if not 0 <= self.pooling_layers <= self.encoder_layers:
++            raise ValueError("pooling_layers must be between 0 and encoder_layers")
++
++
++class BartLSAttentionPool(nn.Module):
++    """Attend to overlapping averages of the projected local attention outputs."""
++
++    def __init__(self, config: BartLSConfig):
++        super().__init__()
++        self.config = config
++        self.num_heads = config.encoder_attention_heads
++        self.head_dim = config.d_model // self.num_heads
++        self.dropout = config.attention_dropout
++        self.is_causal = False
++        self.q_proj = nn.Linear(config.d_model, config.d_model)
++        self.k_proj = nn.Linear(config.d_model, config.d_model)
++        self.v_proj = nn.Linear(config.d_model, config.d_model)
++        self.out_proj = nn.Linear(config.d_model, config.d_model)
++
++    def forward(
++        self, hidden_states: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Unpack[TransformersKwargs]
++    ) -> torch.Tensor:
++        batch_size, seq_len, _ = hidden_states.shape
++        head_shape = (batch_size, -1, self.num_heads, self.head_dim)
++        query = self.q_proj(hidden_states).view(head_shape).transpose(1, 2)
++        # Fairseq projects before pooling. Padding contributes zeros to the fixed divisor of 18.
++        key = self.k_proj(hidden_states).masked_fill(~attention_mask.unsqueeze(-1), 0)
++        value = self.v_proj(hidden_states).masked_fill(~attention_mask.unsqueeze(-1), 0)
++        # Fairseq pads to a block boundary. Only the next window can still overlap real tokens.
++        padding = min(-seq_len % self.config.block_size, 11)
++        key = F.pad(key, (0, 0, 0, padding))
++        value = F.pad(value, (0, 0, 0, padding))
++        attention_mask = F.pad(attention_mask, (0, padding))
++        key = F.avg_pool1d(key.transpose(1, 2), 18, stride=12, padding=9).transpose(1, 2)
++        value = F.avg_pool1d(value.transpose(1, 2), 18, stride=12, padding=9).transpose(1, 2)
++        key = key.reshape(head_shape).transpose(1, 2)
++        value = value.reshape(head_shape).transpose(1, 2)
++
++        # A window is visible if it contains at least one non-padding token.
++        valid = F.max_pool1d(attention_mask[:, None].float(), 18, stride=12, padding=9)
++        pool_mask = (1 - valid[:, :, None].to(query.dtype)) * torch.finfo(query.dtype).min
++        attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
++            self.config._attn_implementation, eager_attention_forward
++        )
++        output, _ = attention_interface(
++            self,
++            query,
++            key,
++            value,
++            pool_mask,
++            scaling=self.head_dim**-0.5,
++            dropout=self.dropout if self.training else 0.0,
++            **kwargs,
++        )
++        return self.out_proj(output.reshape(batch_size, seq_len, -1))
++
++
++class BartLSEncoderLayer(BartEncoderLayer):
++    def __init__(self, config: BartLSConfig, layer_idx: int):
++        super().__init__(config, layer_idx)
++        self.block_size = config.block_size
++        self.pool_attn = (
++            BartLSAttentionPool(config) if layer_idx >= config.encoder_layers - config.pooling_layers else None
++        )
++
++    def forward(
++        self, hidden_states: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Unpack[TransformersKwargs]
++    ) -> torch.Tensor:
++        residual = hidden_states
++        batch_size, seq_len, dim = hidden_states.shape
++        # Fold the block index into the batch to avoid allocating a full source-by-source mask.
++        block_size = min(seq_len, self.block_size)
++        padding = -seq_len % block_size
++        blocked = F.pad(hidden_states, (0, 0, 0, padding)).reshape(-1, block_size, dim)
++        mask = F.pad(attention_mask, (0, padding)).reshape(-1, block_size)
++        block_mask = (~mask[:, None, None, :]).to(hidden_states.dtype) * torch.finfo(hidden_states.dtype).min
++        local, _ = self.self_attn(blocked, attention_mask=block_mask, **kwargs)
++        hidden_states = local.reshape(batch_size, -1, dim)[:, :seq_len]
++        if self.pool_attn is not None:
++            hidden_states = hidden_states + self.pool_attn(hidden_states, attention_mask, **kwargs)
++        hidden_states = self.self_attn_layer_norm(
++            residual + F.dropout(hidden_states, p=self.dropout, training=self.training)
++        )
++
++        residual = hidden_states
++        hidden_states = self.activation_fn(self.fc1(hidden_states))
++        hidden_states = F.dropout(hidden_states, p=self.activation_dropout, training=self.training)
++        hidden_states = self.fc2(hidden_states)
++        return self.final_layer_norm(residual + F.dropout(hidden_states, p=self.dropout, training=self.training))
++
++
++@auto_docstring
++class BartLSPreTrainedModel(BartPreTrainedModel):
++    _supports_flash_attn = False
++    _supports_flex_attn = False
++
++
++class BartLSEncoder(BartEncoder):
++    @merge_with_config_defaults
++    @capture_outputs
++    @auto_docstring
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> BaseModelOutput:
++        if (input_ids is None) == (inputs_embeds is None):
++            raise ValueError("You must specify exactly one of input_ids or inputs_embeds")
++        if inputs_embeds is None:
++            inputs_embeds = self.embed_tokens(input_ids)
++        if attention_mask is None:
++            attention_mask = torch.ones(inputs_embeds.shape[:2], device=inputs_embeds.device, dtype=torch.bool)
++        attention_mask = attention_mask.bool()
++        # Fairseq numbers non-padding tokens from position 2, including for left-padded inputs.
++        position_ids = attention_mask.long().cumsum(dim=1) + self.embed_positions.offset - 1
++        positions = F.embedding(position_ids, self.embed_positions.weight)
++        hidden_states = self.layernorm_embedding(inputs_embeds + positions)
++        hidden_states = F.dropout(hidden_states, p=self.dropout, training=self.training)
++        hidden_states = hidden_states.masked_fill(~attention_mask.unsqueeze(-1), 0)
++
++        for encoder_layer in self.layers:
++            if self.training and self.layerdrop > 0 and torch.rand([]) < self.layerdrop:
++                continue
++            hidden_states = encoder_layer(hidden_states, attention_mask, **kwargs)
++        return BaseModelOutput(last_hidden_state=hidden_states)
++
++
++class BartLSLearnedPositionalEmbedding(BartLearnedPositionalEmbedding):
++    pass
++
++
++class BartLSDecoder(BartDecoder):
++    def __init__(self, config: BartLSConfig):
++        super().__init__(config)
++        self.max_target_positions = config.max_decoder_position_embeddings
++        self.embed_positions = BartLSLearnedPositionalEmbedding(config.max_decoder_position_embeddings, config.d_model)
++
++
++@auto_docstring
++class BartLSModel(BartModel):
++    def forward(self, **super_kwargs):
++        r"""
++        decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
++            Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
++            If omitted, the input sequence is shifted to the right.
++        """
++        return super().forward(**super_kwargs)
++
++
++@auto_docstring
++class BartLSForConditionalGeneration(BartForConditionalGeneration):
++    def forward(self, **super_kwargs):
++        r"""
++        labels (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
++            Target token IDs. Positions set to -100 are ignored when computing the loss. If no decoder
++            inputs are provided, the labels are shifted to the right to create them.
++        """
++        return super().forward(**super_kwargs)
++
++
++__all__ = ["BartLSConfig", "BartLSPreTrainedModel", "BartLSModel", "BartLSForConditionalGeneration"]
+diff --git a/tests/models/bart_ls/__init__.py b/tests/models/bart_ls/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/models/bart_ls/test_modeling_bart_ls.py b/tests/models/bart_ls/test_modeling_bart_ls.py
+new file mode 100644
+index 0000000..3dbbbed
+--- /dev/null
++++ b/tests/models/bart_ls/test_modeling_bart_ls.py
+@@ -0,0 +1,176 @@
++# Copyright 2021, The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import tempfile
++import unittest
++from pathlib import Path
++
++from transformers import BartLSConfig, is_torch_available
++from transformers.testing_utils import require_torch, slow, torch_device
++
++from ..._helpers import ids_tensor
++from ...generation.test_utils import GenerationTesterMixin
++from ...model_tester_config import ModelTesterConfigMixin
++from ...test_configuration_common import ConfigTester
++from ...test_modeling_common import ModelTesterMixin
++from ...test_pipeline_mixin import PipelineTesterMixin
++from ...unittest_compat import UnittestCompatMixin
++
++
++if is_torch_available():
++    import torch
++
++    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, BartLSForConditionalGeneration, BartLSModel
++
++
++class BartLSModelTester(ModelTesterConfigMixin):
++    defaults = {}
++    small_config_overrides = {
++        "batch_size": 3,
++        "seq_length": 7,
++        "vocab_size": 99,
++        "hidden_size": 16,
++        "num_hidden_layers": 2,
++        "num_attention_heads": 4,
++        "intermediate_size": 32,
++        "max_position_embeddings": 64,
++        "is_training": True,
++    }
++
++    def __init__(self, parent, **kwargs):
++        self.parent = parent
++        for name, value in self.get_small_config_defaults(**kwargs).items():
++            setattr(self, name, value)
++
++    def prepare_config_and_inputs_for_common(self):
++        config = self.get_config()
++        input_ids = ids_tensor([self.batch_size, self.seq_length], self.vocab_size).clamp(min=3)
++        input_ids[:, -1] = config.eos_token_id
++        return config, {
++            "input_ids": input_ids,
++            "attention_mask": input_ids.ne(config.pad_token_id),
++            "decoder_input_ids": input_ids.clone(),
++            "decoder_attention_mask": input_ids.ne(config.pad_token_id),
++        }
++
++    def get_config(self):
++        return BartLSConfig(
++            vocab_size=self.vocab_size,
++            d_model=self.hidden_size,
++            encoder_layers=self.num_hidden_layers,
++            decoder_layers=self.num_hidden_layers,
++            encoder_attention_heads=self.num_attention_heads,
++            decoder_attention_heads=self.num_attention_heads,
++            encoder_ffn_dim=self.intermediate_size,
++            decoder_ffn_dim=self.intermediate_size,
++            max_position_embeddings=self.max_position_embeddings,
++            max_decoder_position_embeddings=32,
++            pooling_layers=1,
++            block_size=8,
++        )
++
++
++@require_torch
++class BartLSModelTest(ModelTesterMixin, GenerationTesterMixin, PipelineTesterMixin, UnittestCompatMixin):
++    model_tester_class = BartLSModelTester
++    all_model_classes = (BartLSModel, BartLSForConditionalGeneration) if is_torch_available() else ()
++    pipeline_model_mapping = {"feature-extraction": BartLSModel} if is_torch_available() else {}
++    is_encoder_decoder = True
++
++    def setUp(self):
++        self.model_tester = BartLSModelTester(self)
++        self.config_tester = ConfigTester(self, config_class=BartLSConfig)
++
++    def test_config(self):
++        self.config_tester.run_common_tests()
++
++    def test_local_blocks_and_pooled_context(self):
++        config = self.model_tester.get_config()
++        config._attn_implementation = "eager"
++        encoder = BartLSModel(config).get_encoder().to(torch_device).eval()
++        ids = torch.arange(3, 24, device=torch_device).unsqueeze(0)
++        changed = ids.clone()
++        changed[:, -4:] = 30
++        with torch.no_grad():
++            original = encoder(ids, output_hidden_states=True, output_attentions=True)
++            modified = encoder(changed, output_hidden_states=True)
++        # The first layer sees three independent blocks; only the last layer can mix them.
++        self.assertEqual(original.attentions[0].shape, (3, config.encoder_attention_heads, 8, 8))
++        torch.testing.assert_close(original.hidden_states[1][:, :8], modified.hidden_states[1][:, :8])
++        self.assertFalse(torch.equal(original.last_hidden_state[:, :8], modified.last_hidden_state[:, :8]))
++
++    def test_partial_block_and_masked_pool_windows(self):
++        config = self.model_tester.get_config()
++        model = BartLSForConditionalGeneration(config).to(torch_device).eval()
++        ids = torch.arange(3, 24, device=torch_device).unsqueeze(0)
++        padded = torch.nn.functional.pad(ids, (0, 27), value=1)
++        mask = padded.ne(1)
++        decoder = torch.tensor([[2, 4, 5]], device=torch_device)
++        with torch.no_grad():
++            reference = model(ids, decoder_input_ids=decoder)
++            output = model(padded.masked_fill(~mask, 42), attention_mask=mask, decoder_input_ids=decoder)
++        self.assertTrue(torch.isfinite(output.encoder_last_hidden_state).all())
++        torch.testing.assert_close(reference.encoder_last_hidden_state, output.encoder_last_hidden_state[:, :21])
++        torch.testing.assert_close(reference.logits, output.logits)
++
++    def test_cached_generation_roundtrip(self):
++        config = self.model_tester.get_config()
++        model = BartLSForConditionalGeneration(config).eval()
++        ids = torch.arange(3, 42).unsqueeze(0)
++        expected = model.generate(ids, use_cache=False, max_new_tokens=5)
++        with tempfile.TemporaryDirectory() as directory:
++            model.save_pretrained(directory)
++            restored = AutoModelForSeq2SeqLM.from_pretrained(directory)
++            actual = restored.generate(ids, use_cache=True, max_new_tokens=5)
++        torch.testing.assert_close(actual, expected)
++
++    def test_pooling_gradients(self):
++        config = self.model_tester.get_config()
++        model = BartLSForConditionalGeneration(config).to(torch_device).train()
++        ids = torch.arange(3, 28, device=torch_device).unsqueeze(0)
++        loss = model(ids, labels=ids[:, :5]).loss
++        loss.backward()
++        grad = model.model.encoder.layers[-1].pool_attn.k_proj.weight.grad
++        self.assertTrue(torch.isfinite(grad).all())
++        self.assertGreater(grad.abs().sum().item(), 0)
++
++
++@require_torch
++@slow
++class BartLSIntegrationTest(unittest.TestCase):
++    def test_original_checkpoint(self):
++        from transformers.models.bart_ls.convert_bart_ls_original_checkpoint_to_pytorch import convert_checkpoint
++
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            for filename, digest in (
++                ("model_100k.pt", "be27c1fa89db42bab92cf7eac9290007390ce43461c0aa6656a6045ba97eee32"),
++                ("dict.txt", "2544eec25e66721553449621e495ca8246c59bfc4fb3d8d3ea607e6587d5d733"),
++            ):
++                torch.hub.download_url_to_file(
++                    f"https://dl.fbaipublicfiles.com/lsbart/{filename}", str(root / filename), hash_prefix=digest
++                )
++            convert_checkpoint(root / "model_100k.pt", root / "dict.txt", root / "converted")
++            tokenizer = AutoTokenizer.from_pretrained(root / "converted")
++            model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
++            self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
++            # Span two encoder blocks and leave the last one partially filled.
++            inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
++            self.assertEqual(inputs.input_ids.shape[-1], 1093)
++            with torch.no_grad():
++                logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
++            # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
++            expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
++            torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
++            self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
+
+From 4132302c8a448941ee386fd0203001dbdb507bc5 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 09:44:22 +0800
+Subject: [PATCH 2/4] Test BART-LS summarization with the GovReport checkpoint
+
+Verify a cross-block generation prefix, clean up integration test state and memory-map the original checkpoints to avoid loading unused optimizer state. Document the fine-tuned model and declare the modular logger.
+---
+ docs/source/en/model_doc/bart_ls.md           | 32 +++++++-
+ ..._bart_ls_original_checkpoint_to_pytorch.py |  5 +-
+ .../models/bart_ls/modular_bart_ls.py         |  5 +-
+ tests/models/bart_ls/test_modeling_bart_ls.py | 74 +++++++++++++------
+ 4 files changed, 86 insertions(+), 30 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index eee9028..30bb9b8 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -28,7 +28,7 @@ python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_py
+     --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
+ ```
+ 
+-The pretrained checkpoint is trained for denoising. Fine-tune it on document-summary pairs before using it for summarization.
++The pretrained checkpoint reconstructs spans replaced by sentinel tokens. For summarization, use a fine-tuned checkpoint such as the one below.
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+@@ -36,8 +36,34 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+ tokenizer = AutoTokenizer.from_pretrained("./bart-ls")
+ model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls")
+ inputs = tokenizer("The team published <sentinel_0> on Friday.", return_tensors="pt")
+-outputs = model.generate(**inputs, max_new_tokens=32)
+-print(tokenizer.decode(outputs[0]))
++encoded = model.get_encoder()(**inputs)
++print(encoded.last_hidden_state.shape)
++```
++
++## Summarize a long report
++
++Download Meta's [GovReport checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_gov.pt) and use the same dictionary as above.
++
++```bash
++python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
++    --checkpoint model_gov.pt --dictionary dict.txt --output_dir ./bart-ls-govreport
++```
++
++Save the report as `report.txt`. The example truncates reports longer than the encoder's context window and uses the beam search settings from [Meta's generation script](https://github.com/facebookresearch/bart_ls/blob/main/fairseq-py/scripts/summarization/long_generate.py).
++
++```python
++from pathlib import Path
++
++from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
++
++tokenizer = AutoTokenizer.from_pretrained("./bart-ls-govreport")
++model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls-govreport")
++report = Path("report.txt").read_text(encoding="utf-8")
++inputs = tokenizer(report, truncation=True, max_length=16384, return_tensors="pt")
++outputs = model.generate(
++    **inputs, num_beams=4, min_new_tokens=60, max_new_tokens=1023, length_penalty=3.0, no_repeat_ngram_size=3
++)
++print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+ ```
+ 
+ ## Usage notes
+diff --git a/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+index 570ea77..868b2e0 100644
+--- a/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
++++ b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+@@ -11,7 +11,7 @@
+ # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+-"""Convert Meta's fairseq BART-LS model_100k.pt and dict.txt to a local Transformers directory."""
++"""Convert Meta's fairseq BART-LS checkpoint (model_100k.pt or model_gov.pt) and dict.txt to a local Transformers directory."""
+ 
+ import argparse
+ import json
+@@ -48,8 +48,9 @@ def convert_tokenizer(dictionary: Path, config: BartLSConfig):
+ def convert_checkpoint(checkpoint: Path, dictionary: Path, output_dir: Path):
+     config = BartLSConfig()
+     tokenizer = convert_tokenizer(dictionary, config)
++    # The GovReport checkpoint also contains optimizer state. Map it without reading it into RAM.
+     with torch.serialization.safe_globals([argparse.Namespace]):
+-        state = torch.load(checkpoint, map_location="cpu", weights_only=True)["model"]
++        state = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)["model"]
+ 
+     state.pop("encoder.version", None)
+     state.pop("decoder.version", None)
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index b635de9..8c96edc 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -21,7 +21,7 @@ from torch.nn import functional as F
+ from ...modeling_outputs import BaseModelOutput
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring
++from ...utils import TransformersKwargs, auto_docstring, logging
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import capture_outputs
+ from ..bart.configuration_bart import BartConfig
+@@ -37,6 +37,9 @@ from ..bart.modeling_bart import (
+ )
+ 
+ 
++logger = logging.get_logger(__name__)
++
++
+ @auto_docstring(
+     checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
+     custom_intro=(
+diff --git a/tests/models/bart_ls/test_modeling_bart_ls.py b/tests/models/bart_ls/test_modeling_bart_ls.py
+index 3dbbbed..6ce5048 100644
+--- a/tests/models/bart_ls/test_modeling_bart_ls.py
++++ b/tests/models/bart_ls/test_modeling_bart_ls.py
+@@ -23,6 +23,7 @@ from ..._helpers import ids_tensor
+ from ...generation.test_utils import GenerationTesterMixin
+ from ...model_tester_config import ModelTesterConfigMixin
+ from ...test_configuration_common import ConfigTester
++from ...test_memory_cleanup_mixin import MemoryCleanupMixin
+ from ...test_modeling_common import ModelTesterMixin
+ from ...test_pipeline_mixin import PipelineTesterMixin
+ from ...unittest_compat import UnittestCompatMixin
+@@ -148,29 +149,54 @@ class BartLSModelTest(ModelTesterMixin, GenerationTesterMixin, PipelineTesterMix
+ 
+ @require_torch
+ @slow
+-class BartLSIntegrationTest(unittest.TestCase):
+-    def test_original_checkpoint(self):
++class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
++    def _load_checkpoint(self, checkpoint, sha256):
+         from transformers.models.bart_ls.convert_bart_ls_original_checkpoint_to_pytorch import convert_checkpoint
+ 
+-        with tempfile.TemporaryDirectory() as directory:
+-            root = Path(directory)
+-            for filename, digest in (
+-                ("model_100k.pt", "be27c1fa89db42bab92cf7eac9290007390ce43461c0aa6656a6045ba97eee32"),
+-                ("dict.txt", "2544eec25e66721553449621e495ca8246c59bfc4fb3d8d3ea607e6587d5d733"),
+-            ):
+-                torch.hub.download_url_to_file(
+-                    f"https://dl.fbaipublicfiles.com/lsbart/{filename}", str(root / filename), hash_prefix=digest
+-                )
+-            convert_checkpoint(root / "model_100k.pt", root / "dict.txt", root / "converted")
+-            tokenizer = AutoTokenizer.from_pretrained(root / "converted")
+-            model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
+-            self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
+-            # Span two encoder blocks and leave the last one partially filled.
+-            inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
+-            self.assertEqual(inputs.input_ids.shape[-1], 1093)
+-            with torch.no_grad():
+-                logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
+-            # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
+-            expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
+-            torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
+-            self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
++        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        for filename, digest in (
++            (checkpoint, sha256),
++            ("dict.txt", "2544eec25e66721553449621e495ca8246c59bfc4fb3d8d3ea607e6587d5d733"),
++        ):
++            torch.hub.download_url_to_file(
++                f"https://dl.fbaipublicfiles.com/lsbart/{filename}", str(root / filename), hash_prefix=digest
++            )
++        convert_checkpoint(root / checkpoint, root / "dict.txt", root / "converted")
++        tokenizer = AutoTokenizer.from_pretrained(root / "converted")
++        model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
++        return tokenizer, model
++
++    def test_original_checkpoint(self):
++        tokenizer, model = self._load_checkpoint(
++            "model_100k.pt", "be27c1fa89db42bab92cf7eac9290007390ce43461c0aa6656a6045ba97eee32"
++        )
++        self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
++        # Span two encoder blocks and leave the last one partially filled.
++        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
++        self.assertEqual(inputs.input_ids.shape[-1], 1093)
++        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
++        # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
++        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
++        torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
++        self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
++
++    def test_govreport_summarization(self):
++        tokenizer, model = self._load_checkpoint(
++            "model_gov.pt", "e24d1183590aec1cd0a3105d930b8cc2bceb35a18beede262485cdee15a98728"
++        )
++        report = "We reviewed the Department of Transportation's bridge inspection program. "
++        report += " ".join(
++            f"In region {region}, officials inspected all 45 bridges before the deadline. "
++            "Inspectors recorded the condition of each bridge but did not document repairs to damaged guardrails."
++            for region in range(1, 37)
++        )
++        report += " We recommend that the department require regional officials to document and verify all guardrail repairs."
++        inputs = tokenizer(report, return_tensors="pt")
++        self.assertEqual(inputs.input_ids.shape[-1], 1182)
++
++        # Check the greedy prefix against the original weights without forcing EOS at the cutoff.
++        outputs = model.generate(**inputs, do_sample=False, max_new_tokens=12, forced_eos_token_id=None)
++        self.assertEqual(
++            tokenizer.decode(outputs[0], skip_special_tokens=True),
++            "The Department of Transportation's (DOT) bridge inspection program",
++        )
+
+From 3c89363b134688ad40b0813eab5166bea571a229 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 09:49:45 +0800
+Subject: [PATCH 3/4] Link BART-LS configuration and loading example to the
+ pretrained Hub checkpoint
+
+---
+ docs/source/en/model_doc/bart_ls.md           | 24 ++++++++++---------
+ .../models/bart_ls/configuration_bart_ls.py   |  7 +++---
+ .../models/bart_ls/modular_bart_ls.py         |  7 +++---
+ 3 files changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index 30bb9b8..9e2a0cc 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -19,27 +19,29 @@ rendered properly in your Markdown viewer.
+ 
+ [BART-LS](https://huggingface.co/papers/2209.10052) adapts [BART](./bart) to long documents. Each encoder layer attends within non-overlapping blocks of 1,024 tokens. The last four layers also attend across blocks by averaging projected keys and values over overlapping windows of 18 tokens with stride 12. The decoder uses standard BART attention.
+ 
+-## Convert the original checkpoint
++## Load the pretrained model
+ 
+-Download [model_100k.pt](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt) and [dict.txt](https://dl.fbaipublicfiles.com/lsbart/dict.txt) from the [original project](https://github.com/facebookresearch/bart_ls). From a Transformers checkout, run the following command. The converter reads the GPT-2 byte-pair merges from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) and uses the original dictionary to assign token IDs, including 341 sentinel tokens.
+-
+-```bash
+-python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
+-    --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
+-```
+-
+-The pretrained checkpoint reconstructs spans replaced by sentinel tokens. For summarization, use a fine-tuned checkpoint such as the one below.
++The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use the encoder to extract representations from a document. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+ 
+-tokenizer = AutoTokenizer.from_pretrained("./bart-ls")
+-model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls")
++tokenizer = AutoTokenizer.from_pretrained("joshuaxia/bart-ls")
++model = AutoModelForSeq2SeqLM.from_pretrained("joshuaxia/bart-ls")
+ inputs = tokenizer("The team published <sentinel_0> on Friday.", return_tensors="pt")
+ encoded = model.get_encoder()(**inputs)
+ print(encoded.last_hidden_state.shape)
+ ```
+ 
++## Convert the original checkpoint
++
++Download [model_100k.pt](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt) and [dict.txt](https://dl.fbaipublicfiles.com/lsbart/dict.txt) from the [original project](https://github.com/facebookresearch/bart_ls). From a Transformers checkout, run the following command. The converter reads the GPT-2 byte-pair merges from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) and uses the original dictionary to assign token IDs, including 341 sentinel tokens.
++
++```bash
++python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
++    --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
++```
++
+ ## Summarize a long report
+ 
+ Download Meta's [GovReport checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_gov.pt) and use the same dictionary as above.
+diff --git a/src/transformers/models/bart_ls/configuration_bart_ls.py b/src/transformers/models/bart_ls/configuration_bart_ls.py
+index b661b0f..d7b4151 100644
+--- a/src/transformers/models/bart_ls/configuration_bart_ls.py
++++ b/src/transformers/models/bart_ls/configuration_bart_ls.py
+@@ -24,11 +24,10 @@ from ...utils import auto_docstring
+ 
+ 
+ @auto_docstring(
+-    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    checkpoint="joshuaxia/bart-ls",
+     custom_intro=(
+-        "Configuration for [`BartLSModel`]. Defaults match Meta's "
+-        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
+-        "Convert the fairseq weights and dictionary before loading them with Transformers."
++        "Configuration for [`BartLSModel`]. Defaults match the "
++        "[pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls)."
+     ),
+ )
+ @strict
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index 8c96edc..d6a288d 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -41,11 +41,10 @@ logger = logging.get_logger(__name__)
+ 
+ 
+ @auto_docstring(
+-    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    checkpoint="joshuaxia/bart-ls",
+     custom_intro=(
+-        "Configuration for [`BartLSModel`]. Defaults match Meta's "
+-        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
+-        "Convert the fairseq weights and dictionary before loading them with Transformers."
++        "Configuration for [`BartLSModel`]. Defaults match the "
++        "[pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls)."
+     ),
+ )
+ @strict
+
+From fe74622dd8ca787c933625603ea1572c45041dc2 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 10:29:21 +0800
+Subject: [PATCH 4/4] Validate BART-LS decoder length and run integration tests
+ on the selected device
+
+Check the decoder position limit before encoding long inputs, including positions already in the cache. Cover overflow and the exact limit, document encoder-only feature extraction, and move the checkpoint tests to torch_device.
+---
+ docs/source/en/model_doc/bart_ls.md           |  4 +-
+ .../models/bart_ls/modeling_bart_ls.py        | 23 +++++++++-
+ .../models/bart_ls/modular_bart_ls.py         | 46 +++++++++++++++++--
+ tests/models/bart_ls/test_modeling_bart_ls.py | 36 +++++++++++++--
+ 4 files changed, 97 insertions(+), 12 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index 9e2a0cc..4600724 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -21,7 +21,7 @@ rendered properly in your Markdown viewer.
+ 
+ ## Load the pretrained model
+ 
+-The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use the encoder to extract representations from a document. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
++The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use `model.get_encoder()` for feature extraction, including when passing a model to `pipeline("feature-extraction", ...)`. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+@@ -71,7 +71,7 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+ ## Usage notes
+ 
+ - The encoder accepts up to 16,384 tokens. Use right padding and pass the attention mask. The model handles incomplete blocks internally.
+-- The decoder accepts up to 1,024 tokens. For long inputs, pass `decoder_input_ids` or `labels` when calling the model directly. Without either, the model shifts the source tokens to construct the decoder input.
++- The decoder accepts up to 1,024 tokens, including cached tokens. For long inputs, pass `decoder_input_ids` or `labels` when calling the model directly. Without either, the model shifts the source tokens to construct the decoder input.
+ - With eager attention and `output_attentions=True`, encoder attention weights describe local blocks. The batch and block dimensions are folded together. Pooling attention weights are not returned.
+ 
+ ## BartLSConfig
+diff --git a/src/transformers/models/bart_ls/modeling_bart_ls.py b/src/transformers/models/bart_ls/modeling_bart_ls.py
+index 3fa040b..a4e38a3 100644
+--- a/src/transformers/models/bart_ls/modeling_bart_ls.py
++++ b/src/transformers/models/bart_ls/modeling_bart_ls.py
+@@ -41,7 +41,14 @@ from ...modeling_outputs import (
+ )
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS, PreTrainedModel
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring, can_return_tuple, is_torchdynamo_compiling, logging
++from ...utils import (
++    TransformersKwargs,
++    auto_docstring,
++    can_return_tuple,
++    is_torchdynamo_compiling,
++    logging,
++    torch_compilable_check,
++)
+ from ...utils.deprecation import deprecate_kwarg
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import OutputRecorder, capture_outputs
+@@ -708,6 +715,20 @@ class BartLSModel(BartLSPreTrainedModel):
+             Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
+             If omitted, the input sequence is shifted to the right.
+         """
++        decoder_inputs = decoder_inputs_embeds if decoder_inputs_embeds is not None else decoder_input_ids
++        if decoder_inputs is None:
++            decoder_inputs = input_ids
++        if decoder_inputs is not None:
++            cache_length = cache.get_seq_length() if cache is not None else 0
++            decoder_length = cache_length + decoder_inputs.shape[1]
++            limit = self.config.max_decoder_position_embeddings
++            torch_compilable_check(
++                decoder_length <= limit,
++                lambda: (
++                    f"BART-LS supports at most {limit} decoder tokens including cached tokens, but got {decoder_length}. "
++                    "For long documents, pass shorter `decoder_input_ids` or use `model.get_encoder()` for feature extraction."
++                ),
++            )
+         # different to other models, BartLS automatically creates decoder_input_ids from
+         # input_ids if no decoder_input_ids are provided
+         if decoder_input_ids is None and decoder_inputs_embeds is None:
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index d6a288d..5c6589d 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -18,10 +18,11 @@ from huggingface_hub.dataclasses import strict
+ from torch import nn
+ from torch.nn import functional as F
+ 
+-from ...modeling_outputs import BaseModelOutput
++from ...cache_utils import Cache
++from ...modeling_outputs import BaseModelOutput, Seq2SeqModelOutput
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring, logging
++from ...utils import TransformersKwargs, auto_docstring, logging, torch_compilable_check
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import capture_outputs
+ from ..bart.configuration_bart import BartConfig
+@@ -216,13 +217,50 @@ class BartLSDecoder(BartDecoder):
+ 
+ @auto_docstring
+ class BartLSModel(BartModel):
+-    def forward(self, **super_kwargs):
++    def forward(
++        self,
++        input_ids: torch.LongTensor | None = None,
++        attention_mask: torch.Tensor | None = None,
++        decoder_input_ids: torch.LongTensor | None = None,
++        decoder_attention_mask: torch.LongTensor | None = None,
++        encoder_outputs: list[torch.Tensor] | None = None,
++        cache: Cache | None = None,
++        inputs_embeds: torch.Tensor | None = None,
++        decoder_inputs_embeds: torch.Tensor | None = None,
++        use_cache: bool | None = None,
++        **kwargs: Unpack[TransformersKwargs],
++    ) -> tuple | Seq2SeqModelOutput:
+         r"""
+         decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*):
+             Decoder tokens. For long documents, pass a target sequence within the decoder position limit.
+             If omitted, the input sequence is shifted to the right.
+         """
+-        return super().forward(**super_kwargs)
++        decoder_inputs = decoder_inputs_embeds if decoder_inputs_embeds is not None else decoder_input_ids
++        if decoder_inputs is None:
++            decoder_inputs = input_ids
++        if decoder_inputs is not None:
++            cache_length = cache.get_seq_length() if cache is not None else 0
++            decoder_length = cache_length + decoder_inputs.shape[1]
++            limit = self.config.max_decoder_position_embeddings
++            torch_compilable_check(
++                decoder_length <= limit,
++                lambda: (
++                    f"BART-LS supports at most {limit} decoder tokens including cached tokens, but got {decoder_length}. "
++                    "For long documents, pass shorter `decoder_input_ids` or use `model.get_encoder()` for feature extraction."
++                ),
++            )
++        return super().forward(
++            input_ids=input_ids,
++            attention_mask=attention_mask,
++            decoder_input_ids=decoder_input_ids,
++            decoder_attention_mask=decoder_attention_mask,
++            encoder_outputs=encoder_outputs,
++            cache=cache,
++            inputs_embeds=inputs_embeds,
++            decoder_inputs_embeds=decoder_inputs_embeds,
++            use_cache=use_cache,
++            **kwargs,
++        )
+ 
+ 
+ @auto_docstring
+diff --git a/tests/models/bart_ls/test_modeling_bart_ls.py b/tests/models/bart_ls/test_modeling_bart_ls.py
+index 6ce5048..eb27c5c 100644
+--- a/tests/models/bart_ls/test_modeling_bart_ls.py
++++ b/tests/models/bart_ls/test_modeling_bart_ls.py
+@@ -125,6 +125,28 @@ class BartLSModelTest(ModelTesterMixin, GenerationTesterMixin, PipelineTesterMix
+         torch.testing.assert_close(reference.encoder_last_hidden_state, output.encoder_last_hidden_state[:, :21])
+         torch.testing.assert_close(reference.logits, output.logits)
+ 
++    def test_decoder_length_limit(self):
++        config = self.model_tester.get_config()
++        model = BartLSForConditionalGeneration(config).to(torch_device).eval()
++        limit = config.max_decoder_position_embeddings
++        ids = torch.arange(3, 3 + limit + 1, device=torch_device).unsqueeze(0)
++
++        error = rf"at most {limit} decoder tokens.*got {limit + 1}.*decoder_input_ids"
++
++        # Without a target, BART shifts the entire source into the shorter decoder.
++        with self.assertRaisesRegex(ValueError, error):
++            model(ids)
++        with self.assertRaisesRegex(ValueError, error):
++            model(ids[:, :2], decoder_input_ids=ids)
++
++        with torch.no_grad():
++            with self.assertRaisesRegex(ValueError, error):
++                model(ids[:, :2], decoder_inputs_embeds=model.get_input_embeddings()(ids))
++            outputs = model(ids, decoder_input_ids=ids[:, :limit], use_cache=True)
++            self.assertEqual(outputs.logits.shape[1], limit)
++            with self.assertRaisesRegex(ValueError, error):
++                model(ids, decoder_input_ids=ids[:, :1], cache=outputs.cache)
++
+     def test_cached_generation_roundtrip(self):
+         config = self.model_tester.get_config()
+         model = BartLSForConditionalGeneration(config).eval()
+@@ -163,7 +185,11 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+             )
+         convert_checkpoint(root / checkpoint, root / "dict.txt", root / "converted")
+         tokenizer = AutoTokenizer.from_pretrained(root / "converted")
+-        model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
++        model = (
++            AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager")
++            .to(torch_device)
++            .eval()
++        )
+         return tokenizer, model
+ 
+     def test_original_checkpoint(self):
+@@ -172,11 +198,11 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+         )
+         self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
+         # Span two encoder blocks and leave the last one partially filled.
+-        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
++        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt").to(torch_device)
+         self.assertEqual(inputs.input_ids.shape[-1], 1093)
+-        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
++        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]], device=torch_device)).logits
+         # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
+-        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
++        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291], device=torch_device)
+         torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
+         self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
+ 
+@@ -191,7 +217,7 @@ class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
+             for region in range(1, 37)
+         )
+         report += " We recommend that the department require regional officials to document and verify all guardrail repairs."
+-        inputs = tokenizer(report, return_tensors="pt")
++        inputs = tokenizer(report, return_tensors="pt").to(torch_device)
+         self.assertEqual(inputs.input_ids.shape[-1], 1182)
+ 
+         # Check the greedy prefix against the original weights without forcing EOS at the cutoff.

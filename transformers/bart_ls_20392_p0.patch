@@ -1,0 +1,95 @@
+From 3c89363b134688ad40b0813eab5166bea571a229 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 09:49:45 +0800
+Subject: [PATCH] Link BART-LS configuration and loading example to the
+ pretrained Hub checkpoint
+
+---
+ docs/source/en/model_doc/bart_ls.md           | 24 ++++++++++---------
+ .../models/bart_ls/configuration_bart_ls.py   |  7 +++---
+ .../models/bart_ls/modular_bart_ls.py         |  7 +++---
+ 3 files changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index 30bb9b8..9e2a0cc 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -19,27 +19,29 @@ rendered properly in your Markdown viewer.
+ 
+ [BART-LS](https://huggingface.co/papers/2209.10052) adapts [BART](./bart) to long documents. Each encoder layer attends within non-overlapping blocks of 1,024 tokens. The last four layers also attend across blocks by averaging projected keys and values over overlapping windows of 18 tokens with stride 12. The decoder uses standard BART attention.
+ 
+-## Convert the original checkpoint
++## Load the pretrained model
+ 
+-Download [model_100k.pt](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt) and [dict.txt](https://dl.fbaipublicfiles.com/lsbart/dict.txt) from the [original project](https://github.com/facebookresearch/bart_ls). From a Transformers checkout, run the following command. The converter reads the GPT-2 byte-pair merges from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) and uses the original dictionary to assign token IDs, including 341 sentinel tokens.
+-
+-```bash
+-python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
+-    --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
+-```
+-
+-The pretrained checkpoint reconstructs spans replaced by sentinel tokens. For summarization, use a fine-tuned checkpoint such as the one below.
++The [pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls) is a community conversion of Meta's denoising model. Use the encoder to extract representations from a document. For summarization, use the [GovReport checkpoint](#summarize-a-long-report).
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+ 
+-tokenizer = AutoTokenizer.from_pretrained("./bart-ls")
+-model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls")
++tokenizer = AutoTokenizer.from_pretrained("joshuaxia/bart-ls")
++model = AutoModelForSeq2SeqLM.from_pretrained("joshuaxia/bart-ls")
+ inputs = tokenizer("The team published <sentinel_0> on Friday.", return_tensors="pt")
+ encoded = model.get_encoder()(**inputs)
+ print(encoded.last_hidden_state.shape)
+ ```
+ 
++## Convert the original checkpoint
++
++Download [model_100k.pt](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt) and [dict.txt](https://dl.fbaipublicfiles.com/lsbart/dict.txt) from the [original project](https://github.com/facebookresearch/bart_ls). From a Transformers checkout, run the following command. The converter reads the GPT-2 byte-pair merges from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) and uses the original dictionary to assign token IDs, including 341 sentinel tokens.
++
++```bash
++python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
++    --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
++```
++
+ ## Summarize a long report
+ 
+ Download Meta's [GovReport checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_gov.pt) and use the same dictionary as above.
+diff --git a/src/transformers/models/bart_ls/configuration_bart_ls.py b/src/transformers/models/bart_ls/configuration_bart_ls.py
+index b661b0f..d7b4151 100644
+--- a/src/transformers/models/bart_ls/configuration_bart_ls.py
++++ b/src/transformers/models/bart_ls/configuration_bart_ls.py
+@@ -24,11 +24,10 @@ from ...utils import auto_docstring
+ 
+ 
+ @auto_docstring(
+-    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    checkpoint="joshuaxia/bart-ls",
+     custom_intro=(
+-        "Configuration for [`BartLSModel`]. Defaults match Meta's "
+-        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
+-        "Convert the fairseq weights and dictionary before loading them with Transformers."
++        "Configuration for [`BartLSModel`]. Defaults match the "
++        "[pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls)."
+     ),
+ )
+ @strict
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index 8c96edc..d6a288d 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -41,11 +41,10 @@ logger = logging.get_logger(__name__)
+ 
+ 
+ @auto_docstring(
+-    checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
++    checkpoint="joshuaxia/bart-ls",
+     custom_intro=(
+-        "Configuration for [`BartLSModel`]. Defaults match Meta's "
+-        "[pretrained BART-LS checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_100k.pt). "
+-        "Convert the fairseq weights and dictionary before loading them with Transformers."
++        "Configuration for [`BartLSModel`]. Defaults match the "
++        "[pretrained BART-LS checkpoint](https://huggingface.co/joshuaxia/bart-ls)."
+     ),
+ )
+ @strict

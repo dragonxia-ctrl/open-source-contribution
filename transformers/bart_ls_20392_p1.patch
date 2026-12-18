@@ -1,0 +1,201 @@
+From 4132302c8a448941ee386fd0203001dbdb507bc5 Mon Sep 17 00:00:00 2001
+From: dragonxia-ctrl <dragon.xia@hotmail.com>
+Date: Fri, 18 Dec 2026 09:44:22 +0800
+Subject: [PATCH] Test BART-LS summarization with the GovReport checkpoint
+
+Verify a cross-block generation prefix, clean up integration test state and memory-map the original checkpoints to avoid loading unused optimizer state. Document the fine-tuned model and declare the modular logger.
+---
+ docs/source/en/model_doc/bart_ls.md           | 32 +++++++-
+ ..._bart_ls_original_checkpoint_to_pytorch.py |  5 +-
+ .../models/bart_ls/modular_bart_ls.py         |  5 +-
+ tests/models/bart_ls/test_modeling_bart_ls.py | 74 +++++++++++++------
+ 4 files changed, 86 insertions(+), 30 deletions(-)
+
+diff --git a/docs/source/en/model_doc/bart_ls.md b/docs/source/en/model_doc/bart_ls.md
+index eee9028..30bb9b8 100644
+--- a/docs/source/en/model_doc/bart_ls.md
++++ b/docs/source/en/model_doc/bart_ls.md
+@@ -28,7 +28,7 @@ python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_py
+     --checkpoint model_100k.pt --dictionary dict.txt --output_dir ./bart-ls
+ ```
+ 
+-The pretrained checkpoint is trained for denoising. Fine-tune it on document-summary pairs before using it for summarization.
++The pretrained checkpoint reconstructs spans replaced by sentinel tokens. For summarization, use a fine-tuned checkpoint such as the one below.
+ 
+ ```python
+ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+@@ -36,8 +36,34 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+ tokenizer = AutoTokenizer.from_pretrained("./bart-ls")
+ model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls")
+ inputs = tokenizer("The team published <sentinel_0> on Friday.", return_tensors="pt")
+-outputs = model.generate(**inputs, max_new_tokens=32)
+-print(tokenizer.decode(outputs[0]))
++encoded = model.get_encoder()(**inputs)
++print(encoded.last_hidden_state.shape)
++```
++
++## Summarize a long report
++
++Download Meta's [GovReport checkpoint](https://dl.fbaipublicfiles.com/lsbart/model_gov.pt) and use the same dictionary as above.
++
++```bash
++python src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py \
++    --checkpoint model_gov.pt --dictionary dict.txt --output_dir ./bart-ls-govreport
++```
++
++Save the report as `report.txt`. The example truncates reports longer than the encoder's context window and uses the beam search settings from [Meta's generation script](https://github.com/facebookresearch/bart_ls/blob/main/fairseq-py/scripts/summarization/long_generate.py).
++
++```python
++from pathlib import Path
++
++from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
++
++tokenizer = AutoTokenizer.from_pretrained("./bart-ls-govreport")
++model = AutoModelForSeq2SeqLM.from_pretrained("./bart-ls-govreport")
++report = Path("report.txt").read_text(encoding="utf-8")
++inputs = tokenizer(report, truncation=True, max_length=16384, return_tensors="pt")
++outputs = model.generate(
++    **inputs, num_beams=4, min_new_tokens=60, max_new_tokens=1023, length_penalty=3.0, no_repeat_ngram_size=3
++)
++print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+ ```
+ 
+ ## Usage notes
+diff --git a/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+index 570ea77..868b2e0 100644
+--- a/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
++++ b/src/transformers/models/bart_ls/convert_bart_ls_original_checkpoint_to_pytorch.py
+@@ -11,7 +11,7 @@
+ # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+-"""Convert Meta's fairseq BART-LS model_100k.pt and dict.txt to a local Transformers directory."""
++"""Convert Meta's fairseq BART-LS checkpoint (model_100k.pt or model_gov.pt) and dict.txt to a local Transformers directory."""
+ 
+ import argparse
+ import json
+@@ -48,8 +48,9 @@ def convert_tokenizer(dictionary: Path, config: BartLSConfig):
+ def convert_checkpoint(checkpoint: Path, dictionary: Path, output_dir: Path):
+     config = BartLSConfig()
+     tokenizer = convert_tokenizer(dictionary, config)
++    # The GovReport checkpoint also contains optimizer state. Map it without reading it into RAM.
+     with torch.serialization.safe_globals([argparse.Namespace]):
+-        state = torch.load(checkpoint, map_location="cpu", weights_only=True)["model"]
++        state = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)["model"]
+ 
+     state.pop("encoder.version", None)
+     state.pop("decoder.version", None)
+diff --git a/src/transformers/models/bart_ls/modular_bart_ls.py b/src/transformers/models/bart_ls/modular_bart_ls.py
+index b635de9..8c96edc 100644
+--- a/src/transformers/models/bart_ls/modular_bart_ls.py
++++ b/src/transformers/models/bart_ls/modular_bart_ls.py
+@@ -21,7 +21,7 @@ from torch.nn import functional as F
+ from ...modeling_outputs import BaseModelOutput
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS
+ from ...processing_utils import Unpack
+-from ...utils import TransformersKwargs, auto_docstring
++from ...utils import TransformersKwargs, auto_docstring, logging
+ from ...utils.generic import merge_with_config_defaults
+ from ...utils.output_capturing import capture_outputs
+ from ..bart.configuration_bart import BartConfig
+@@ -37,6 +37,9 @@ from ..bart.modeling_bart import (
+ )
+ 
+ 
++logger = logging.get_logger(__name__)
++
++
+ @auto_docstring(
+     checkpoint="https://dl.fbaipublicfiles.com/lsbart/model_100k.pt",
+     custom_intro=(
+diff --git a/tests/models/bart_ls/test_modeling_bart_ls.py b/tests/models/bart_ls/test_modeling_bart_ls.py
+index 3dbbbed..6ce5048 100644
+--- a/tests/models/bart_ls/test_modeling_bart_ls.py
++++ b/tests/models/bart_ls/test_modeling_bart_ls.py
+@@ -23,6 +23,7 @@ from ..._helpers import ids_tensor
+ from ...generation.test_utils import GenerationTesterMixin
+ from ...model_tester_config import ModelTesterConfigMixin
+ from ...test_configuration_common import ConfigTester
++from ...test_memory_cleanup_mixin import MemoryCleanupMixin
+ from ...test_modeling_common import ModelTesterMixin
+ from ...test_pipeline_mixin import PipelineTesterMixin
+ from ...unittest_compat import UnittestCompatMixin
+@@ -148,29 +149,54 @@ class BartLSModelTest(ModelTesterMixin, GenerationTesterMixin, PipelineTesterMix
+ 
+ @require_torch
+ @slow
+-class BartLSIntegrationTest(unittest.TestCase):
+-    def test_original_checkpoint(self):
++class BartLSIntegrationTest(MemoryCleanupMixin, unittest.TestCase):
++    def _load_checkpoint(self, checkpoint, sha256):
+         from transformers.models.bart_ls.convert_bart_ls_original_checkpoint_to_pytorch import convert_checkpoint
+ 
+-        with tempfile.TemporaryDirectory() as directory:
+-            root = Path(directory)
+-            for filename, digest in (
+-                ("model_100k.pt", "be27c1fa89db42bab92cf7eac9290007390ce43461c0aa6656a6045ba97eee32"),
+-                ("dict.txt", "2544eec25e66721553449621e495ca8246c59bfc4fb3d8d3ea607e6587d5d733"),
+-            ):
+-                torch.hub.download_url_to_file(
+-                    f"https://dl.fbaipublicfiles.com/lsbart/{filename}", str(root / filename), hash_prefix=digest
+-                )
+-            convert_checkpoint(root / "model_100k.pt", root / "dict.txt", root / "converted")
+-            tokenizer = AutoTokenizer.from_pretrained(root / "converted")
+-            model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
+-            self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
+-            # Span two encoder blocks and leave the last one partially filled.
+-            inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
+-            self.assertEqual(inputs.input_ids.shape[-1], 1093)
+-            with torch.no_grad():
+-                logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
+-            # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
+-            expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
+-            torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
+-            self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
++        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        for filename, digest in (
++            (checkpoint, sha256),
++            ("dict.txt", "2544eec25e66721553449621e495ca8246c59bfc4fb3d8d3ea607e6587d5d733"),
++        ):
++            torch.hub.download_url_to_file(
++                f"https://dl.fbaipublicfiles.com/lsbart/{filename}", str(root / filename), hash_prefix=digest
++            )
++        convert_checkpoint(root / checkpoint, root / "dict.txt", root / "converted")
++        tokenizer = AutoTokenizer.from_pretrained(root / "converted")
++        model = AutoModelForSeq2SeqLM.from_pretrained(root / "converted", attn_implementation="eager").eval()
++        return tokenizer, model
++
++    def test_original_checkpoint(self):
++        tokenizer, model = self._load_checkpoint(
++            "model_100k.pt", "be27c1fa89db42bab92cf7eac9290007390ce43461c0aa6656a6045ba97eee32"
++        )
++        self.assertEqual(tokenizer.encode("<sentinel_340>", add_special_tokens=False), [50605])
++        # Span two encoder blocks and leave the last one partially filled.
++        inputs = tokenizer("The quick brown fox jumps over the lazy dog. " * 109, return_tensors="pt")
++        self.assertEqual(inputs.input_ids.shape[-1], 1093)
++        logits = model(**inputs, decoder_input_ids=torch.tensor([[2, 0, 133, 42]])).logits
++        # Reference computed with Meta's block_noglobal and pooling attention on the fairseq weights.
++        expected = torch.tensor([13.2646, -2.3310, 3.9373, -2.2790, 9.7291])
++        torch.testing.assert_close(logits[0, 0, :5], expected, atol=1e-3, rtol=1e-4)
++        self.assertEqual(logits.argmax(-1).tolist(), [[50265, 50265, 2119, 1842]])
++
++    def test_govreport_summarization(self):
++        tokenizer, model = self._load_checkpoint(
++            "model_gov.pt", "e24d1183590aec1cd0a3105d930b8cc2bceb35a18beede262485cdee15a98728"
++        )
++        report = "We reviewed the Department of Transportation's bridge inspection program. "
++        report += " ".join(
++            f"In region {region}, officials inspected all 45 bridges before the deadline. "
++            "Inspectors recorded the condition of each bridge but did not document repairs to damaged guardrails."
++            for region in range(1, 37)
++        )
++        report += " We recommend that the department require regional officials to document and verify all guardrail repairs."
++        inputs = tokenizer(report, return_tensors="pt")
++        self.assertEqual(inputs.input_ids.shape[-1], 1182)
++
++        # Check the greedy prefix against the original weights without forcing EOS at the cutoff.
++        outputs = model.generate(**inputs, do_sample=False, max_new_tokens=12, forced_eos_token_id=None)
++        self.assertEqual(
++            tokenizer.decode(outputs[0], skip_special_tokens=True),
++            "The Department of Transportation's (DOT) bridge inspection program",
++        )
